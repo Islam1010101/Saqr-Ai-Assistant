@@ -2,13 +2,16 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../App';
-import { ARABIC_LIBRARY_DATABASE } from '../../pages/ArabicLibraryInternalPage';
-import { ENGLISH_LIBRARY_DATABASE } from '../../pages/EnglishLibraryInternalPage';
+import { ARABIC_LIBRARY_DATABASE, BookModal as ArabicDigitalBookModal } from '../../pages/ArabicLibraryInternalPage';
+import { ENGLISH_LIBRARY_DATABASE, BookModal as EnglishDigitalBookModal } from '../../pages/EnglishLibraryInternalPage';
+import type { DigitalLibraryBook } from '../../api/digitalBookData';
 import { digitalBookKey, physicalReadingCatalog, type ReadingBook, useReadingPassport } from '../utils/readingPassport';
 import { bookData, getLocalizedSubject } from '../../api/bookData';
 import { classifyBookAudience } from '../../api/bookAudience';
 import { NATIONAL_IDENTITY_DIGITAL_BOOKS } from '../../api/nationalIdentityDigitalBooks';
 import {useAdminCatalogRevision} from '../utils/liveCatalogAdditions';
+
+type DigitalReaderEntry = { language: 'ar' | 'en'; book: DigitalLibraryBook };
 
 const liveReadingCatalog = (): ReadingBook[] => [
   ...physicalReadingCatalog,
@@ -179,11 +182,19 @@ const HomeReadingHub: React.FC<{ variant?: 'challenge' | 'books' }> = ({ variant
   const catalogRevision=useAdminCatalogRevision();
   const catalog=useMemo(liveReadingCatalog,[catalogRevision]);
   const catalogByKey=useMemo(()=>new Map(catalog.map(book=>[book.key,book])),[catalog]);
+  const digitalBookRecords=useMemo(()=>{
+    const records=new Map<string,DigitalReaderEntry>();
+    ARABIC_LIBRARY_DATABASE.forEach(book=>records.set(digitalBookKey('ar',book),{language:'ar',book}));
+    NATIONAL_IDENTITY_DIGITAL_BOOKS.forEach(book=>records.set(digitalBookKey('ar',book),{language:'ar',book}));
+    ENGLISH_LIBRARY_DATABASE.forEach(book=>records.set(digitalBookKey('en',book),{language:'en',book}));
+    return records;
+  },[catalogRevision]);
   const [category, setCategory] = useState<'all'|'physical'|'digital'>('all');
   const [tab, setTab] = useState<'saved'|'suggested'>('suggested');
   const [pickerOpen,setPickerOpen] = useState(false);
   const [pickerQuery,setPickerQuery] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
+  const [activeDigitalReader,setActiveDigitalReader]=useState<DigitalReaderEntry|null>(null);
   const [completedModalOpen, setCompletedModalOpen] = useState(false);
   const completedTriggerRef = useRef<HTMLButtonElement>(null);
   const completedCloseRef = useRef<HTMLButtonElement>(null);
@@ -298,6 +309,25 @@ const HomeReadingHub: React.FC<{ variant?: 'challenge' | 'books' }> = ({ variant
   const dateLabel = (date: string) => new Intl.DateTimeFormat(ar ? 'ar-AE' : 'en-US',
     { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(date + 'T12:00:00'));
   const visible = suggestions;
+  const readerT = (key:string) => ({
+    read:ar?'قراءة المحتوى':'Read Content',
+    close:ar?'إغلاق':'Close',
+    bioLabel:ar?'نبذة عن المؤلف:':'Author Bio:',
+    summaryLabel:ar?'نبذة عن الكتاب':'Book Summary',
+    publisherLabel:ar?'الناشر':'Publisher',
+    publisherPending:ar?'بيانات هذه الطبعة غير متحققة':'Not verified in this edition',
+    subjectLabel:ar?'الموضوع':'Topic',
+    ageClassification:ar?'الفئة العمرية':'Age Group'
+  } as Record<string,string>)[key] || key;
+  const openDigitalReader = (book:ReadingBook) => {
+    const entry=digitalBookRecords.get(book.key);
+    if(!entry){
+      if(book.href)window.open(book.href,'_blank','noopener,noreferrer');
+      return;
+    }
+    setModalOpen(false);
+    setActiveDigitalReader(entry);
+  };
   const readingList = useMemo(()=>Array.from(new Set([...data.saved,...monthlyCompleted.map(item=>item.key)])).map(key=>catalogByKey.get(key)).filter((b):b is ReadingBook=>!!b),[data.saved,monthlyCompleted,catalogByKey]);
   const pickerBooks = useMemo(()=>catalog.filter(b=>(b.title+' '+b.author).toLocaleLowerCase().includes(pickerQuery.toLocaleLowerCase())).slice(0,50),[pickerQuery,catalog]);
   const card=(book:ReadingBook,inModal:boolean)=>{
@@ -320,7 +350,7 @@ const HomeReadingHub: React.FC<{ variant?: 'challenge' | 'books' }> = ({ variant
       <div className="relative mt-1 flex items-center flex-wrap gap-2">
         {book.format==='physical'
           ? <Link to="/search" className="rounded-xl bg-white/90 hover:bg-white text-slate-900 px-3 py-2 text-xs font-black transition-colors">{ar?'عرض في الدليل':'Open catalog'}</Link>
-          : <a href={book.href} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-white/90 hover:bg-white text-slate-900 px-3 py-2 text-xs font-black transition-colors">{ar?'قراءة الكتاب':'Read book'}</a>}
+          : <button type="button" onClick={()=>openDigitalReader(book)} className="rounded-xl bg-white/90 hover:bg-white text-slate-900 px-3 py-2 text-xs font-black transition-colors">{ar?'قراءة الكتاب':'Read book'}</button>}
         {variant==='books' && <button type="button" disabled={saved} onClick={()=>{if(!saved)toggleSaved(book.key)}} className="rounded-xl border border-white/60 bg-white/15 px-3 py-2 text-xs font-black hover:bg-white/25 disabled:opacity-70">{saved?(ar?'في قائمة التحدي':'In challenge list'):(ar?'أضف لتحدي القراءة':'Add to reading challenge')}</button>}
         {variant==='challenge' && inModal && tab==='saved' && <button type="button" onClick={()=>toggleCompleted(book.key)} className="rounded-xl border border-white/60 bg-white/10 px-3 py-2 text-xs font-bold transition-colors hover:bg-white/25">
           {finished?(ar?'إلغاء الإنجاز':'Undo finished'):(ar?'أنهيت قراءته':'Finished reading')}
@@ -459,6 +489,11 @@ const HomeReadingHub: React.FC<{ variant?: 'challenge' | 'books' }> = ({ variant
       </div>,
       document.body
     )}
+    {activeDigitalReader && (activeDigitalReader.language==='ar'
+      ? <ArabicDigitalBookModal key={String(activeDigitalReader.book.id)} book={activeDigitalReader.book}
+          onClose={()=>setActiveDigitalReader(null)} t={readerT} autoOpen />
+      : <EnglishDigitalBookModal key={String(activeDigitalReader.book.id)} book={activeDigitalReader.book}
+          onClose={()=>setActiveDigitalReader(null)} t={readerT} autoOpen />)}
   </section>;
 };
 export default HomeReadingHub;
