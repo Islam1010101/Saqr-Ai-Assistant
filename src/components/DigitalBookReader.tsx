@@ -89,7 +89,8 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
     setSchoolOauthBusy(true);
     try {
       const isHamletPhotoEdition=Boolean(imagePages?.length) && bookKey==='digital:en:EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo';
-      if(!isHamletPhotoEdition)sessionStorage.setItem('efips_drive_reader_return',bookKey);
+      if(isHamletPhotoEdition)sessionStorage.removeItem('efips_drive_reader_return');
+      else sessionStorage.setItem('efips_drive_reader_return',bookKey);
       // New consent happens only after this button click. It does NOT alter
       // the normal sign-in scope required by every student or teacher.
       const {error:oauthError}=await supabase.auth.signInWithOAuth({
@@ -102,7 +103,7 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
       });
       if(oauthError)throw oauthError;
     } catch {
-      if(!(Boolean(imagePages?.length) && bookKey==='digital:en:EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo'))sessionStorage.removeItem('efips_drive_reader_return');
+      sessionStorage.removeItem('efips_drive_reader_return');
       setError(new Error('SCHOOL_DRIVE_PERMISSION_REQUIRED'));
       setSchoolOauthBusy(false);
     }
