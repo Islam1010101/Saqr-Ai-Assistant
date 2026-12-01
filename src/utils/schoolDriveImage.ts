@@ -13,7 +13,7 @@ export async function fetchSchoolDriveImageBlob(
     throw new SchoolDriveImageError('SCHOOL_DRIVE_PERMISSION_REQUIRED');
   let response:Response;
   try{
-    response=await fetcher('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(fileId)+'?alt=media',{
+    response=await fetcher('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(fileId)+'?alt=media&supportsAllDrives=true',{
       method:'GET',signal,cache:'no-store',credentials:'omit',redirect:'error',
       headers:{Authorization:'Bearer '+providerToken}
     });
@@ -28,6 +28,6 @@ export async function fetchSchoolDriveImageBlob(
   if(contentType.toLowerCase().includes('text/html')){await response.body?.cancel();throw new SchoolDriveImageError('SCHOOL_DRIVE_IMAGE_UNAVAILABLE');}
   const blob=await response.blob();
   if(!blob.size||blob.size>40*1024*1024)throw new SchoolDriveImageError('SCHOOL_DRIVE_IMAGE_UNAVAILABLE');
-  const type=contentType.toLowerCase().startsWith('image/')?contentType:(blob.type||'image/jpeg');
+  const type=contentType.toLowerCase().startsWith('image/')?contentType:(blob.type.toLowerCase().startsWith('image/')?blob.type:'image/jpeg');
   return new Blob([blob],{type});
 }
