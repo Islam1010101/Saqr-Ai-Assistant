@@ -192,7 +192,7 @@ export default function ImageBookPages({pages,storageKey,ar,title,onBack,onClose
   const changeQuality=()=>{
     const nextWidth=!highQuality?1600:baseWidth;
     const cache= current && preloadCache.current.get(driveReaderImage(current.fileId,nextWidth));
-    setLoaded(Boolean(cache?.complete && cache.naturalWidth>0));
+    setLoaded(driveAccessToken ? loaded : Boolean(cache?.complete && cache.naturalWidth>0));
     setThumbnailFailed(false);setSourceMode('cdn');
     setHighQuality(v=>!v);
     revealControls();
