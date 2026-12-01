@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import DigitalLibraryDialog from './DigitalLibraryDialog';
 import PdfBookPages from './PdfBookPages';
 import ImageBookPages, { type ImageBookPage } from './ImageBookPages';
@@ -30,11 +30,8 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
   const allowDrivePreview = !viewOnly && (!schoolOnly || (Number.isSafeInteger(sourceSizeBytes) && Number(sourceSizeBytes) > 0 && Number(sourceSizeBytes) <= 20 * 1024 * 1024));
   const schoolFileId = schoolOnly ? schoolDriveFileId(source) : null;
   const [schoolToken,setSchoolToken] = useState<string | null>(null);
-  const [schoolSessionEmail,setSchoolSessionEmail] = useState<string | null>(null);
   const [checkingSchoolToken,setCheckingSchoolToken] = useState(schoolOnly);
   const [schoolOauthBusy,setSchoolOauthBusy] = useState(false);
-  const [imageDrivePermissionFailed,setImageDrivePermissionFailed] = useState(false);
-  const handleImageDrivePermissionError=useCallback(()=>setImageDrivePermissionFailed(true),[]);
   const schoolAccess = schoolOnly && schoolFileId && schoolToken
     ? {fileId:schoolFileId,token:schoolToken} : null;
   const [deviceAccount] = useState(() => readerDeviceAccount());
@@ -53,51 +50,34 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
   }, [bookKey, source, preview, schoolOnly, allowDrivePreview]);
   useEffect(()=>{if(schoolOnly && schoolAccess)setShowPreview(false);},[schoolOnly,schoolAccess?.token]);
   useEffect(() => {
-    if(!schoolOnly){
-      setCheckingSchoolToken(false);setSchoolToken(null);setSchoolSessionEmail(null);return;
-    }
+    if(!schoolOnly){setCheckingSchoolToken(false);setSchoolToken(null);return;}
+    if(!user?.id){setCheckingSchoolToken(false);return;}
     let active=true;
-    setCheckingSchoolToken(true);
     void supabase.auth.getSession().then(({data,error})=>{
       if(!active)return;
       const session=data.session;
-      const sessionEmail=session?.user?.email?.trim().toLowerCase() || '';
-      let approvedProfileEmail='';
-      let approvedRole='';
-      try{
-        const profile=JSON.parse(localStorage.getItem('current_user') || 'null') as {email?:unknown}|null;
-        approvedProfileEmail=typeof profile?.email==='string'?profile.email.trim().toLowerCase():'';
-        approvedRole=localStorage.getItem('user_type') || '';
-      }catch{/* Restricted local storage; the signed-in Supabase identity remains authoritative. */}
-      const approvedLocalSchoolProfile=approvedProfileEmail===sessionEmail &&
-        ['student','teacher','admin'].includes(approvedRole);
-      const sameSchoolAccount=!!sessionEmail && sessionEmail.endsWith('@falcon-school.com') &&
-        (user?.id ? session?.user?.id===user.id : approvedLocalSchoolProfile);
-      setSchoolSessionEmail(!error && sameSchoolAccount ? sessionEmail : null);
+      const sameSchoolAccount=!!session?.user?.email &&
+        session.user.id===user.id &&
+        session.user.email.toLowerCase().endsWith('@falcon-school.com');
       setSchoolToken(!error && sameSchoolAccount && session?.provider_token
         ? session.provider_token : null);
-    }).catch(()=>{
-      if(active){setSchoolToken(null);setSchoolSessionEmail(null);}
-    }).finally(()=>{
+    }).catch(()=>{if(active)setSchoolToken(null);}).finally(()=>{
       if(active)setCheckingSchoolToken(false);
     });
     return()=>{active=false;};
   },[schoolOnly,user?.id]);
   const enableSchoolReader = async() => {
-    const schoolEmail=(schoolSessionEmail || user?.email || '').trim().toLowerCase();
-    if(!schoolOnly || (!imagePages?.length && !schoolFileId) || !schoolEmail.endsWith('@falcon-school.com'))return;
+    if(!schoolOnly || !schoolFileId || !user?.email?.toLowerCase().endsWith('@falcon-school.com'))return;
     setSchoolOauthBusy(true);
     try {
-      const isHamletPhotoEdition=Boolean(imagePages?.length) && bookKey==='digital:en:EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo';
-      if(isHamletPhotoEdition)sessionStorage.removeItem('efips_drive_reader_return');
-      else sessionStorage.setItem('efips_drive_reader_return',bookKey);
+      sessionStorage.setItem('efips_drive_reader_return',bookKey);
       // New consent happens only after this button click. It does NOT alter
       // the normal sign-in scope required by every student or teacher.
       const {error:oauthError}=await supabase.auth.signInWithOAuth({
         provider:'google',
         options:{
           scopes:'https://www.googleapis.com/auth/drive.readonly',
-          redirectTo:window.location.origin+(isHamletPhotoEdition?'/?efips_hamlet_drive_return=1':'/?efips_google_student=1'),
+          redirectTo:window.location.origin+'/?efips_google_student=1',
           queryParams:{prompt:'consent',include_granted_scopes:'true'}
         }
       });
@@ -148,33 +128,8 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
         </nav>
       </header>}
       <div className="efips-reader-stage">
-        {imagePages?.length ? (
-          schoolOnly && (!schoolToken || imageDrivePermissionFailed) ? <section
-            className="efips-reader-fallback flex flex-col items-center justify-center gap-4 text-center px-5 py-8"
-            role="status" aria-live="polite">
-            <h3 className="text-xl font-black text-emerald-800 dark:text-emerald-200">
-              {ar?'القراءة عبر Google Drive المدرسي':'School Google Drive access'}
-            </h3>
-            <p className="max-w-xl text-sm leading-7 font-semibold">
-              {checkingSchoolToken
-                ? (ar?'جاري فحص صلاحية القراءة المدرسية...':'Checking your school Google access...')
-                : imageDrivePermissionFailed
-                  ? (ar?'انتهت صلاحية Google أو لم يعد الملف متاحًا لهذا الحساب. أعد منح إذن قراءة Drive.':'Google access expired or this account cannot read the image file. Re-authorize Drive access.')
-                  : (ar?'تم التحقق من حسابك المدرسي. اسمح مرة واحدة لصقر بقراءة صور هاملت من Google Drive، دون إعادة إدخال بريدك المدرسي.':'Your school account is verified. Allow EFIPS Reader to access Hamlet images in Google Drive once; you will not need to re-enter your school email.')}
-            </p>
-            {!checkingSchoolToken && (schoolSessionEmail || user?.email)?.toLowerCase().endsWith('@falcon-school.com') && <button
-              type="button" onClick={() => {void enableSchoolReader();}} disabled={schoolOauthBusy}
-              className="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black disabled:opacity-60">
-              {schoolOauthBusy?(ar?'جاري فتح Google...':'Opening Google...'):(ar?'السماح بقراءة ملفات Drive':'Allow Google Drive reading')}
-            </button>}
-            <button type="button" onClick={onBack} className="underline text-sky-700 dark:text-sky-300 text-sm font-bold">
-              {ar?'العودة لتفاصيل الكتاب':'Back to book details'}
-            </button>
-          </section> : <ImageBookPages pages={imagePages} storageKey={storageKey} ar={ar}
-            title={title} onBack={onBack} onClose={onClose}
-            driveAccessToken={schoolOnly ? schoolToken : null}
-            onDriveAccessError={handleImageDrivePermissionError}/>
-        ) : <>
+        {imagePages?.length ? <ImageBookPages pages={imagePages} storageKey={storageKey} ar={ar}
+          title={title} onBack={onBack} onClose={onClose}/> : <>
           {!error && (!schoolOnly || !!schoolAccess) && <div className="efips-reader-native" aria-hidden={showPreview}>
             <PdfBookPages key={`${storageKey || bookKey}:${attempt}`} bookKey={bookKey}
               storageKey={storageKey} ar={ar} schoolAccess={schoolAccess} onReady={() => setReady(true)}
