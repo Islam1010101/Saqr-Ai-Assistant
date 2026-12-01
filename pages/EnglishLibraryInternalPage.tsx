@@ -202,7 +202,7 @@ const SaqrAudioPlayer: React.FC<{ audioSrc: string; t: any }> = ({ audioSrc, t }
 };
 
 // --- 3. Component: BookModal ---
-const BookModal: React.FC<{ book: DigitalLibraryBook | null; onClose: () => void; t: any; progress?: PdfReadingState; autoOpen?: boolean }> = ({ book, onClose, t, progress, autoOpen=false }) => {
+export const BookModal: React.FC<{ book: DigitalLibraryBook | null; onClose: () => void; t: any; progress?: PdfReadingState; autoOpen?: boolean }> = ({ book, onClose, t, progress, autoOpen=false }) => {
     const { locale } = useLanguage();
     const [readerOpen, setReaderOpen] = useState(false);
     useEffect(() => { setReaderOpen(autoOpen); }, [book?.id, autoOpen]);
