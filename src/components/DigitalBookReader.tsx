@@ -30,6 +30,7 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
   const allowDrivePreview = !viewOnly && (!schoolOnly || (Number.isSafeInteger(sourceSizeBytes) && Number(sourceSizeBytes) > 0 && Number(sourceSizeBytes) <= 20 * 1024 * 1024));
   const schoolFileId = schoolOnly ? schoolDriveFileId(source) : null;
   const [schoolToken,setSchoolToken] = useState<string | null>(null);
+  const [schoolSessionEmail,setSchoolSessionEmail] = useState<string | null>(null);
   const [checkingSchoolToken,setCheckingSchoolToken] = useState(schoolOnly);
   const [schoolOauthBusy,setSchoolOauthBusy] = useState(false);
   const [imageDrivePermissionFailed,setImageDrivePermissionFailed] = useState(false);
@@ -52,24 +53,39 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
   }, [bookKey, source, preview, schoolOnly, allowDrivePreview]);
   useEffect(()=>{if(schoolOnly && schoolAccess)setShowPreview(false);},[schoolOnly,schoolAccess?.token]);
   useEffect(() => {
-    if(!schoolOnly){setCheckingSchoolToken(false);setSchoolToken(null);return;}
-    if(!user?.id){setCheckingSchoolToken(false);return;}
+    if(!schoolOnly){
+      setCheckingSchoolToken(false);setSchoolToken(null);setSchoolSessionEmail(null);return;
+    }
     let active=true;
+    setCheckingSchoolToken(true);
     void supabase.auth.getSession().then(({data,error})=>{
       if(!active)return;
       const session=data.session;
-      const sameSchoolAccount=!!session?.user?.email &&
-        session.user.id===user.id &&
-        session.user.email.toLowerCase().endsWith('@falcon-school.com');
+      const sessionEmail=session?.user?.email?.trim().toLowerCase() || '';
+      let approvedProfileEmail='';
+      let approvedRole='';
+      try{
+        const profile=JSON.parse(localStorage.getItem('current_user') || 'null') as {email?:unknown}|null;
+        approvedProfileEmail=typeof profile?.email==='string'?profile.email.trim().toLowerCase():'';
+        approvedRole=localStorage.getItem('user_type') || '';
+      }catch{/* Restricted local storage; the signed-in Supabase identity remains authoritative. */}
+      const approvedLocalSchoolProfile=approvedProfileEmail===sessionEmail &&
+        ['student','teacher','admin'].includes(approvedRole);
+      const sameSchoolAccount=!!sessionEmail && sessionEmail.endsWith('@falcon-school.com') &&
+        (user?.id ? session?.user?.id===user.id : approvedLocalSchoolProfile);
+      setSchoolSessionEmail(!error && sameSchoolAccount ? sessionEmail : null);
       setSchoolToken(!error && sameSchoolAccount && session?.provider_token
         ? session.provider_token : null);
-    }).catch(()=>{if(active)setSchoolToken(null);}).finally(()=>{
+    }).catch(()=>{
+      if(active){setSchoolToken(null);setSchoolSessionEmail(null);}
+    }).finally(()=>{
       if(active)setCheckingSchoolToken(false);
     });
     return()=>{active=false;};
   },[schoolOnly,user?.id]);
   const enableSchoolReader = async() => {
-    if(!schoolOnly || (!imagePages?.length && !schoolFileId) || !user?.email?.toLowerCase().endsWith('@falcon-school.com'))return;
+    const schoolEmail=(schoolSessionEmail || user?.email || '').trim().toLowerCase();
+    if(!schoolOnly || (!imagePages?.length && !schoolFileId) || !schoolEmail.endsWith('@falcon-school.com'))return;
     setSchoolOauthBusy(true);
     try {
       sessionStorage.setItem('efips_drive_reader_return',bookKey);
@@ -142,9 +158,9 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
                 ? (ar?'جاري فحص صلاحية القراءة المدرسية...':'Checking your school Google access...')
                 : imageDrivePermissionFailed
                   ? (ar?'انتهت صلاحية Google أو لم يعد الملف متاحًا لهذا الحساب. أعد منح إذن قراءة Drive.':'Google access expired or this account cannot read the image file. Re-authorize Drive access.')
-                  : (ar?'هذا الإصدار محفوظ بصلاحيات Google Drive المدرسية. اسمح للقارئ بالوصول إلى الصور بحسابك المدرسي.':'This edition is stored with school Google Drive permissions. Allow the reader to access its page images with your school account.')}
+                  : (ar?'تم التحقق من حسابك المدرسي. اسمح مرة واحدة لصقر بقراءة صور هاملت من Google Drive، دون إعادة إدخال بريدك المدرسي.':'Your school account is verified. Allow EFIPS Reader to access Hamlet images in Google Drive once; you will not need to re-enter your school email.')}
             </p>
-            {!checkingSchoolToken && user?.email?.toLowerCase().endsWith('@falcon-school.com') && <button
+            {!checkingSchoolToken && (schoolSessionEmail || user?.email)?.toLowerCase().endsWith('@falcon-school.com') && <button
               type="button" onClick={() => {void enableSchoolReader();}} disabled={schoolOauthBusy}
               className="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black disabled:opacity-60">
               {schoolOauthBusy?(ar?'جاري فتح Google...':'Opening Google...'):(ar?'السماح بقراءة ملفات Drive':'Allow Google Drive reading')}
