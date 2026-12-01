@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { clampPdfPage, parsePdfPage, readPdfState, writePdfState } from '../utils/pdfReadingState';
 import { fetchSchoolDriveImageBlob, SchoolDriveImageError } from '../utils/schoolDriveImage';
+import { useSchoolDriveImageAccess } from './SchoolDriveImageAccessContext';
 
 export type ImageBookPage = {page:number; fileId:string};
 
@@ -11,11 +12,9 @@ export const driveReaderImage = (id:string,width:number) =>
 export const driveBackupImage = (id:string,width:number) =>
   'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+width;
 
-export default function ImageBookPages({pages,storageKey,ar,title,onBack,onClose,driveAccessToken=null,onDriveAccessError}:{
+export default function ImageBookPages({pages,storageKey,ar,title,onBack,onClose}:{
   pages:ReadonlyArray<ImageBookPage>;storageKey:string|null;ar:boolean;
   title:string;onBack:()=>void;onClose:()=>void;
-  /** Optional browser-only Google Drive token for school-restricted page images. */
-  driveAccessToken?:string|null;onDriveAccessError?:()=>void;
 }){
   const initial=useRef(readPdfState(storageKey,.25)).current;
   const baseWidth=useRef(typeof window!=='undefined' ? fastImageWidth(window.innerWidth) : 1100).current;
@@ -30,7 +29,6 @@ export default function ImageBookPages({pages,storageKey,ar,title,onBack,onClose
   const [loaded,setLoaded]=useState(false);
   const [sourceMode,setSourceMode]=useState<'cdn'|'drive'>('cdn');
   const [thumbnailFailed,setThumbnailFailed]=useState(false);
-  const [authorizedImageUrl,setAuthorizedImageUrl]=useState<string|null>(null);
   const [refresh,setRefresh]=useState(0);
   const [controlsVisible,setControlsVisible]=useState(true);
   const preloadCache=useRef(new Map<string,HTMLImageElement>());
@@ -39,6 +37,8 @@ export default function ImageBookPages({pages,storageKey,ar,title,onBack,onClose
   const suppressClick=useRef(false);
   const hideTimer=useRef<number|null>(null);
   const current=pages[page-1];
+  const {driveAccessToken,onDriveAccessError}=useSchoolDriveImageAccess();
+  const [authorizedImageUrl,setAuthorizedImageUrl]=useState<string|null>(null);
 
   useEffect(()=>{
     if(!current || !driveAccessToken){setAuthorizedImageUrl(null);return;}
@@ -47,14 +47,14 @@ export default function ImageBookPages({pages,storageKey,ar,title,onBack,onClose
     let objectUrl:string|null=null;
     setLoaded(false);setThumbnailFailed(false);setAuthorizedImageUrl(null);
     void fetchSchoolDriveImageBlob(current.fileId,driveAccessToken,controller.signal).then(blob=>{
+      if(!active)return;
       objectUrl=URL.createObjectURL(blob);
-      if(active)setAuthorizedImageUrl(objectUrl);
-      else URL.revokeObjectURL(objectUrl);
+      setAuthorizedImageUrl(objectUrl);
     }).catch(error=>{
       if(!active)return;
       if(error instanceof SchoolDriveImageError &&
         (error.code==='SCHOOL_DRIVE_TOKEN_EXPIRED'||error.code==='SCHOOL_DRIVE_PERMISSION_REQUIRED'))
-        onDriveAccessError?.();
+        onDriveAccessError();
       setThumbnailFailed(true);setControlsVisible(true);
     });
     return()=>{active=false;controller.abort();if(objectUrl)URL.revokeObjectURL(objectUrl);};
@@ -85,10 +85,10 @@ export default function ImageBookPages({pages,storageKey,ar,title,onBack,onClose
     if(next===page)return;
     setTurnDirection(next>page?'next':'prev');
     setPage(next);setPageInput(String(next));setSourceMode('cdn');
-    const cached=pages[next-1] && preloadCache.current.get(driveReaderImage(pages[next-1].fileId,width));
-    setLoaded(Boolean(cached?.complete && cached.naturalWidth>0));
+    const cached=!driveAccessToken && pages[next-1] && preloadCache.current.get(driveReaderImage(pages[next-1].fileId,width));
+    setLoaded(Boolean(!driveAccessToken && cached?.complete && cached.naturalWidth>0));
     setThumbnailFailed(false);
-  },[pages,page,width]);
+  },[pages,page,width,driveAccessToken]);
 
   useEffect(()=>{
     const listener=(event:KeyboardEvent)=>{
@@ -192,7 +192,7 @@ export default function ImageBookPages({pages,storageKey,ar,title,onBack,onClose
   const changeQuality=()=>{
     const nextWidth=!highQuality?1600:baseWidth;
     const cache= current && preloadCache.current.get(driveReaderImage(current.fileId,nextWidth));
-    setLoaded(Boolean(cache?.complete && cache.naturalWidth>0));
+    setLoaded(driveAccessToken ? loaded : Boolean(cache?.complete && cache.naturalWidth>0));
     setThumbnailFailed(false);setSourceMode('cdn');
     setHighQuality(v=>!v);
     revealControls();
@@ -247,7 +247,7 @@ export default function ImageBookPages({pages,storageKey,ar,title,onBack,onClose
               src={driveAccessToken ? authorizedImageUrl! : imageUrl(current.fileId)} loading="eager" decoding="async"
               alt={ar?'صفحة '+page+' من '+pages.length:'Page '+page+' of '+pages.length}
               referrerPolicy={driveAccessToken ? undefined : 'no-referrer'}
-              onLoad={()=>setLoaded(true)} onError={advanceImageSource}/>}
+              onLoad={()=>setLoaded(true)} onError={advanceImageSource}/>} 
           </div>}
     </div>
 

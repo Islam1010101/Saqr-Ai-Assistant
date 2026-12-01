@@ -22,7 +22,7 @@ export async function fetchSchoolDriveImageBlob(
     throw new SchoolDriveImageError('SCHOOL_DRIVE_NETWORK');
   }
   if(response.status===401){await response.body?.cancel();throw new SchoolDriveImageError('SCHOOL_DRIVE_TOKEN_EXPIRED');}
-  if(response.status===403){await response.body?.cancel();throw new SchoolDriveImageError('SCHOOL_DRIVE_PERMISSION_REQUIRED');}
+  if(response.status===403||response.status===404){await response.body?.cancel();throw new SchoolDriveImageError('SCHOOL_DRIVE_PERMISSION_REQUIRED');}
   if(!response.ok){await response.body?.cancel();throw new SchoolDriveImageError('SCHOOL_DRIVE_IMAGE_UNAVAILABLE');}
   const contentType=response.headers.get('content-type')||'';
   if(contentType.toLowerCase().includes('text/html')){await response.body?.cancel();throw new SchoolDriveImageError('SCHOOL_DRIVE_IMAGE_UNAVAILABLE');}

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import DigitalLibraryDialog from './DigitalLibraryDialog';
 import PdfBookPages from './PdfBookPages';
 import ImageBookPages, { type ImageBookPage } from './ImageBookPages';
@@ -32,8 +32,6 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
   const [schoolToken,setSchoolToken] = useState<string | null>(null);
   const [checkingSchoolToken,setCheckingSchoolToken] = useState(schoolOnly);
   const [schoolOauthBusy,setSchoolOauthBusy] = useState(false);
-  const [imageDrivePermissionFailed,setImageDrivePermissionFailed] = useState(false);
-  const handleImageDrivePermissionError=useCallback(()=>setImageDrivePermissionFailed(true),[]);
   const schoolAccess = schoolOnly && schoolFileId && schoolToken
     ? {fileId:schoolFileId,token:schoolToken} : null;
   const [deviceAccount] = useState(() => readerDeviceAccount());
@@ -69,7 +67,7 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
     return()=>{active=false;};
   },[schoolOnly,user?.id]);
   const enableSchoolReader = async() => {
-    if(!schoolOnly || (!imagePages?.length && !schoolFileId) || !user?.email?.toLowerCase().endsWith('@falcon-school.com'))return;
+    if(!schoolOnly || !schoolFileId || !user?.email?.toLowerCase().endsWith('@falcon-school.com'))return;
     setSchoolOauthBusy(true);
     try {
       sessionStorage.setItem('efips_drive_reader_return',bookKey);
@@ -130,33 +128,8 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
         </nav>
       </header>}
       <div className="efips-reader-stage">
-        {imagePages?.length ? (
-          schoolOnly && (!schoolToken || imageDrivePermissionFailed) ? <section
-            className="efips-reader-fallback flex flex-col items-center justify-center gap-4 text-center px-5 py-8"
-            role="status" aria-live="polite">
-            <h3 className="text-xl font-black text-emerald-800 dark:text-emerald-200">
-              {ar?'القراءة عبر Google Drive المدرسي':'School Google Drive access'}
-            </h3>
-            <p className="max-w-xl text-sm leading-7 font-semibold">
-              {checkingSchoolToken
-                ? (ar?'جاري فحص صلاحية القراءة المدرسية...':'Checking your school Google access...')
-                : imageDrivePermissionFailed
-                  ? (ar?'انتهت صلاحية Google أو لم يعد الملف متاحًا لهذا الحساب. أعد منح إذن قراءة Drive.':'Google access expired or this account cannot read the image file. Re-authorize Drive access.')
-                  : (ar?'هذا الإصدار محفوظ بصلاحيات Google Drive المدرسية. اسمح للقارئ بالوصول إلى الصور بحسابك المدرسي.':'This edition is stored with school Google Drive permissions. Allow the reader to access its page images with your school account.')}
-            </p>
-            {!checkingSchoolToken && user?.email?.toLowerCase().endsWith('@falcon-school.com') && <button
-              type="button" onClick={() => {void enableSchoolReader();}} disabled={schoolOauthBusy}
-              className="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black disabled:opacity-60">
-              {schoolOauthBusy?(ar?'جاري فتح Google...':'Opening Google...'):(ar?'السماح بقراءة ملفات Drive':'Allow Google Drive reading')}
-            </button>}
-            <button type="button" onClick={onBack} className="underline text-sky-700 dark:text-sky-300 text-sm font-bold">
-              {ar?'العودة لتفاصيل الكتاب':'Back to book details'}
-            </button>
-          </section> : <ImageBookPages pages={imagePages} storageKey={storageKey} ar={ar}
-            title={title} onBack={onBack} onClose={onClose}
-            driveAccessToken={schoolOnly ? schoolToken : null}
-            onDriveAccessError={handleImageDrivePermissionError}/>
-        ) : <>
+        {imagePages?.length ? <ImageBookPages pages={imagePages} storageKey={storageKey} ar={ar}
+          title={title} onBack={onBack} onClose={onClose}/> : <>
           {!error && (!schoolOnly || !!schoolAccess) && <div className="efips-reader-native" aria-hidden={showPreview}>
             <PdfBookPages key={`${storageKey || bookKey}:${attempt}`} bookKey={bookKey}
               storageKey={storageKey} ar={ar} schoolAccess={schoolAccess} onReady={() => setReady(true)}
