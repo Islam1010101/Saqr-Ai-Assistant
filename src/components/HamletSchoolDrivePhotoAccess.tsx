@@ -30,9 +30,8 @@ export default function HamletSchoolDrivePhotoAccess({book,locale,onBack,onClose
     profileEmail=typeof profile?.email==='string'?profile.email.trim().toLowerCase():'';
     role=localStorage.getItem('user_type')||'';
    }catch{/* Restricted browser storage: fail closed. */}
-   const providerIsGoogle=!!session?.user?.identities?.some(identity=>identity.provider==='google');
    const approvedProfile=profileEmail===email&&['student','teacher','admin'].includes(role);
-   const validSchoolSession=!error&&email.endsWith(SCHOOL_DOMAIN)&&approvedProfile&&providerIsGoogle;
+   const validSchoolSession=!error&&!!session?.user?.email_confirmed_at&&email.endsWith(SCHOOL_DOMAIN)&&approvedProfile;
    setSchoolSessionEmail(validSchoolSession?email:null);
    setDriveAccessToken(validSchoolSession&&session?.provider_token?session.provider_token:null);
   }).catch(()=>{
