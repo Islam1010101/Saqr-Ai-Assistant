@@ -88,20 +88,21 @@ export default function DigitalBookReader({ title, source, bookKey, locale, onBa
     if(!schoolOnly || (!imagePages?.length && !schoolFileId) || !schoolEmail.endsWith('@falcon-school.com'))return;
     setSchoolOauthBusy(true);
     try {
-      sessionStorage.setItem('efips_drive_reader_return',bookKey);
+      const isHamletPhotoEdition=Boolean(imagePages?.length) && bookKey==='digital:en:EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo';
+      if(!isHamletPhotoEdition)sessionStorage.setItem('efips_drive_reader_return',bookKey);
       // New consent happens only after this button click. It does NOT alter
       // the normal sign-in scope required by every student or teacher.
       const {error:oauthError}=await supabase.auth.signInWithOAuth({
         provider:'google',
         options:{
           scopes:'https://www.googleapis.com/auth/drive.readonly',
-          redirectTo:window.location.origin+'/?efips_google_student=1',
+          redirectTo:window.location.origin+(isHamletPhotoEdition?'/?efips_hamlet_drive_return=1':'/?efips_google_student=1'),
           queryParams:{prompt:'consent',include_granted_scopes:'true'}
         }
       });
       if(oauthError)throw oauthError;
     } catch {
-      sessionStorage.removeItem('efips_drive_reader_return');
+      if(!(Boolean(imagePages?.length) && bookKey==='digital:en:EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo'))sessionStorage.removeItem('efips_drive_reader_return');
       setError(new Error('SCHOOL_DRIVE_PERMISSION_REQUIRED'));
       setSchoolOauthBusy(false);
     }
