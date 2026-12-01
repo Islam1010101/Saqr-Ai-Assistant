@@ -87,7 +87,7 @@ export default function GoogleSchoolReturn() {
         localStorage.setItem('user_type', role);
         const pendingBook = sessionStorage.getItem('efips_drive_reader_return') || '';
         sessionStorage.removeItem('efips_drive_reader_return');
-        const match = /^digital:en:(?:EN_NEW_[0-9]{8}_[0-9]{2}|EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo)$/.exec(pendingBook);
+        const match = /^digital:en:(EN_NEW_[0-9]{8}_[0-9]{2}|EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo)$/.exec(pendingBook);
         window.location.replace(window.location.origin +
           (match ? '/#/digital-library/english?open=' + encodeURIComponent(match[1]) : '/#/home'));
       } catch (caught) {
