@@ -6,7 +6,7 @@ import type { EfipsFeatureMap } from './efipsFeatures';
  */
 export type SchoolFeatureAccess = {role:'student'|'teacher'|'admin';features:EfipsFeatureMap};
 type Verified = {token:string;verifiedAt:number;access:SchoolFeatureAccess};
-const CACHE_MS=30_000;
+const CACHE_MS=90_000;
 let verified:Verified|null=null;
 let pending:{token:string;promise:Promise<SchoolFeatureAccess>}|null=null;
 let authGeneration=0;
