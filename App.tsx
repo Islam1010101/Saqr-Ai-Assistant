@@ -269,7 +269,7 @@ const Header: React.FC = () => {
     refresh();
     // One refresh when the tab regains focus; concurrent route/orbit requests
     // share the same verified JWT request rather than flashing hidden links.
-    const onFocus = () => refresh(true);
+    const onFocus = () => refresh();
     window.addEventListener('focus',onFocus);
     return () => {live=false;window.removeEventListener('focus',onFocus);};
   }, [location.pathname]);
