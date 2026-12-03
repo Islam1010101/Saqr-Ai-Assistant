@@ -25,7 +25,7 @@ export default function SchoolFeatureRoute({feature,children}:{
   // A recently verified school JWT may be reused during normal navigation.
   // Returning to the tab always forces a fresh server check; denial stays fail-closed.
   check();
-  const onFocus=()=>check(true);
+  const onFocus=()=>check();
   window.addEventListener('focus',onFocus);
   return ()=>{live=false;window.removeEventListener('focus',onFocus)};
  },[feature]);
