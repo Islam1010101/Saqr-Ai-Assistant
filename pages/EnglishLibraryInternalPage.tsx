@@ -213,7 +213,7 @@ export const BookModal: React.FC<{ book: DigitalLibraryBook | null; onClose: () 
 
     if (!book) return null;
     if (readerOpen && String(book.id).startsWith('EFIPS_ADD_')) return <NewCatalogDigitalReader title={book.title} source={book.driveLink} locale={locale} onBack={()=>setReaderOpen(false)} onClose={onClose}/>;
-    if (readerOpen && String(book.id)==='EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo') return <React.Suspense fallbac    if (readerOpen) return <React.Suspense fallback={
+    if (readerOpen) return <React.Suspense fallback={
         <DigitalLibraryDialog title={book.title} variant="reader" onClose={onClose}>
             <section className="efips-book-reader flex items-center justify-center p-8" role="status">
                 {locale==='ar'?'جاري فتح قارئ صقر الزجاجي...':'Opening the EFIPS glass book reader...'}
