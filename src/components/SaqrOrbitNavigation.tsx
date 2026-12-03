@@ -118,7 +118,7 @@ export default function SaqrOrbitNavigation({
     }).catch(()=>{if(live)setSchoolAccess(null)});
     // On initial mount reuse the same verified request as the site header.
     void refresh();
-    const onFocus=()=>{void getSchoolFeatureAccess(true).then(value=>{
+    const onFocus=()=>{void getSchoolFeatureAccess().then(value=>{
       if(live)setSchoolAccess(value);
     }).catch(()=>{if(live)setSchoolAccess(null)})};
     window.addEventListener('focus',onFocus);
