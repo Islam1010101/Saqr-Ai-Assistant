@@ -44,8 +44,8 @@ const translations = {
         bubble: "فخورين بالإمارات",
         homelandTitle: "معلومات عن وطني",
         visitorsLabel: "زوار البوابة:",
-        upcomingEvents: "إجازة عيد الإتحاد 55",
-        startsIn: "تبدأ إجازة عيد الإتحاد خلال:",
+        upcomingEvents: "إجازة نهاية الفصل الدراسي الأول",
+        startsIn: "تبدأ إجازة نهاية الفصل الدراسي الأول خلال:",
         dayUnit: "يوم",
         daysUnit: "أيام",
         newBadge: "جديد",
@@ -109,8 +109,8 @@ const translations = {
         bubble: "Proud of the UAE",
         homelandTitle: "Information About My Country",
         visitorsLabel: "Portal Visitors:",
-        upcomingEvents: "55th UAE National Day Break",
-        startsIn: "UAE National Day break starts in:",
+        upcomingEvents: "First Term Break",
+        startsIn: "First Term break starts in:",
         dayUnit: "Day",
         daysUnit: "Days",
         newBadge: "NEW",
@@ -177,7 +177,7 @@ const HOMELAND_FACTS = [
 
 interface BurstItem { id: number; tx: number; ty: number; rot: number; color: string; }
 interface SparkleItem { id: number; x: number; y: number; }
-interface FlagFlyItem { id: number; x: number; y: number; rot: number; }
+interface BreakFlyItem { id: number; x: number; y: number; rot: number; }
 
 const StarIcon = ({ className }: { className: string }) => (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -321,7 +321,7 @@ const HomePage: React.FC = () => {
     const [newsPaused, setNewsPaused] = useState(false);
     const [daysLeft, setDaysLeft] = useState<number | null>(null);
     const [sparkles, setSparkles] = useState<SparkleItem[]>([]);
-    const [flyingFlags, setFlyingFlags] = useState<FlagFlyItem[]>([]);
+    const [flyingPages, setFlyingPages] = useState<BreakFlyItem[]>([]);
     
     const [borrowedBooks, setBorrowedBooks] = useState<any[]>([]);
     const [teacherSchedule, setTeacherSchedule] = useState<TeacherLibrarySlot[]>([]);
@@ -512,7 +512,7 @@ const HomePage: React.FC = () => {
     useEffect(() => {
         const updateCountdown = () => {
             const now = new Date().getTime();
-            const targetDate = new Date('2026-12-02T00:00:00').getTime();
+            const targetDate = new Date('2026-12-11T00:00:00').getTime();
             const distance = targetDate - now;
             if (distance > 0) setDaysLeft(Math.ceil(distance / (1000 * 60 * 60 * 24)));
             else setDaysLeft(0);
@@ -592,17 +592,17 @@ const HomePage: React.FC = () => {
         }, 1500);
     };
 
-    const handleNationalDayCelebration = (e: React.MouseEvent) => {
+    const handleBreakCelebration = (e: React.MouseEvent) => {
         const rect = e.currentTarget.getBoundingClientRect();
-        const newFlags: FlagFlyItem[] = Array.from({ length: 12 }).map(() => ({
+        const newPages: BreakFlyItem[] = Array.from({ length: 12 }).map(() => ({
             id: Math.random(),
             x: rect.left + rect.width / 2 + (Math.random() - 0.5) * 260,
             y: rect.top + (Math.random() - 0.5) * 140,
             rot: (Math.random() - 0.5) * 45
         }));
-        setFlyingFlags(prev => [...prev, ...newFlags]);
+        setFlyingPages(prev => [...prev, ...newPages]);
         setTimeout(() => {
-            setFlyingFlags(prev => prev.filter(f => !newFlags.some(nf => nf.id === f.id)));
+            setFlyingPages(prev => prev.filter(f => !newPages.some(nf => nf.id === f.id)));
         }, 1800);
     };
 
@@ -638,10 +638,10 @@ const HomePage: React.FC = () => {
                 </div>
             ))}
 
-            {flyingFlags.map(f => (
+            {flyingPages.map(f => (
                 <div key={f.id} className="fixed z-[9999] pointer-events-none animate-flag-float" style={{ left: f.x, top: f.y, transform: `rotate(${f.rot}deg)` }}>
                     <div className="p-1 bg-white/90 rounded-lg shadow-xl border border-amber-300">
-                        <UaeFlagIcon className="w-8 h-6" />
+                        <BookIcon />
                     </div>
                 </div>
             ))}
@@ -908,33 +908,24 @@ const HomePage: React.FC = () => {
 
                             <RevealSection delay={700}>
                                 <div 
-                                    onClick={handleNationalDayCelebration}
-                                    className="efips-home-info-card group relative bg-gradient-to-br from-white via-emerald-50/40 to-rose-50/40 dark:from-slate-900 dark:via-emerald-950/20 dark:to-rose-950/20 p-6 rounded-[2rem] border-4 border-emerald-500/80 dark:border-emerald-600 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between items-center text-center h-full overflow-hidden cursor-pointer active:scale-95"
+                                    onClick={handleBreakCelebration}
+                                    className="efips-home-info-card group relative bg-gradient-to-br from-white via-sky-50/70 to-indigo-50/70 dark:from-slate-900 dark:via-sky-950/30 dark:to-indigo-950/30 p-6 rounded-[2rem] border-4 border-sky-400/80 dark:border-sky-700 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between items-center text-center h-full overflow-hidden cursor-pointer active:scale-95"
                                 >
-                                    <div className="absolute top-0 left-0 right-0 h-2 flex">
-                                        <div className="bg-[#ff0000] w-1/4"></div>
-                                        <div className="bg-[#00732f] w-1/4"></div>
-                                        <div className="bg-white w-1/4"></div>
-                                        <div className="bg-black w-1/4"></div>
-                                    </div>
+                                    <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-sky-400 via-indigo-400 to-amber-300"></div>
 
-                                    <div className="absolute -right-3 -bottom-3 opacity-15 dark:opacity-20 pointer-events-none transform -rotate-12 group-hover:scale-110 transition-transform duration-500">
-                                        <UaeFlagIcon className="w-28 h-20" />
+                                    <div className="absolute -right-3 -bottom-3 opacity-10 dark:opacity-15 pointer-events-none transform -rotate-12 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500 text-sky-500">
+                                        <svg className="w-32 h-32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                                     </div>
-                                    <div className="absolute -left-3 -top-3 opacity-10 dark:opacity-15 pointer-events-none transform rotate-12 group-hover:scale-110 transition-transform duration-500">
-                                        <UaeFlagIcon className="w-24 h-16" />
+                                    <div className="absolute -left-3 -top-3 opacity-10 dark:opacity-15 pointer-events-none transform rotate-12 group-hover:scale-110 transition-transform duration-500 text-indigo-500">
+                                        <svg className="w-24 h-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2"><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                     </div>
 
                                     <div className="flex items-center justify-center gap-2 mb-1 mt-1 relative z-10">
-                                        <div className="animate-flag-wave origin-bottom-left">
-                                            <UaeFlagIcon className="w-6 h-4 rounded-sm shadow" />
-                                        </div>
-                                        <span className="bg-gradient-to-r from-red-600 via-emerald-600 to-slate-900 dark:from-red-400 dark:via-emerald-400 dark:to-white bg-clip-text text-transparent font-black text-xs md:text-sm tracking-wide">
+                                        <div className="text-sky-600 dark:text-sky-400"><BookIcon /></div>
+                                        <span className="bg-gradient-to-r from-sky-700 via-indigo-600 to-amber-600 dark:from-sky-300 dark:via-indigo-300 dark:to-amber-200 bg-clip-text text-transparent font-black text-xs md:text-sm tracking-wide">
                                             {t('upcomingEvents')}
                                         </span>
-                                        <div className="animate-flag-wave-delayed origin-bottom-right">
-                                            <UaeFlagIcon className="w-6 h-4 rounded-sm shadow" />
-                                        </div>
+                                        <div className="text-indigo-600 dark:text-indigo-400"><ScheduleIcon /></div>
                                     </div>
 
                                     <div className="flex flex-col items-center my-1 relative z-10">
@@ -942,22 +933,22 @@ const HomePage: React.FC = () => {
                                             {t('startsIn')}
                                         </span>
                                         <div className="flex items-baseline gap-2">
-                                            <span className="text-2xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ff0000] via-[#00732f] to-slate-900 dark:to-white drop-shadow-sm">
+                                            <span className="text-2xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-amber-500 dark:from-sky-300 dark:via-indigo-300 dark:to-amber-200 drop-shadow-sm">
                                                 {daysLeft !== null ? daysLeft : 0}
                                             </span>
-                                            <span className="text-xs font-black text-emerald-700 dark:text-emerald-400 uppercase">
+                                            <span className="text-xs font-black text-indigo-700 dark:text-indigo-300 uppercase">
                                                 {daysLeft === 1 ? t('dayUnit') : t('daysUnit')}
                                             </span>
                                         </div>
                                     </div>
 
-                                    <div className="flex items-center gap-2 mt-2 relative z-10 bg-white/90 dark:bg-slate-800/90 px-3.5 py-1 rounded-full border border-emerald-200 dark:border-emerald-800 shadow-sm">
-                                        <span className="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
+                                    <div className="flex items-center gap-2 mt-2 relative z-10 bg-white/90 dark:bg-slate-800/90 px-3.5 py-1 rounded-full border border-sky-200 dark:border-sky-800 shadow-sm">
+                                        <span className="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
                                         <span className="text-[11px] font-black text-slate-700 dark:text-slate-200">
-                                            {isAr ? '2 ديسمبر 2026' : '2 December 2026'}
+                                            {isAr ? '11 ديسمبر 2026' : '11 December 2026'}
                                         </span>
-                                        <span className="text-[10px] font-black px-1.5 py-0.2 bg-gradient-to-r from-red-600 to-emerald-600 text-white rounded-full">
-                                            55
+                                        <span className="text-[10px] font-black px-1.5 py-0.2 bg-gradient-to-r from-sky-600 to-indigo-600 text-white rounded-full">
+                                            {isAr ? 'بداية الإجازة' : 'Break begins'}
                                         </span>
                                     </div>
                                 </div>
