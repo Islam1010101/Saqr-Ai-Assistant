@@ -49,27 +49,31 @@ Deno.serve(async(req:Request)=>{
   let body:any={};
   try{body=await req.json()}catch{return reply(400,{error:"INVALID_BODY"})}
   const action=String(body.action||"my-access");
-  const {data:ctrl,error:ctrlError}=await db.from("efips_account_access_controls")
-    .select("disabled_at,login_role").eq("email",email).maybeSingle();
-  if(ctrlError)return reply(503,{error:"ACCESS_DIRECTORY_UNAVAILABLE"});
-  if(ctrl?.disabled_at)return reply(403,{error:"ACCOUNT_DISABLED"});
-
   const getRole=async(target:string):Promise<{role:Role;teacherId?:string;studentId?:string}|null>=>{
     if(!schoolEmail(target))return null;
-    const {data:staff,error:staffError}=await db.from("efips_google_staff_accounts")
-      .select("teacher_id,role").eq("email",target).maybeSingle();
-    if(staffError)throw Error("STAFF_DIRECTORY_UNAVAILABLE");
+    const studentId=/^(\d{6,7})@falcon-school\.com$/.exec(target)?.[1];
+    const [staffResult,studentResult]=await Promise.all([
+      db.from("efips_google_staff_accounts").select("teacher_id,role").eq("email",target).maybeSingle(),
+      studentId
+        ? db.from("students").select("student_id").eq("student_id",studentId).maybeSingle()
+        : Promise.resolve({data:null,error:null})
+    ]);
+    if(staffResult.error)throw Error("STAFF_DIRECTORY_UNAVAILABLE");
+    const staff=staffResult.data;
     if(staff && (staff.role==="admin"||staff.role==="teacher") && staff.teacher_id)
       return {role:staff.role,teacherId:String(staff.teacher_id)};
-    const studentId=/^(\d{6,7})@falcon-school\.com$/.exec(target)?.[1];
     if(!studentId)return null;
-    const {data:student,error:studentError}=await db.from("students").select("student_id")
-      .eq("student_id",studentId).maybeSingle();
-    if(studentError)throw Error("STUDENT_DIRECTORY_UNAVAILABLE");
-    return student?{role:"student",studentId}:null;
+    if(studentResult.error)throw Error("STUDENT_DIRECTORY_UNAVAILABLE");
+    return studentResult.data?{role:"student",studentId}:null;
   };
   try{
-    const who=await getRole(email);
+    const [ctrlResult,who]=await Promise.all([
+      db.from("efips_account_access_controls").select("disabled_at,login_role").eq("email",email).maybeSingle(),
+      getRole(email)
+    ]);
+    if(ctrlResult.error)return reply(503,{error:"ACCESS_DIRECTORY_UNAVAILABLE"});
+    const ctrl=ctrlResult.data;
+    if(ctrl?.disabled_at)return reply(403,{error:"ACCOUNT_DISABLED"});
     if(!who || (ctrl?.login_role && !["both",who.role].includes(ctrl.login_role)))
       return reply(403,{error:"REGISTERED_SCHOOL_ACCOUNT_REQUIRED"});
     const getOverrides=async(target:string)=>{
@@ -126,10 +130,12 @@ Deno.serve(async(req:Request)=>{
     if(who.role!=="admin")return reply(403,{error:"ADMIN_REQUIRED"});
     const target=String(body.email||"").trim().toLowerCase();
     if(!schoolEmail(target))return reply(400,{error:"VALID_SCHOOL_EMAIL_REQUIRED"});
-    const {data:targetControl,error:targetError}=await db.from("efips_account_access_controls")
-      .select("disabled_at").eq("email",target).maybeSingle();
-    if(targetError)return reply(503,{error:"TARGET_DIRECTORY_UNAVAILABLE"});
-    const targetProfile=await getRole(target);
+    const [targetControlResult,targetProfile]=await Promise.all([
+      db.from("efips_account_access_controls").select("disabled_at").eq("email",target).maybeSingle(),
+      getRole(target)
+    ]);
+    if(targetControlResult.error)return reply(503,{error:"TARGET_DIRECTORY_UNAVAILABLE"});
+    const targetControl=targetControlResult.data;
     if(!targetProfile)return reply(404,{error:"TARGET_NOT_FOUND"});
     if(action==="admin-get"){
       return reply(200,{ok:true,email:target,...await resolve(target,targetProfile),disabled:!!targetControl?.disabled_at});
