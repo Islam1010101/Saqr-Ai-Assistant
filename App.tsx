@@ -7,7 +7,6 @@ import { HashRouter, Routes, Route, Link, useLocation, Navigate } from 'react-ro
 // ==========================================
 import Login from './pages/Login';
 import GoogleSchoolReturn from './src/components/GoogleSchoolReturn';
-import HamletDriveReturn from './src/components/HamletDriveReturn';
 import GoogleTeacherReturn from './src/components/GoogleTeacherReturn';
 import HomePage from './pages/HomePage';
 import SaqrLearningPage from './pages/SaqrLearningPage';
@@ -753,7 +752,7 @@ const App: React.FC = () => {
     <ApplicationErrorBoundary>
       <ThemeProvider>
         <LanguageProvider>
-          {new URLSearchParams(window.location.search).get('efips_hamlet_drive_return') === '1' ? <HamletDriveReturn /> : new URLSearchParams(window.location.search).get('efips_google_teacher') === '1' ? <GoogleTeacherReturn /> : new URLSearchParams(window.location.search).get('efips_google_student') === '1' ? <GoogleSchoolReturn /> : <HashRouter key={catalogRevision}><MainLayout /></HashRouter>}
+          {new URLSearchParams(window.location.search).get('efips_google_teacher') === '1' ? <GoogleTeacherReturn /> : new URLSearchParams(window.location.search).get('efips_google_student') === '1' ? <GoogleSchoolReturn /> : <HashRouter key={catalogRevision}><MainLayout /></HashRouter>}
         </LanguageProvider>
       </ThemeProvider>
     </ApplicationErrorBoundary>
