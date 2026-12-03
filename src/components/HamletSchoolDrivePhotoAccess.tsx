@@ -7,6 +7,12 @@ import {supabase} from '../utils/supabase';
 
 const HAMLET_ID='EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo';
 const SCHOOL_DOMAIN='@falcon-school.com';
+const PREVIOUS_DRIVE_TOKEN_KEY='efips_hamlet_previous_drive_token';
+const tokenFingerprint=(token:string)=>{
+ let hash=2166136261;
+ for(let i=0;i<token.length;i++)hash=Math.imul(hash^token.charCodeAt(i),16777619);
+ return (hash>>>0).toString(16);
+};
 
 export default function HamletSchoolDrivePhotoAccess({book,locale,onBack,onClose,children}:{
  book:DigitalLibraryBook;locale:string;onBack:()=>void;onClose:()=>void;children:ReactNode;
@@ -49,6 +55,10 @@ export default function HamletSchoolDrivePhotoAccess({book,locale,onBack,onClose
   if(!schoolSessionEmail?.endsWith(SCHOOL_DOMAIN)||busy)return;
   setBusy(true);
   try{
+   // Remember only a one-way fingerprint, never the Google access token itself.
+   const {data,error:sessionError}=await supabase.auth.getSession();
+   if(sessionError||!data.session?.provider_token)throw new Error('GOOGLE_PROVIDER_TOKEN_MISSING');
+   sessionStorage.setItem(PREVIOUS_DRIVE_TOKEN_KEY,tokenFingerprint(data.session.provider_token));
    const {error}=await supabase.auth.signInWithOAuth({
     provider:'google',
     options:{
@@ -59,6 +69,7 @@ export default function HamletSchoolDrivePhotoAccess({book,locale,onBack,onClose
    });
    if(error)throw error;
   }catch{
+   sessionStorage.removeItem(PREVIOUS_DRIVE_TOKEN_KEY);
    setBusy(false);
   }
  };
@@ -79,7 +90,7 @@ export default function HamletSchoolDrivePhotoAccess({book,locale,onBack,onClose
     {checking
      ? (isAr?'جارٍ التحقق من جلسة Google المدرسية...':'Checking your school Google session...')
      : permissionFailed
-      ? (isAr?'تعذر تحميل صور هاملت بصلاحية Google الحالية. تحقق من صلاحية حسابك للملف ثم أعد السماح.':'Google could not load Hamlet images with the current permission. Check that your school account can access the source files, then authorize again.')
+      ? (isAr?'تعذر تحميل صور هاملت برمز Google الحالي. أعد منح صلاحية القراءة.':'Hamlet images could not be loaded with the current Google token. Re-authorize Drive reading.')
       : (isAr?'تم التحقق من بريدك المدرسي. اسمح مرة واحدة لصقر بقراءة صور هاملت من Google Drive؛ لن تحتاج إلى إدخال بريدك مرة أخرى.':'Your school email is already verified. Allow EFIPS Reader to access Hamlet images in Google Drive once; you will not need to enter your email again.')}
    </p>
    {!checking&&schoolSessionEmail&&<button type="button" onClick={()=>{void enableDriveReading();}} disabled={busy}
