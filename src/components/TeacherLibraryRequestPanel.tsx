@@ -12,6 +12,7 @@ type Props = {
   isAdmin: boolean;
   locale: 'ar' | 'en';
   booked: boolean;
+  onRequestChange?: (request: RequestRow) => void;
 };
 
 type RequestRow = {
@@ -27,7 +28,7 @@ type RequestRow = {
 };
 
 const TeacherLibraryRequestPanel: React.FC<Props> = ({
-  slotId, teacherId, teacherName, day, period, subject, grade, isAdmin, locale, booked
+  slotId, teacherId, teacherName, day, period, subject, grade, isAdmin, locale, booked, onRequestChange
 }) => {
   const isAr = locale === 'ar';
   const [details, setDetails] = useState('');
@@ -102,7 +103,7 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
       .select('*')
       .single();
     if (saveError) setError(copy.saveError);
-    else { setRequest(data as RequestRow); setNotice(copy.saved); }
+    else { const saved = data as RequestRow; setRequest(saved); onRequestChange?.(saved); setNotice(copy.saved); }
     setSaving(false);
   };
 
@@ -115,7 +116,7 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
       .select('*')
       .single();
     if (updateError) setError(copy.saveError);
-    else { setRequest(data as RequestRow); setNotice(copy.updated); }
+    else { const updated = data as RequestRow; setRequest(updated); onRequestChange?.(updated); setNotice(copy.updated); }
     setSaving(false);
   };
 
