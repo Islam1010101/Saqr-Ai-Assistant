@@ -175,6 +175,7 @@ const AdminDashboard: React.FC = () => {
     const [stats, setStats] = useState({ students: 0, teachers: 0, studentLogins: 0, teacherLogins: 0 });
     const [loginActivity, setLoginActivity] = useState<any[]>([]);
     const [scheduleSlots, setScheduleSlots] = useState<any[]>([]);
+    const [scheduleRequests, setScheduleRequests] = useState<any[]>([]);
     const [allBorrowingRecords, setAllBorrowingRecords] = useState<any[]>([]);
     const [digitalBookReadStats, setDigitalBookReadStats] = useState<any[]>([]);
     const [digitalBookReadStatsAvailable, setDigitalBookReadStatsAvailable] = useState<boolean | null>(null);
@@ -379,6 +380,12 @@ const AdminDashboard: React.FC = () => {
             setLessonReportsList(reportResult.data || []);
             const { data: scheduleRows, error: scheduleError } = await supabase.from('library_schedule').select('id,teacher,subject,grade,user_id');
             if (!scheduleError) setScheduleSlots(scheduleRows || []);
+            const { data: requestRows, error: requestError } = await supabase
+                .from('library_slot_requests')
+                .select('slot_id,teacher_id,teacher_name,day,period,subject,grade,request_details,status,created_at')
+                .order('created_at', { ascending: false });
+            if (!requestError) setScheduleRequests(requestRows || []);
+            else console.warn('Library preparation requests unavailable:', requestError);
             const studentLogins = new Set(safeLoginLogs.filter((l: any) => String(l.user_type || '').toLowerCase() === 'student').map((l: any) => l.user_id)).size;
             const teacherLogins = new Set(safeLoginLogs.filter((l: any) => ['teacher', 'admin'].includes(String(l.user_type || '').toLowerCase())).map((l: any) => l.user_id)).size;
             setStats({ students: studentCountResult.count ?? allStudents.length, teachers: teacherCountResult.count ?? allTeachers.length, studentLogins, teacherLogins });
@@ -1249,7 +1256,7 @@ const AdminDashboard: React.FC = () => {
                       <summary className="cursor-pointer px-4 py-4 font-bold text-sm text-emerald-700 dark:text-emerald-300">{isAr?'تحليلات المكتبة التفصيلية':'Detailed library analytics'}</summary>
                       <div className="p-3 pt-0">
                         {expandedReports.insights && <AdminInsightsPanels isAr={isAr} locale={locale} students={studentsList} teachers={teachersList}
-                          logs={loginActivity} schedule={scheduleSlots} lessons={lessonReportsList}
+                          logs={loginActivity} schedule={scheduleSlots} scheduleRequests={scheduleRequests} lessons={lessonReportsList}
                           activeLoans={borrowingsList} pendingLoans={pendingRequestsList} allLoans={allBorrowingRecords}
                           digitalReads={digitalBookReadStats} digitalAvailable={digitalBookReadStatsAvailable}
                           physicalTotal={physicalCatalogCount} arabicTotal={arabicDigitalCoreCount} englishTotal={englishDigitalCount}
@@ -1268,7 +1275,7 @@ const AdminDashboard: React.FC = () => {
                 <AdminSaqrProviderMetrics isAr={isAr} />
                 <AdminInsightsPanels
                     isAr={isAr} locale={locale} students={studentsList} teachers={teachersList}
-                    logs={loginActivity} schedule={scheduleSlots} lessons={lessonReportsList}
+                    logs={loginActivity} schedule={scheduleSlots} scheduleRequests={scheduleRequests} lessons={lessonReportsList}
                     activeLoans={borrowingsList} pendingLoans={pendingRequestsList} allLoans={allBorrowingRecords}
                     digitalReads={digitalBookReadStats} digitalAvailable={digitalBookReadStatsAvailable}
                     physicalTotal={physicalCatalogCount} arabicTotal={arabicDigitalCoreCount} englishTotal={englishDigitalCount}
