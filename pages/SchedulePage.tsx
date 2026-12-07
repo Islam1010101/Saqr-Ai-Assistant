@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useLanguage } from '../App';
 // 🚀 استيراد الاتصال من الملف المركزي بدلاً من كتابته هنا
 import { supabase } from '../src/utils/supabase';
+import TeacherLibraryRequestPanel from '../src/components/TeacherLibraryRequestPanel';
 
 const translations = {
     ar: {
@@ -913,6 +914,18 @@ const SchedulePage: React.FC = () => {
                                     )}
                                 </div>
                             </form>
+                            <TeacherLibraryRequestPanel
+                                slotId={`${selectedSlot.day}_${selectedSlot.period}`}
+                                teacherId={scheduleData[`${selectedSlot.day}_${selectedSlot.period}`]?.user_id || userData.teacher_id}
+                                teacherName={formTeacher}
+                                day={selectedSlot.day}
+                                period={selectedSlot.period}
+                                subject={formSubject}
+                                grade={formGrade}
+                                isAdmin={userType === 'admin'}
+                                locale={locale === 'en' ? 'en' : 'ar'}
+                                booked={Boolean(scheduleData[`${selectedSlot.day}_${selectedSlot.period}`]?.teacher)}
+                            />
                         </div>
                     </div>
                 )}
