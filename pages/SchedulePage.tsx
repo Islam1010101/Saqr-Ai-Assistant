@@ -188,7 +188,9 @@ const SchedulePage: React.FC = () => {
             if (error) throw error;
 
             setScheduleData(prev => ({ ...prev, [key]: slotData }));
-            setSelectedSlot(null);
+            // Keep the teacher's booking dialog open so the preparation-request panel
+            // becomes available immediately for this newly saved period.
+            if (userType === 'admin') setSelectedSlot(null);
             alert(t('success'));
         } catch (error: any) {
             console.error("Error saving slot:", error);
