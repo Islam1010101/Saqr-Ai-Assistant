@@ -6,7 +6,7 @@ type Person = {student_id?:string;teacher_id?:string;name_ar?:string;name_en?:st
 type Row = Record<string, any>;
 type Props = {
   isAr:boolean; locale:string; students:Person[];teachers:Person[];
-  logs:Row[];schedule:Row[];lessons:Row[];
+  logs:Row[];schedule:Row[];scheduleRequests:Row[];lessons:Row[];
   activeLoans:Row[];pendingLoans:Row[];allLoans:Row[];
   digitalReads:Row[];digitalAvailable:boolean|null;
   physicalTotal:number;arabicTotal:number;englishTotal:number;
@@ -42,7 +42,7 @@ function NumberTile({label,value,note,index=0}:{label:string;value:number|string
 const PanelTitle=({number,title,sub}:{number:string;title:string;sub:string})=><div className="ai-panel-heading">
  <span className="ai-panel-index">{number}</span><div><h2>{title}</h2><p>{sub}</p></div>
  </div>;
-export default function AdminInsightsPanels({isAr,locale,students,teachers,logs,schedule,lessons,activeLoans,pendingLoans,allLoans,digitalReads,digitalAvailable,physicalTotal,arabicTotal,englishTotal,topBooks,onOpenTab,onShowReading}:Props){
+export default function AdminInsightsPanels({isAr,locale,students,teachers,logs,schedule,scheduleRequests,lessons,activeLoans,pendingLoans,allLoans,digitalReads,digitalAvailable,physicalTotal,arabicTotal,englishTotal,topBooks,onOpenTab,onShowReading}:Props){
  const l=(ar:string,en:string)=>isAr?ar:en;
  const teacherMap=useMemo(()=>new Map(teachers.map(p=>[String(p.teacher_id||'').toLowerCase(),p])),[teachers]);
  const studentMap=useMemo(()=>new Map(students.map(p=>[String(p.student_id||'').toLowerCase(),p])),[students]);
@@ -124,6 +124,34 @@ export default function AdminInsightsPanels({isAr,locale,students,teachers,logs,
       </div>
       <p className="ai-note">{l('لا نعتبر عدم تسجيل الحضور غيابًا تلقائيًا. سجل الحضور حاليًا محفوظ على المتصفح الخاص بالإدارة.','Unmarked attendance is not counted as absence. The current attendance register is saved in the administrator’s browser.')}</p>
      </div>
+    </div>
+    <div className="ai-chart-card" style={{marginTop:'18px'}}>
+     <h3 className="ai-chart-title">{l('طلبات تجهيز حصص المكتبة','Library period preparation requests')}</h3>
+     <p className="ai-chart-caption">{l('طلبات المعلمين المرتبطة بحصة محجوزة فقط. افتح الحصة من جدول المكتبة لمراجعة التفاصيل وتحديث حالة التجهيز.','Teacher requests are tied to an existing booked period. Open that period in the library timetable to review details and update its status.')}</p>
+     {scheduleRequests.length ? (
+      <div className="overflow-x-auto mt-3">
+       <table className="w-full min-w-[720px] text-xs text-start border-collapse">
+        <thead><tr className="bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+         <th className="p-2 border border-slate-200 dark:border-slate-700">{l('اليوم / الحصة','Day / period')}</th>
+         <th className="p-2 border border-slate-200 dark:border-slate-700">{l('المعلم','Teacher')}</th>
+         <th className="p-2 border border-slate-200 dark:border-slate-700">{l('الصف والمادة','Class & subject')}</th>
+         <th className="p-2 border border-slate-200 dark:border-slate-700">{l('طلب التجهيز','Preparation request')}</th>
+         <th className="p-2 border border-slate-200 dark:border-slate-700">{l('الحالة','Status')}</th>
+        </tr></thead>
+        <tbody>{scheduleRequests.map((request,index)=>{
+         const status=String(request.status||'pending');
+         const statusLabel=status==='ready'?l('تم التجهيز','Ready'):status==='preparing'?l('قيد التجهيز','Preparing'):l('طلب جديد','New');
+         return <tr key={String(request.slot_id||index)} className="border-b border-slate-100 dark:border-slate-800 align-top">
+          <td className="p-2 border border-slate-100 dark:border-slate-800 font-bold whitespace-nowrap">{String(request.day||'')} / {l('الحصة','Period')} {request.period}</td>
+          <td className="p-2 border border-slate-100 dark:border-slate-800 font-bold">{String(request.teacher_name||'—')}</td>
+          <td className="p-2 border border-slate-100 dark:border-slate-800">{String(request.grade||'—')}<span className="block">{String(request.subject||'—')}</span></td>
+          <td className="p-2 border border-slate-100 dark:border-slate-800 whitespace-pre-wrap min-w-[260px]">{String(request.request_details||'')}</td>
+          <td className="p-2 border border-slate-100 dark:border-slate-800 whitespace-nowrap"><span className={`inline-flex rounded-full px-2 py-1 font-black ${status==='ready'?'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200':status==='preparing'?'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200':'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200'}`}>{statusLabel}</span></td>
+         </tr>;
+        })}</tbody>
+       </table>
+      </div>
+     ) : <p className="ai-no-data mt-3">{l('لا توجد طلبات تجهيز حتى الآن. ستظهر هنا تلقائيًا عند إرسال المعلمين طلبًا من داخل حصة محجوزة.','No preparation requests yet. Requests submitted from a booked period will appear here automatically.')}</p>}
     </div>
    </section>
    <section id="admin-borrow-report" className="ai-panel">
