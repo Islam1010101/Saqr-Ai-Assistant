@@ -116,6 +116,7 @@ const SchedulePage: React.FC = () => {
     // ==========================================
     const [isLoading, setIsLoading] = useState(false);
     const [scheduleData, setScheduleData] = useState<{ [key: string]: { teacher: string; subject: string; grade: string; user_id: string } }>({});
+    const [slotRequests, setSlotRequests] = useState<Record<string, { request_details: string; status: 'pending' | 'preparing' | 'ready' }>>({});
     
     const [selectedSlot, setSelectedSlot] = useState<{ day: string; period: number } | null>(null);
     const [formTeacher, setFormTeacher] = useState('');
@@ -149,9 +150,33 @@ const SchedulePage: React.FC = () => {
         }
     };
 
+    const fetchSlotRequests = async () => {
+        if (userType !== 'admin') return;
+        try {
+            const { data, error } = await supabase
+                .from('library_slot_requests')
+                .select('slot_id,request_details,status');
+            if (error) throw error;
+            const map: Record<string, { request_details: string; status: 'pending' | 'preparing' | 'ready' }> = {};
+            (data || []).forEach((request: any) => {
+                map[request.slot_id] = { request_details: request.request_details, status: request.status };
+            });
+            setSlotRequests(map);
+        } catch (error) {
+            console.error('Error fetching librarian preparation requests:', error);
+        }
+    };
+
+    const getRequestStatusLabel = (status: 'pending' | 'preparing' | 'ready') => {
+        if (status === 'ready') return isAr ? 'تم التجهيز' : 'Ready';
+        if (status === 'preparing') return isAr ? 'قيد التجهيز' : 'Preparing';
+        return isAr ? 'طلب جديد' : 'New request';
+    };
+
     useEffect(() => {
         if (userType === 'teacher' || userType === 'admin') {
             fetchSchedule();
+            if (userType === 'admin') fetchSlotRequests();
         }
     }, [userType]);
 
@@ -781,6 +806,12 @@ const SchedulePage: React.FC = () => {
                                                                 </div>
                                                                 <p className="text-sm font-bold text-emerald-700 dark:text-emerald-300 break-words">{slot.subject || (isAr ? 'المادة غير محددة' : 'Subject not specified')}</p>
                                                                 <p className="mt-1 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 break-words">{t('grade')}: {slot.grade || '—'}</p>
+                                                                {userType === 'admin' && slotRequests[key] && (
+                                                                    <div className="mt-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-2 text-start">
+                                                                        <span className="inline-flex rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 px-2 py-1 text-[10px] font-black">{getRequestStatusLabel(slotRequests[key].status)}</span>
+                                                                        <p className="mt-1 text-[11px] leading-5 text-slate-700 dark:text-slate-200 whitespace-pre-wrap">{slotRequests[key].request_details}</p>
+                                                                    </div>
+                                                                )}
                                                             </button>
                                                             <button type="button" onClick={() => handleAddToGoogleCalendar(activeMobileDay, period, slot)} className="mt-3 min-h-10 inline-flex items-center justify-center gap-2 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 px-3 py-2 text-xs font-extrabold hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">
                                                                 <span aria-hidden="true">▦</span><span>{t('addToGoogleCal')}</span>
@@ -857,6 +888,12 @@ const SchedulePage: React.FC = () => {
                                                                         <div className="flex items-start gap-1.5 mb-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0 mt-1.5" aria-hidden="true" /><span className="font-black text-slate-900 dark:text-white text-xs leading-relaxed break-words">{slot.teacher}</span></div>
                                                                         <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300 leading-relaxed break-words">{slot.subject}</p>
                                                                         <p className="mt-1 inline-block max-w-full text-[10px] font-extrabold text-slate-700 dark:text-slate-200 bg-white/80 dark:bg-slate-800 rounded-md px-2 py-1 break-words">{slot.grade}</p>
+                                                                        {userType === 'admin' && slotRequests[key] && (
+                                                                            <div className="mt-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 p-2">
+                                                                                <span className="inline-flex rounded-full bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 px-2 py-1 text-[9px] font-black">{getRequestStatusLabel(slotRequests[key].status)}</span>
+                                                                                <p className="mt-1 text-[10px] leading-4 text-slate-700 dark:text-slate-200 whitespace-pre-wrap break-words">{slotRequests[key].request_details}</p>
+                                                                            </div>
+                                                                        )}
                                                                     </button>
                                                                     <div className="mt-2 flex flex-wrap items-center justify-between gap-1">
                                                                         <span className={`text-[9px] font-extrabold ${isMine ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-500 dark:text-slate-400'}`}>{isMine ? (isAr ? 'حجزي' : 'Mine') : (isAr ? 'محجوزة' : 'Booked')}</span>
@@ -927,6 +964,10 @@ const SchedulePage: React.FC = () => {
                                 isAdmin={userType === 'admin'}
                                 locale={locale === 'en' ? 'en' : 'ar'}
                                 booked={Boolean(scheduleData[`${selectedSlot.day}_${selectedSlot.period}`]?.teacher)}
+                                onRequestChange={(request) => setSlotRequests(previous => ({
+                                    ...previous,
+                                    [request.slot_id]: { request_details: request.request_details, status: request.status }
+                                }))}
                             />
                         </div>
                     </div>
