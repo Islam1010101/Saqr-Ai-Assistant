@@ -990,6 +990,7 @@ const SchedulePage: React.FC = () => {
                                     <input id="schedule-grade" type="text" required value={formGrade} onChange={(e) => setFormGrade(e.target.value)} className="w-full min-h-12 p-3 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none font-bold transition-all" />
                                 </div>
                                 <TeacherLibraryRequestPanel
+                                    key={`${selectedSlot.day}_${selectedSlot.period}`}
                                     slotId={`${selectedSlot.day}_${selectedSlot.period}`}
                                     teacherId={scheduleData[`${selectedSlot.day}_${selectedSlot.period}`]?.user_id || userData.teacher_id}
                                     teacherName={formTeacher}
