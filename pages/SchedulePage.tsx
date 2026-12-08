@@ -213,8 +213,6 @@ const SchedulePage: React.FC = () => {
             const { error } = await supabase.from('library_schedule').upsert(slotData);
             if (error) throw error;
 
-            setScheduleData(prev => ({ ...prev, [key]: slotData }));
-
             // The optional preparation note is saved as part of this selected period's booking.
             const preparationDetails = (requestDrafts[key] || '').trim();
             const existingRequest = slotRequests[key];
@@ -242,6 +240,7 @@ const SchedulePage: React.FC = () => {
                     .single();
 
                 if (requestError) {
+                    setScheduleData(prev => ({ ...prev, [key]: slotData }));
                     console.error('Booking saved but preparation request could not be saved:', requestError);
                     alert(isAr
                         ? 'تم حفظ حجز الحصة، لكن تعذّر حفظ طلب التجهيز. اترك النافذة مفتوحة وحاول الحفظ مرة أخرى.'
@@ -258,6 +257,8 @@ const SchedulePage: React.FC = () => {
                 }));
                 setRequestDrafts(previous => ({ ...previous, [key]: savedRequest.request_details }));
             }
+
+            setScheduleData(prev => ({ ...prev, [key]: slotData }));
 
             // Keep the teacher's booking dialog open so the saved request/status remains visible.
             if (userType === 'admin') setSelectedSlot(null);
