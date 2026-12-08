@@ -219,13 +219,14 @@ const SchedulePage: React.FC = () => {
             const preparationDetails = (requestDrafts[key] || '').trim();
             const existingRequest = slotRequests[key];
             if (
-                userType === 'teacher' &&
+                (userType === 'teacher' || userType === 'admin') &&
                 preparationDetails &&
                 (!existingRequest || existingRequest.status === 'pending')
             ) {
                 const requestPayload = {
                     slot_id: key,
-                    teacher_id: userData.teacher_id,
+                    // Preserve the booked teacher as the request owner when an admin adds the note.
+                    teacher_id: scheduleData[key]?.user_id || userData.teacher_id,
                     teacher_name: formTeacher,
                     day: selectedSlot.day,
                     period: selectedSlot.period,
