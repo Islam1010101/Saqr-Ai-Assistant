@@ -41,13 +41,9 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
 
   const copy = {
     title: isAr ? 'أشياء مطلوب تجهيزها قبل الحصة (اختياري)' : 'Preparation needed before the period (optional)',
-    hint: isAr
-      ? 'اكتب أي نشاط أو كتب أو أدوات تحتاج إلى تجهيزها. سيُحفظ الطلب مع حجز هذه الحصة.'
-      : 'List any activities, books or materials to prepare. This request is saved together with this period booking.',
     placeholder: isAr
       ? 'مثال: تجهيز نشاط بحثي ومجموعة كتب عن النظام الشمسي...'
       : 'Example: Prepare a research activity and books about the solar system...',
-    noRequest: isAr ? 'لم يطلب المعلم أي تجهيز لهذه الحصة.' : 'No preparation was requested for this period.',
     pending: isAr ? 'طلب جديد' : 'New request',
     preparing: isAr ? 'قيد التجهيز' : 'Being prepared',
     ready: isAr ? 'تم التجهيز' : 'Ready',
@@ -122,7 +118,6 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
     <section className="rounded-2xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/20 p-4 space-y-3">
       <div>
         <h4 className="font-black text-sm text-amber-900 dark:text-amber-200">{copy.title}</h4>
-        <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{copy.hint}</p>
       </div>
 
       {loading && <p className="text-xs text-slate-500">{isAr ? 'جارٍ تحميل الطلب السابق...' : 'Loading previous request...'}</p>}
@@ -146,9 +141,6 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
           {request && request.status !== 'pending' && (
             <p className="text-xs font-bold text-amber-800 dark:text-amber-200">{copy.locked}</p>
           )}
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            {isAr ? 'لا حاجة لكتابة شيء إذا لم تكن تحتاج إلى تجهيز.' : 'Leave this blank when no preparation is needed.'}
-          </p>
         </>
       )}
 
@@ -160,8 +152,7 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
               <p className="text-sm leading-7 whitespace-pre-wrap text-slate-800 dark:text-slate-100">{request.request_details}</p>
               <p className="text-xs font-black text-amber-800 dark:text-amber-200">{copy.status}: {statusText(request.status)}</p>
             </div>
-          ) : !loading ? (
-            <p className="text-xs text-slate-500 dark:text-slate-400">{copy.noRequest}</p>
+          ) : null}
           ) : null}
           {request && (
             <div className="flex flex-wrap gap-2">
