@@ -81,9 +81,12 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
       } else {
         const row = (data || null) as RequestRow | null;
         setRequest(row);
-        setDetails(row?.request_details || '');
-        onDraftChange?.(row?.request_details || '');
-        if (row) onRequestChange?.(row);
+        // Keep a just-entered draft when a newly booked period has no saved request yet.
+        if (row) {
+          setDetails(row.request_details);
+          onDraftChange?.(row.request_details);
+          onRequestChange?.(row);
+        }
       }
       setLoading(false);
     };
