@@ -13,6 +13,7 @@ type Props = {
   locale: 'ar' | 'en';
   booked: boolean;
   onRequestChange?: (request: RequestRow) => void;
+  onDraftChange?: (details: string) => void;
 };
 
 type RequestRow = {
@@ -28,7 +29,8 @@ type RequestRow = {
 };
 
 const TeacherLibraryRequestPanel: React.FC<Props> = ({
-  slotId, teacherId, teacherName, day, period, subject, grade, isAdmin, locale, booked, onRequestChange
+  slotId, teacherId, teacherName, day, period, subject, grade, isAdmin, locale,
+  booked, onRequestChange, onDraftChange
 }) => {
   const isAr = locale === 'ar';
   const [details, setDetails] = useState('');
@@ -36,87 +38,79 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
 
   const copy = {
-    title: isAr ? 'طلب تجهيز من أمين المكتبة' : 'Librarian preparation request',
-    hint: isAr ? 'هل تحتاج إلى نشاط أو تجهيز لهذه الحصة؟ اكتب المطلوب وسيصل إلى أمين المكتبة.' : 'Need an activity or preparation for this period? Describe it for the librarian.',
-    placeholder: isAr ? 'مثال: تجهيز نشاط بحثي ومجموعة كتب عن النظام الشمسي...' : 'Example: Prepare a research activity and a set of books about the solar system...',
-    send: isAr ? 'إرسال الطلب' : 'Send request',
-    update: isAr ? 'تحديث الطلب' : 'Update request',
-    noBooking: isAr ? 'احفظ حجز الحصة أولاً، ثم افتح الحصة مرة أخرى لإرسال طلب التجهيز.' : 'Save the period booking first, then reopen it to send a preparation request.',
-    none: isAr ? 'لا يوجد طلب تجهيز لهذه الحصة حتى الآن.' : 'There is no preparation request for this period yet.',
+    title: isAr ? 'أشياء مطلوب تجهيزها قبل الحصة (اختياري)' : 'Preparation needed before the period (optional)',
+    hint: isAr
+      ? 'اكتب أي نشاط أو كتب أو أدوات تحتاج إلى تجهيزها. سيُحفظ الطلب مع حجز هذه الحصة.'
+      : 'List any activities, books or materials to prepare. This request is saved together with this period booking.',
+    placeholder: isAr
+      ? 'مثال: تجهيز نشاط بحثي ومجموعة كتب عن النظام الشمسي...'
+      : 'Example: Prepare a research activity and books about the solar system...',
+    noRequest: isAr ? 'لم يطلب المعلم أي تجهيز لهذه الحصة.' : 'No preparation was requested for this period.',
     pending: isAr ? 'طلب جديد' : 'New request',
     preparing: isAr ? 'قيد التجهيز' : 'Being prepared',
     ready: isAr ? 'تم التجهيز' : 'Ready',
-    saved: isAr ? 'تم إرسال طلب التجهيز بنجاح.' : 'Preparation request sent successfully.',
-    updated: isAr ? 'تم تحديث حالة الطلب.' : 'Request status updated.',
-    loadError: isAr ? 'تعذر تحميل الطلب.' : 'Could not load the request.',
-    saveError: isAr ? 'تعذر حفظ الطلب. حاول مرة أخرى.' : 'Could not save the request. Please try again.',
-    required: isAr ? 'اكتب تفاصيل الطلب أولاً.' : 'Please describe the request first.',
+    loadError: isAr ? 'تعذر تحميل طلب التجهيز.' : 'Could not load the preparation request.',
+    saveError: isAr ? 'تعذر تحديث حالة الطلب. حاول مرة أخرى.' : 'Could not update request status. Please try again.',
     status: isAr ? 'حالة الطلب' : 'Request status',
+    locked: isAr ? 'تم البدء في تجهيز الطلب؛ لا يمكن تعديله الآن.' : 'Preparation has started; this request can no longer be edited.',
   };
 
   useEffect(() => {
     let active = true;
+    setError('');
+    setRequest(null);
+    setDetails('');
+    onDraftChange?.('');
+
     const load = async () => {
       setLoading(true);
-      setError('');
       const { data, error: queryError } = await supabase
         .from('library_slot_requests')
         .select('*')
         .eq('slot_id', slotId)
         .maybeSingle();
+
       if (!active) return;
-      if (queryError) setError(copy.loadError);
-      else {
+      if (queryError) {
+        setError(copy.loadError);
+      } else {
         const row = (data || null) as RequestRow | null;
         setRequest(row);
         setDetails(row?.request_details || '');
+        onDraftChange?.(row?.request_details || '');
+        if (row) onRequestChange?.(row);
       }
       setLoading(false);
     };
-    if (booked) load();
-    else { setRequest(null); setDetails(''); setLoading(false); }
+
+    if (booked) {
+      void load();
+    } else {
+      setLoading(false);
+    }
+
     return () => { active = false; };
   }, [slotId, booked]);
 
-  const saveRequest = async (event: React.FormEvent) => {
-    event.preventDefault();
-    if (!details.trim()) { setError(copy.required); return; }
-    setSaving(true); setError(''); setNotice('');
-    const payload = {
-      slot_id: slotId,
-      teacher_id: teacherId,
-      teacher_name: teacherName,
-      day,
-      period,
-      subject,
-      grade,
-      request_details: details.trim(),
-      status: 'pending',
-      updated_at: new Date().toISOString(),
-    };
-    const { data, error: saveError } = await supabase
-      .from('library_slot_requests')
-      .upsert(payload, { onConflict: 'slot_id' })
-      .select('*')
-      .single();
-    if (saveError) setError(copy.saveError);
-    else { const saved = data as RequestRow; setRequest(saved); onRequestChange?.(saved); setNotice(copy.saved); }
-    setSaving(false);
-  };
-
   const changeStatus = async (status: RequestRow['status']) => {
-    setSaving(true); setError(''); setNotice('');
+    setSaving(true);
+    setError('');
     const { data, error: updateError } = await supabase
       .from('library_slot_requests')
       .update({ status, updated_at: new Date().toISOString() })
       .eq('slot_id', slotId)
       .select('*')
       .single();
-    if (updateError) setError(copy.saveError);
-    else { const updated = data as RequestRow; setRequest(updated); onRequestChange?.(updated); setNotice(copy.updated); }
+
+    if (updateError) {
+      setError(copy.saveError);
+    } else {
+      const updated = data as RequestRow;
+      setRequest(updated);
+      onRequestChange?.(updated);
+    }
     setSaving(false);
   };
 
@@ -124,42 +118,51 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
     status === 'ready' ? copy.ready : status === 'preparing' ? copy.preparing : copy.pending;
 
   return (
-    <section className="mt-4 rounded-2xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/20 p-4 space-y-3">
+    <section className="rounded-2xl border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/20 p-4 space-y-3">
       <div>
         <h4 className="font-black text-sm text-amber-900 dark:text-amber-200">{copy.title}</h4>
         <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{copy.hint}</p>
       </div>
-      {!booked ? (
-        <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{copy.noBooking}</p>
-      ) : loading ? (
-        <p className="text-xs text-slate-500">{isAr ? 'جارٍ تحميل الطلب...' : 'Loading request...'}</p>
-      ) : (
+
+      {loading && <p className="text-xs text-slate-500">{isAr ? 'جارٍ تحميل الطلب السابق...' : 'Loading previous request...'}</p>}
+
+      {!isAdmin && (
+        <>
+          <textarea
+            value={details}
+            onChange={(event) => {
+              const value = event.target.value;
+              setDetails(value);
+              onDraftChange?.(value);
+            }}
+            maxLength={2000}
+            rows={3}
+            disabled={loading || Boolean(request && request.status !== 'pending')}
+            placeholder={copy.placeholder}
+            aria-label={copy.title}
+            className="w-full rounded-xl border border-amber-200 dark:border-amber-800 bg-white dark:bg-slate-900 p-3 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-70"
+          />
+          {request && request.status !== 'pending' && (
+            <p className="text-xs font-bold text-amber-800 dark:text-amber-200">{copy.locked}</p>
+          )}
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            {isAr ? 'لا حاجة لكتابة شيء إذا لم تكن تحتاج إلى تجهيز.' : 'Leave this blank when no preparation is needed.'}
+          </p>
+        </>
+      )}
+
+      {isAdmin && (
         <>
           {request ? (
             <div className="rounded-xl bg-white/80 dark:bg-slate-900/70 p-3 space-y-2">
-              <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{isAr ? 'تفاصيل الطلب' : 'Request details'}</p>
+              <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{isAr ? 'تفاصيل طلب المعلم' : 'Teacher request details'}</p>
               <p className="text-sm leading-7 whitespace-pre-wrap text-slate-800 dark:text-slate-100">{request.request_details}</p>
               <p className="text-xs font-black text-amber-800 dark:text-amber-200">{copy.status}: {statusText(request.status)}</p>
             </div>
-          ) : (
-            <p className="text-xs text-slate-500 dark:text-slate-400">{copy.none}</p>
-          )}
-          {!isAdmin && (!request || request.status === 'pending') && (
-            <form onSubmit={saveRequest} className="space-y-2">
-              <textarea
-                value={details}
-                onChange={(event) => setDetails(event.target.value)}
-                maxLength={2000}
-                rows={3}
-                placeholder={copy.placeholder}
-                className="w-full rounded-xl border border-amber-200 dark:border-amber-800 bg-white dark:bg-slate-900 p-3 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-amber-400"
-              />
-              <button type="submit" disabled={saving} className="min-h-10 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:opacity-60 px-4 py-2 text-xs font-black text-white">
-                {saving ? (isAr ? 'جارٍ الحفظ...' : 'Saving...') : request ? copy.update : copy.send}
-              </button>
-            </form>
-          )}
-          {isAdmin && request && (
+          ) : !loading ? (
+            <p className="text-xs text-slate-500 dark:text-slate-400">{copy.noRequest}</p>
+          ) : null}
+          {request && (
             <div className="flex flex-wrap gap-2">
               {(['pending', 'preparing', 'ready'] as const).map((status) => (
                 <button key={status} type="button" disabled={saving || request.status === status} onClick={() => changeStatus(status)}
@@ -171,8 +174,8 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
           )}
         </>
       )}
+
       {error && <p role="alert" className="text-xs font-bold text-rose-600">{error}</p>}
-      {notice && <p role="status" className="text-xs font-bold text-emerald-700 dark:text-emerald-300">{notice}</p>}
     </section>
   );
 };
