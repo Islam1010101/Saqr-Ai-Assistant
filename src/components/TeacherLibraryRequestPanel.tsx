@@ -153,7 +153,6 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
               <p className="text-xs font-black text-amber-800 dark:text-amber-200">{copy.status}: {statusText(request.status)}</p>
             </div>
           ) : null}
-          ) : null}
           {request && (
             <div className="flex flex-wrap gap-2">
               {(['pending', 'preparing', 'ready'] as const).map((status) => (
