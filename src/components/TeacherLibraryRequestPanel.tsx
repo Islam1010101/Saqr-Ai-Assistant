@@ -127,7 +127,7 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
 
       {loading && <p className="text-xs text-slate-500">{isAr ? 'جارٍ تحميل الطلب السابق...' : 'Loading previous request...'}</p>}
 
-      {!isAdmin && (
+      {(!isAdmin || !request) && (
         <>
           <textarea
             value={details}
