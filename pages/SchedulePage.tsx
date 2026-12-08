@@ -193,6 +193,8 @@ const SchedulePage: React.FC = () => {
         setFormTeacher(current?.teacher || getDisplayName());
         setFormSubject(current?.subject || '');
         setFormGrade(current?.grade || '');
+        // Draft text is reloaded from Supabase for booked periods; unsaved text is discarded on reopen.
+        setRequestDrafts(previous => ({ ...previous, [key]: '' }));
         setSelectedSlot({ day, period });
     };
 
@@ -285,6 +287,16 @@ const SchedulePage: React.FC = () => {
             if (error) throw error;
 
             setScheduleData(prev => {
+                const updated = { ...prev };
+                delete updated[key];
+                return updated;
+            });
+            setSlotRequests(prev => {
+                const updated = { ...prev };
+                delete updated[key];
+                return updated;
+            });
+            setRequestDrafts(prev => {
                 const updated = { ...prev };
                 delete updated[key];
                 return updated;
