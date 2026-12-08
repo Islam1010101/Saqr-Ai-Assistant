@@ -117,6 +117,7 @@ const SchedulePage: React.FC = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [scheduleData, setScheduleData] = useState<{ [key: string]: { teacher: string; subject: string; grade: string; user_id: string } }>({});
     const [slotRequests, setSlotRequests] = useState<Record<string, { request_details: string; status: 'pending' | 'preparing' | 'ready' }>>({});
+    const [requestDrafts, setRequestDrafts] = useState<Record<string, string>>({});
     
     const [selectedSlot, setSelectedSlot] = useState<{ day: string; period: number } | null>(null);
     const [formTeacher, setFormTeacher] = useState('');
@@ -213,8 +214,52 @@ const SchedulePage: React.FC = () => {
             if (error) throw error;
 
             setScheduleData(prev => ({ ...prev, [key]: slotData }));
-            // Keep the teacher's booking dialog open so the preparation-request panel
-            // becomes available immediately for this newly saved period.
+
+            // The optional preparation note is saved as part of this selected period's booking.
+            const preparationDetails = (requestDrafts[key] || '').trim();
+            const existingRequest = slotRequests[key];
+            if (
+                userType === 'teacher' &&
+                preparationDetails &&
+                (!existingRequest || existingRequest.status === 'pending')
+            ) {
+                const requestPayload = {
+                    slot_id: key,
+                    teacher_id: userData.teacher_id,
+                    teacher_name: formTeacher,
+                    day: selectedSlot.day,
+                    period: selectedSlot.period,
+                    subject: formSubject,
+                    grade: formGrade,
+                    request_details: preparationDetails,
+                    status: 'pending',
+                    updated_at: new Date().toISOString(),
+                };
+                const { data: savedRequest, error: requestError } = await supabase
+                    .from('library_slot_requests')
+                    .upsert(requestPayload, { onConflict: 'slot_id' })
+                    .select('slot_id,request_details,status')
+                    .single();
+
+                if (requestError) {
+                    console.error('Booking saved but preparation request could not be saved:', requestError);
+                    alert(isAr
+                        ? 'تم حفظ حجز الحصة، لكن تعذّر حفظ طلب التجهيز. اترك النافذة مفتوحة وحاول الحفظ مرة أخرى.'
+                        : 'The period was booked, but the preparation request could not be saved. Keep this window open and try saving again.');
+                    return;
+                }
+
+                setSlotRequests(previous => ({
+                    ...previous,
+                    [key]: {
+                        request_details: savedRequest.request_details,
+                        status: savedRequest.status,
+                    }
+                }));
+                setRequestDrafts(previous => ({ ...previous, [key]: savedRequest.request_details }));
+            }
+
+            // Keep the teacher's booking dialog open so the saved request/status remains visible.
             if (userType === 'admin') setSelectedSlot(null);
             alert(t('success'));
         } catch (error: any) {
@@ -943,6 +988,29 @@ const SchedulePage: React.FC = () => {
                                     <label className="text-sm font-extrabold text-slate-600 dark:text-slate-300 mb-1.5 block px-1" htmlFor="schedule-grade">{t('grade')}</label>
                                     <input id="schedule-grade" type="text" required value={formGrade} onChange={(e) => setFormGrade(e.target.value)} className="w-full min-h-12 p-3 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none font-bold transition-all" />
                                 </div>
+                                <TeacherLibraryRequestPanel
+                                    slotId={`${selectedSlot.day}_${selectedSlot.period}`}
+                                    teacherId={scheduleData[`${selectedSlot.day}_${selectedSlot.period}`]?.user_id || userData.teacher_id}
+                                    teacherName={formTeacher}
+                                    day={selectedSlot.day}
+                                    period={selectedSlot.period}
+                                    subject={formSubject}
+                                    grade={formGrade}
+                                    isAdmin={userType === 'admin'}
+                                    locale={locale === 'en' ? 'en' : 'ar'}
+                                    booked={Boolean(scheduleData[`${selectedSlot.day}_${selectedSlot.period}`]?.teacher)}
+                                    onDraftChange={(details) => setRequestDrafts(previous => ({
+                                        ...previous,
+                                        [`${selectedSlot.day}_${selectedSlot.period}`]: details
+                                    }))}
+                                    onRequestChange={(request) => setSlotRequests(previous => ({
+                                        ...previous,
+                                        [request.slot_id]: {
+                                            request_details: request.request_details,
+                                            status: request.status
+                                        }
+                                    }))}
+                                />
                                 <div className="pt-2 space-y-3">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                         <button type="submit" className="min-h-12 w-full px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-black rounded-xl shadow-md transition-all active:scale-[.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500">{t('saveBtn')}</button>
@@ -953,22 +1021,7 @@ const SchedulePage: React.FC = () => {
                                     )}
                                 </div>
                             </form>
-                            <TeacherLibraryRequestPanel
-                                slotId={`${selectedSlot.day}_${selectedSlot.period}`}
-                                teacherId={scheduleData[`${selectedSlot.day}_${selectedSlot.period}`]?.user_id || userData.teacher_id}
-                                teacherName={formTeacher}
-                                day={selectedSlot.day}
-                                period={selectedSlot.period}
-                                subject={formSubject}
-                                grade={formGrade}
-                                isAdmin={userType === 'admin'}
-                                locale={locale === 'en' ? 'en' : 'ar'}
-                                booked={Boolean(scheduleData[`${selectedSlot.day}_${selectedSlot.period}`]?.teacher)}
-                                onRequestChange={(request) => setSlotRequests(previous => ({
-                                    ...previous,
-                                    [request.slot_id]: { request_details: request.request_details, status: request.status }
-                                }))}
-                            />
+
                         </div>
                     </div>
                 )}
