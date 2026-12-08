@@ -61,8 +61,11 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
     let active = true;
     setError('');
     setRequest(null);
-    setDetails('');
-    onDraftChange?.('');
+
+    if (!booked) {
+      setLoading(false);
+      return () => { active = false; };
+    }
 
     const load = async () => {
       setLoading(true);
@@ -85,12 +88,7 @@ const TeacherLibraryRequestPanel: React.FC<Props> = ({
       setLoading(false);
     };
 
-    if (booked) {
-      void load();
-    } else {
-      setLoading(false);
-    }
-
+    void load();
     return () => { active = false; };
   }, [slotId, booked]);
 
