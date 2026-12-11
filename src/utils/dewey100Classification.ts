@@ -154,7 +154,6 @@ const subjectDivisions: Record<string, string> = {
   'biography': '920',
 };
 
-const literatureSubjects = new Set(['LITERATURE', 'DRAMA', 'POETRY']);
 
 const subjectAliases: Array<[RegExp, string]> = [
   [/^murder & walking spirits$/, 'LITERATURE'],
@@ -213,10 +212,13 @@ const arabicTitleRules: Array<[RegExp, string]> = [
   [/رياضة|ألعاب|العاب|ألغاز|الغاز|شطرنج/, '790'],
   [/موسيقى|موسيقية|أغاني|اغاني/, '780'],
   [/قصيدة|قصائد|شعر|ديوان/, '892'],
-  [/قصة|قصة مصورة|حكاية|حكايات|رواية|مغامرات|أرنوبة|صغير على ذلك/, '892'],
+  [/قصة|قصة مصورة|حكاية|حكايات|رواية|مغامرة|مغامرات|ارنوبة|صغير على ذلك/, '892'],
 ];
 
 const titleRules: Array<[RegExp, string]> = [
+  // Literary signals are intentionally broad and run after nonfiction subject cues.
+  [/\b(novel|fiction|story|stories|tale|tales|adventure|adventures|fantasy|mystery|mysteries|detective|thriller|romance)\b/, 'LITERATURE'],
+  [/\b(poetry|poem|poems|verse)\b/, 'POETRY'],
   // More specific subjects must be considered before broader words.
   [/\b(insect|insects|entomology)\b/, '595'],
   [/\b(bird|birds|ornithology)\b/, '598'],
@@ -282,7 +284,11 @@ const firstTitleInference = (book: Dewey100BookFields): string | undefined => {
   if (/^murder & walking spirits$/.test(subject)) return languageLiteratureClass(book);
 
   for (const [pattern, code] of titleRules) {
-    if (pattern.test(text)) return code;
+    if (pattern.test(text)) {
+      if (code === 'LITERATURE') return languageLiteratureClass(book);
+      if (code === 'POETRY') return String(book.language || '').toUpperCase() === 'AR' ? '892' : '821';
+      return code;
+    }
   }
 
   // The author's identity is useful only for a very small set of
