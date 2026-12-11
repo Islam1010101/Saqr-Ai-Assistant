@@ -61,7 +61,6 @@ const subjectDivisions: Record<string, string> = {
   // 100 — philosophy and psychology
   'philosophy & thought': '100',
   'mental health & psychology': '150',
-  'adolescent psychology / parenting / education': '305',
   'personal development': '158',
 
   // 200 — religion
@@ -72,6 +71,7 @@ const subjectDivisions: Record<string, string> = {
   // 300 — social sciences
   'sociology & society': '301',
   'anthropology': '301',
+  'adolescent psychology / parenting / education': '305',
   'politics & international relations': '320',
   'law & government': '340',
   'environmental problems': '363',
@@ -304,6 +304,8 @@ const firstTitleInference = (book: Dewey100BookFields): string | undefined => {
   // The author's identity is useful only for a very small set of
   // well-established specialist authors; avoid using names as a general proxy.
   if (/^charles darwin$|^jane goodall$|^david attenborough$/i.test(author)) return '590';
+  if (/^francine pascal$|^janet shaw$|^laban carrick hill$|^clyde robert bulla$/i.test(author))
+    return languageLiteratureClass(book);
   return undefined;
 };
 
