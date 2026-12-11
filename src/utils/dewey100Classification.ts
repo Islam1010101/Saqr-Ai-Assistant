@@ -31,6 +31,16 @@ const normalize = (value: unknown): string =>
     .trim()
     .toLocaleLowerCase();
 
+const verifiedIsbnDewey: Record<string, string> = {
+  // OBNB catalogue record: Water: The Wonder of Life, Dewey 574.92.
+  '0139458085': '574',
+};
+
+const verifiedTitleDewey: Record<string, string> = {
+  // Open Library catalogue record: All Grown Up & No Place to Go, DDC 305.2/35.
+  'all grown up & no place to go: teenagers in crisis': '305',
+};
+
 const languageLiteratureClass = (book: Dewey100BookFields): string => {
   const language = String(book.language || '').toUpperCase();
   if (language === 'AR') return '892';
@@ -51,7 +61,7 @@ const subjectDivisions: Record<string, string> = {
   // 100 — philosophy and psychology
   'philosophy & thought': '100',
   'mental health & psychology': '150',
-  'adolescent psychology / parenting / education': '150',
+  'adolescent psychology / parenting / education': '305',
   'personal development': '158',
 
   // 200 — religion
@@ -303,6 +313,14 @@ const firstTitleInference = (book: Dewey100BookFields): string | undefined => {
  * leading zeroes such as 030.
  */
 export function getDewey100Class(book: Dewey100BookFields): string | undefined {
+  const isbn = String(book.isbn || '').toUpperCase().replace(/[^0-9X]/g, '');
+  const isbnOverride = verifiedIsbnDewey[isbn];
+  if (isbnOverride) return isbnOverride;
+
+  const title = normalize(book.title);
+  const titleOverride = verifiedTitleDewey[title];
+  if (titleOverride) return titleOverride;
+
   const subject = normalize(book.subject);
   const exact = subjectDivisions[subject];
   if (exact) {
