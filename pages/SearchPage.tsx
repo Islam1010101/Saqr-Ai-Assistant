@@ -6,6 +6,7 @@ import { literaryGenreSubjectNames } from '../src/utils/literaryGenreCatalog';
 import { useReadingPassport, physicalBookKey } from '../src/utils/readingPassport'; 
 import { useLanguage } from '../App';
 import { matchesCatalogQuery } from '../src/utils/catalogTextSearch';
+import { getDewey100Class } from '../src/utils/dewey100Classification';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../src/utils/supabase';
 import { getPhysicalLoanBadge, normalizedBookTitle, type PublicActiveLoan } from '../src/utils/physicalLoanAvailability';
@@ -449,6 +450,7 @@ const BookCard = React.memo(({ book, onClick, t, locale, loanBadge }: { book: Bo
   const isAi = !book.subject || book.subject === "Unknown";
   const readingAudience = classifyBookAudience(book);
   const audienceTag = readingAudience === 'children' ? (locale==='ar'?'من الصف 4 إلى 8':'Grades 4–8') : readingAudience === 'youth' ? (locale==='ar'?'للشباب':'Youth') : readingAudience === 'nationalIdentity' ? (locale==='ar'?'ركن الهوية الوطنية':'National identity') : readingAudience === 'teens' ? (locale==='ar'?'الشباب والمراهقون':'Youth and teens') : readingAudience === 'specialist' ? (locale==='ar'?'للمتخصصين':'Specialists') : (locale==='ar'?'الفئة العامة':'General');
+  const dewey100 = getDewey100Class(book);
 
   const colors = [
     'from-blue-500 to-sky-500 border-blue-200',
@@ -491,9 +493,17 @@ const BookCard = React.memo(({ book, onClick, t, locale, loanBadge }: { book: Bo
           
           <div className="flex justify-between items-start flex-row-reverse mb-auto">
             <span className="inline-flex items-center rounded-full border border-white/60 bg-black/20 px-2.5 py-1 text-[10px] font-black text-white max-w-[55%]" title={locale==='ar'?'فئة قرائية إرشادية':'Provisional reading group'}>{audienceTag}</span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-white/25 text-white backdrop-blur-sm shadow-sm max-w-[70%]">
+            <span className="inline-flex min-w-0 items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-wider bg-white/25 text-white backdrop-blur-sm shadow-sm max-w-[70%]">
+               {dewey100 && (
+                 <span
+                   dir="ltr"
+                   aria-label={locale==='ar'?'رقم تصنيف ديوي العشري':'Dewey Decimal Classification number'}
+                   title={locale==='ar'?'رقم تصنيف ديوي العشري':'Dewey Decimal Classification number'}
+                   className="inline-flex shrink-0 items-center justify-center rounded-md border border-white/30 bg-slate-950/35 px-1.5 py-0.5 text-[10px] font-mono font-black tracking-wide text-white shadow-[inset_0_1px_4px_rgba(0,0,0,0.55)]"
+                 >{dewey100}</span>
+               )}
                {isAi && <RobotSvg/>}
-               <span className="truncate">{isAi ? t('aiSubject') : getLocalizedSubject(book.subject, locale)}</span>
+               <span className="min-w-0 truncate">{isAi ? t('aiSubject') : getLocalizedSubject(book.subject, locale)}</span>
             </span>
           </div>
           
