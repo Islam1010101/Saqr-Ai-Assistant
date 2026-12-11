@@ -866,12 +866,12 @@ const HomePage: React.FC = () => {
                     <HomeReadingHub variant="books" />
                 </RevealSection>
 
-                <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 items-stretch mt-6">
+                <div className="w-full grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-4 lg:gap-6 items-stretch mt-6">
                     
                     <>
                         
                         <RevealSection delay={500}>
-                            <div className="efips-home-info-card bg-gradient-to-br from-amber-100 via-amber-50 to-emerald-50 dark:from-slate-900 dark:to-slate-950 p-4 lg:p-5 rounded-[2rem] border-4 border-amber-400 dark:border-amber-600 shadow-2xl relative overflow-hidden flex flex-col items-center text-center">
+                            <div className="efips-home-info-card w-full h-full min-h-[320px] bg-gradient-to-br from-amber-100 via-amber-50 to-emerald-50 dark:from-slate-900 dark:to-slate-950 p-4 lg:p-5 rounded-[2rem] border-4 border-amber-400 dark:border-amber-600 shadow-2xl relative overflow-hidden flex flex-col justify-between items-center text-center">
                                 
                                 <div className="absolute top-0 left-0 right-0 h-2.5 flex">
                                     <div className="bg-red-600 w-1/4"></div>
@@ -900,7 +900,7 @@ const HomePage: React.FC = () => {
                         <>
                             
                             <RevealSection delay={600}>
-                                <div className="efips-home-info-card bg-white dark:bg-slate-900 p-6 rounded-[2rem] border-4 border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between items-center text-center h-full">
+                                <div className="efips-home-info-card w-full h-full min-h-[320px] bg-white dark:bg-slate-900 p-6 rounded-[2rem] border-4 border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between items-center text-center">
                                     <div className="flex items-center gap-2 mb-2">
                                         <div className="w-3 h-3 bg-emerald-500 rounded-full animate-ping"></div>
                                         <span className="text-slate-600 dark:text-slate-400 font-bold text-xs md:text-sm">{t('visitorsLabel')}</span>
@@ -915,7 +915,7 @@ const HomePage: React.FC = () => {
                             <RevealSection delay={700}>
                                 <div
                                     onClick={handleBreakCelebration}
-                                    className="efips-home-info-card efips-back-to-school-card group relative p-5 lg:p-6 rounded-[2rem] border-4 border-emerald-400/80 dark:border-emerald-700 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between items-center text-center h-full overflow-hidden cursor-pointer active:scale-[.98]"
+                                    className="efips-home-info-card efips-back-to-school-card group relative w-full h-full min-h-[320px] p-5 lg:p-6 rounded-[2rem] border-4 border-emerald-400/80 dark:border-emerald-700 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between items-center text-center overflow-hidden cursor-pointer active:scale-[.98]"
                                 >
                                     <div className="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-emerald-500 via-sky-500 to-amber-400"></div>
                                     <div className="efips-school-glow efips-school-glow--one"></div>
