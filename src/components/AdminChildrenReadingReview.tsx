@@ -6,6 +6,7 @@ import {
   type ChildrenReadingReviewEntry
 } from '../utils/childrenReadingReviewQueue';
 import { readingTierLabel } from '../utils/childrenReadingReferences';
+import { getDewey100Class } from '../utils/dewey100Classification';
 
 type Filter = 'all' | 'sourced' | 'unsourced' | 'issues';
 type Review = {original_title?:string;original_author?:string;original_shelf?:number;original_row?:number;catalog_id:string;title:string;author:string;shelf:number;row_number:number;isbn:string;publisher:string;source_name:string;source_url:string;reading_tier:'beginner'|'intermediate'|'advanced'|null;decision:'pending'|'approved'|'rejected';notes:string;reviewed_at?:string;reviewed_by?:string};
@@ -192,13 +193,25 @@ export default function AdminChildrenReadingReview({ isAr }: { isAr: boolean }) 
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
-          {matches.slice(0,limit).map((entry:ChildrenReadingReviewEntry) => <tr key={entry.id} className="align-top">
+          {matches.slice(0,limit).map((entry:ChildrenReadingReviewEntry) => {
+            const sourceBook=bookData.find(book=>book.id===entry.id);
+            const dewey=getDewey100Class({
+              title:savedReviews[entry.id]?.title||entry.title,
+              author:savedReviews[entry.id]?.author||entry.author,
+              isbn:savedReviews[entry.id]?.isbn||entry.catalogIsbn,
+              subject:sourceBook?.subject,
+              language:sourceBook?.language
+            });
+            return <tr key={entry.id} className="align-top">
             <td className="p-3 max-w-[240px]">
               <p dir="auto" className="font-black text-slate-900 dark:text-white break-words">{savedReviews[entry.id]?.title||entry.title}</p>
               <p dir="auto" className="text-xs text-slate-600 dark:text-slate-300 break-words mt-1">{savedReviews[entry.id]?.author||entry.author}</p>
               <p className="text-xs font-bold text-sky-800 dark:text-sky-200 mt-1">
                 {isAr?'رف':'Shelf'} {savedReviews[entry.id]?.shelf??entry.shelf} · {isAr?'صف':'Row'} {savedReviews[entry.id]?.row_number??entry.row}
               </p>
+              <span className="mt-2 inline-flex rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 px-2.5 py-1 text-xs font-black text-amber-900 dark:text-amber-200" dir="ltr">
+                {dewey?dewey:(isAr?'تصنيف يحتاج تأكيد':'Dewey review needed')}
+              </span>
             </td>
             <td className="p-3">
               {entry.candidateTier ? <>
@@ -239,7 +252,8 @@ export default function AdminChildrenReadingReview({ isAr }: { isAr: boolean }) 
               </span>
               <button type="button" onClick={()=>startReview(entry)} className="mt-2 block rounded-xl bg-sky-800 text-white px-3 py-2 text-xs font-bold">{isAr?'مراجعة / تعديل':'Review / Edit'}</button>
             </td>
-          </tr>)}
+            </tr>;
+          })}
         </tbody>
       </table>
       {matches.length===0 && <div className="p-6 text-center text-slate-600 dark:text-slate-300">
