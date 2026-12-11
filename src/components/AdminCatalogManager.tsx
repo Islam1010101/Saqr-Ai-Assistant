@@ -7,6 +7,7 @@ import {isNationalIdentityBook} from '../utils/nationalIdentityCatalog';
 import {originalPhysicalBookSource} from '../utils/originalCatalogSource';
 import {ARABIC_LIBRARY_DATABASE,ENGLISH_LIBRARY_DATABASE} from '../../api/digitalBookData';
 import {samePhysicalHolding,refreshAdminCatalogAdditions,useAdminCatalogRevision,type AdminCatalogHolding} from '../utils/liveCatalogAdditions';
+import {getDewey100Class} from '../utils/dewey100Classification';
 
 type Mode='physical'|'digital'|'excel';
 type Draft={title:string;author:string;isbn:string;cabinet:string;shelf_row:string;subject:string;language:'ar'|'en'|'national';national_identity:boolean;book_url:string;audio_url:string;summary:string};
@@ -394,8 +395,17 @@ export default function AdminCatalogManager({isAr}:{isAr:boolean}){
      {pending.map(item=>{
       const draft=edits[item.id]||{...empty(),...item,cabinet:String(item.cabinet||''),shelf_row:String(item.shelf_row||'')};
       const edit=(name:TextDraftField,value:string)=>setEdits(old=>({...old,[item.id]:{...draft,[name]:value}}));
+      const dewey=item.kind==='physical'?getDewey100Class({
+       title:draft.title||item.title,author:draft.author||item.author,isbn:draft.isbn||item.isbn,
+       subject:item.subject,language:item.language==='ar'?'AR':'EN'
+      }):undefined;
       return <div key={item.id} className="border border-slate-200 dark:border-slate-700 rounded-2xl p-3 sm:p-4 bg-slate-50 dark:bg-slate-800/50">
-       <div className="font-bold mb-2" dir="auto">{item.title}</div>
+       <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+        <div className="font-bold" dir="auto">{draft.title||item.title}</div>
+        {item.kind==='physical'&&<span className="inline-flex items-center rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 px-2.5 py-1 text-xs font-black text-amber-900 dark:text-amber-200" dir="ltr">
+         {dewey?dewey:(isAr?'تصنيف يحتاج تأكيد':'Dewey review needed')}
+        </span>}
+       </div>
        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
         {(['title','author','isbn','cabinet','shelf_row'] as const).map(name=>
          <label key={name} className="text-xs font-semibold space-y-1"><span>{name==='title'?t('العنوان','Title'):name==='author'?t('المؤلف','Author'):name==='cabinet'?t('الدولاب','Cabinet'):name==='shelf_row'?t('الرف','Row'):'ISBN'}</span>
