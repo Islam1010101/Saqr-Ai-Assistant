@@ -1,6 +1,7 @@
 import React, {useEffect, useMemo, useState} from 'react';
 import {orisonWorkbookPending, type OrisonPendingReview} from '../data/orisonWorkbookCatalog';
 import {supabase} from '../utils/supabase';
+import {getDewey100Class} from '../utils/dewey100Classification';
 
 type Edit={
   source_key:string;title:string;author:string;isbn:string;barcodes:string[];
@@ -129,10 +130,17 @@ export default function AdminOrisonInventoryReview({isAr}:{isAr:boolean}){
         <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
           {filtered.slice(0,limit).map(item=>{
             const record=saved[item.source_key]||asDraft(item);
+            const dewey=getDewey100Class({
+              title:record.title,author:record.author,isbn:record.isbn,
+              language:/[\u0600-\u06ff]/.test(record.title)?'AR':'EN'
+            });
             return <tr key={item.source_key}>
               <td className="p-3 max-w-[270px]">
                 <p dir="auto" className="font-bold break-words">{record.title}</p>
                 <p dir="auto" className="text-xs text-slate-500 dark:text-slate-300 mt-1">{record.author}</p>
+                <span className="mt-2 inline-flex items-center rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 px-2.5 py-1 text-xs font-black text-amber-900 dark:text-amber-200" dir="ltr">
+                  {dewey?dewey:(isAr?'تصنيف يحتاج تأكيد':'Dewey review needed')}
+                </span>
                 {item.review_reason==='ambiguous'&&<p className="text-xs text-amber-700 dark:text-amber-300">{isAr?'تطابق الطبعة يحتاج فحصًا':'Edition match needs checking'}</p>}
               </td>
               <td className="p-3 text-xs" dir="ltr">{item.barcodes.join(', ')}<p className="mt-1">{record.isbn||'—'}</p></td>
@@ -153,6 +161,9 @@ export default function AdminOrisonInventoryReview({isAr}:{isAr:boolean}){
         <div className="flex justify-between items-center mb-4"><h3 className="font-black text-lg">{isAr?'مراجعة بيانات الكتاب':'Review book metadata'}</h3>
           <button onClick={()=>setSelected(null)} className="border rounded-lg px-3 py-2">{isAr?'إغلاق':'Close'}</button></div>
         <p className="text-xs text-amber-700 dark:text-amber-300 mb-4">{isAr?'حفظ للمراجعة لا ينشر الكتاب؛ الاعتماد بعد توثيق الرف والصف فقط.':'Save for later does not publish. Only approval with a verified shelf and row publishes.'}</p>
+        <p className="mb-4 inline-flex items-center rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 px-3 py-2 text-sm font-black text-amber-900 dark:text-amber-200" dir="ltr">
+          {getDewey100Class({title:selected.title,author:selected.author,isbn:selected.isbn,language:/[\u0600-\u06ff]/.test(selected.title)?'AR':'EN'})|| (isAr?'تصنيف يحتاج تأكيد':'Dewey review needed')}
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {([['title',isAr?'العنوان':'Title'],['author',isAr?'المؤلف':'Author'],['isbn','ISBN'],['publisher',isAr?'الناشر':'Publisher']] as Array<[keyof Edit,string]>).map(([field,label])=><label key={field} className="text-xs font-bold">{label}
             <input value={String(selected[field]??'')} onChange={e=>change(field,e.target.value)}
