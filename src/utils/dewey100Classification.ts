@@ -248,7 +248,7 @@ const titleRules: Array<[RegExp, string]> = [
   [/\b(astronomy|space|planet|planets|universe|stars)\b/, '520'],
   [/\b(physics|physicist|quantum)\b/, '530'],
   [/\b(chemistry|chemical)\b/, '540'],
-  [/\b(biology|genetics|natural science|natural sciences|science)\b/, '500'],
+  [/\\b(scientist|biology|genetics|natural science|natural sciences|science)\\b/, '500'],
   [/\b(environment|ecology|sustainability|climate)\b/, '577'],
   [/\b(animal|animals|wildlife|birds|cats|dogs|lions)\b/, '590'],
   [/\b(programming|software|coding)\b/, '005'],
