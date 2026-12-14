@@ -6,6 +6,7 @@ import SaqrOrbitNavigation from '../src/components/SaqrOrbitNavigation';
 import '../src/components/EFIPSGlassVisualTheme.css';
 import { getTeacherLibrarySlots, type TeacherLibrarySlot } from '../src/utils/teacherLibrarySchedule';
 import HomeReadingHub from '../src/components/HomeReadingHub';
+import StudentProgressCard from '../src/components/StudentProgressCard';
 import { getSaqrNewsTicker } from '../src/data/saqrWhatsNew';
 
 const translations = {
@@ -723,6 +724,7 @@ const HomePage: React.FC = () => {
 
                 <RevealSection delay={250}>
                     <div className="w-full max-w-5xl mx-auto">
+                        <StudentProgressCard />
                         <HomeReadingHub variant="challenge" />
                     </div>
                 </RevealSection>
