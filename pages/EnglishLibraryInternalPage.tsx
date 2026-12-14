@@ -344,7 +344,7 @@ const BookCard = React.memo(({ book, onClick, t, progress }: { book: DigitalLibr
           {book.isExcerpt && <p role="note" className="rounded-full border border-white/60 bg-black/25 px-2 py-1 text-xs font-black text-white">{t('summaryLabel') === 'Book Summary' ? `Preview / excerpt · ${book.pageCount} pages` : `معاينة فقط · ${book.pageCount} صفحة`}</p>}
           {book.series && <p className="text-white/95 text-xs font-black" dir="auto">{book.series}{book.seriesOrder?' · #'+book.seriesOrder:''}</p>}
           {book.readingAudience && <p className="text-white/95 text-xs font-bold">{({children:'Children',teens:'Teens',adults:'Adults'} as const)[book.readingAudience]}</p>}
-          {progress && <div className="text-white font-black text-xs">{'Continue from page '+progress.page}{percent!==null?' · '+percent+'%':''}<div className="h-1.5 w-full mt-1 bg-white/30 rounded-full overflow-hidden"><div className="h-full bg-white" style={{width:(percent??0)+'%'}} /></div></div>}
+          {progress && <div className="text-white font-black text-xs">{'Continue from page '+progress.page}{percent!==null?' · '+percent+'%':''}<div className="h-1.5 w-full mt-1 bg-white/30 rounded-full overflow-hidden"><div className="h-full bg-white dark:bg-slate-950" style={{width:(percent??0)+'%'}} /></div></div>}
           <div className="flex flex-wrap items-center justify-between gap-2 mt-1">
             <span className="text-white/95 text-xs font-black max-w-[55%] truncate" dir="auto">{isAi ? t('aiSubject') : book.subject}</span>
             <div className="shrink-0 relative z-30" onClick={(event)=>event.stopPropagation()}>

@@ -72,7 +72,7 @@ const ChatAssistant: React.FC = () => {
             
             {/* أيقونة صقر (شعار المدرسة) أو أيقونة المستخدم */}
             <div className={`flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center shadow-sm border ${
-                m.role === 'assistant' ? 'bg-white border-green-100' : 'bg-green-700 border-green-800'
+                m.role === 'assistant' ? 'bg-white dark:bg-gray-800 border-green-100 dark:border-green-900' : 'bg-green-700 border-green-800'
             }`}>
                 {m.role === 'assistant' ? (
                     <img loading="lazy" decoding="async" src={SCHOOL_LOGO} alt="Saqr" className="w-7 h-7 object-contain" />
@@ -96,7 +96,7 @@ const ChatAssistant: React.FC = () => {
         
         {loading && (
           <div className="flex items-center gap-3 animate-pulse">
-            <div className="w-9 h-9 rounded-full bg-white border border-green-100 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-full bg-white dark:bg-gray-800 border border-green-100 dark:border-green-900 flex items-center justify-center">
                 <img loading="lazy" decoding="async" src={SCHOOL_LOGO} alt="Thinking" className="w-6 h-6 object-contain opacity-50" />
             </div>
             <div className="bg-white dark:bg-gray-800 px-5 py-3 rounded-2xl border border-gray-100 dark:border-gray-700">

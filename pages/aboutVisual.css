@@ -1,6 +1,6 @@
 /* EFIPS About / مدرسة صقر الإمارات
- * This whole public route has a permanent light palette, independently of
- * the site's dark-mode setting. Fonts and styles never escape this root.
+ * Light palette by default with a dark-mode counterpart at the end of this
+ * file, following the site theme. Fonts and styles never escape this root.
  * No animated blurs, scroll listeners, heavy backdrop-filter or 3D effects.
  */
 .efips-about-v3{
@@ -484,3 +484,52 @@
     animation:none!important;transition:none!important;scroll-behavior:auto!important;
   }
 }
+
+/* Dark-mode counterpart: the About route follows the site theme instead of
+   staying a permanent light island inside dark mode. */
+.dark .efips-about-v3{
+  --about-ink:#e7f4ee;--about-edge:#274b3f;--about-muted:#a9c4b8;
+  color-scheme:dark;background:#07120f;
+  background-image:radial-gradient(circle at 7% 10%,#14532d55,transparent 34%),radial-gradient(circle at 92% 70%,#713f1255,transparent 40%);
+}
+.dark .efips-about-v3 :is(.about3-back,.about3-brand,.about3-hero,.about3-section,.about3-hours-panel,.about3-contact-panel){
+  background:#0d1f19;border-color:var(--about-edge);color:var(--about-ink);
+}
+.dark .efips-about-v3 .about3-contact-panel{background:linear-gradient(145deg,#0d1f19,#1c1712)}
+.dark .efips-about-v3 :is(.about3-back,.about3-brand){color:#7ce7ca}
+.dark .efips-about-v3 :is(.about3-hero-copy h1,.about3-section-heading h2,.about3-panel-heading h2){color:#d9f7e8}
+.dark .efips-about-v3 :is(.about3-hero-copy>p,.about3-section-heading>p,.about3-contact-panel>p:not(.about3-panel-note),.about3-panel-note){color:#b7cec4}
+.dark .efips-about-v3 .about3-eyebrow{background:#123528;border-color:#245c46;color:#8ff0cd}
+.dark .efips-about-v3 .about3-guide-ring--outer{border-color:#2c5b49;background:radial-gradient(circle,#14532d50,#0d2b2012 65%,transparent 75%)}
+.dark .efips-about-v3 .about3-crest-link{background:#f8fafc;border-color:#f8fafc}
+.dark .efips-about-v3 .about3-hero-bubble{background:linear-gradient(135deg,#123528,#0e2a22);border-color:#2c5b49;color:#c9f5df}
+.dark .efips-about-v3 .about3-hero-bubble--library{background:linear-gradient(135deg,#102a3d,#0d2436);border-color:#2b5875;color:#bae6fd}
+.dark .efips-about-v3 .about3-hero-bubble--services{background:linear-gradient(135deg,#33270f,#2a2110);border-color:#6b5426;color:#fde68a}
+.dark .efips-about-v3 .about3-hero-bubble--hours{background:linear-gradient(135deg,#0f2f2b,#0d2a26);border-color:#25685d;color:#99f6e4}
+.dark .efips-about-v3 .about3-hero-bubble--contact{background:linear-gradient(135deg,#33161d,#2b1219);border-color:#6d3040;color:#fecdd3}
+.dark .efips-about-v3 .about3-wings-center{background:radial-gradient(circle at center,#123528,#0d1f1968 68%,transparent 75%)}
+.dark .efips-about-v3 .about3-wings-center span{color:#8ff0cd}
+.dark .efips-about-v3 .about3-wing-bubble{background:#122b23;border-color:#2c5b49;color:#d9f7e8}
+.dark .efips-about-v3 .about3-wing-bubble--teal{background:#0d3529;border-color:#25685d;color:#99f6e4}
+.dark .efips-about-v3 .about3-wing-bubble--rose{background:#33161d;border-color:#6d3040;color:#fecdd3}
+.dark .efips-about-v3 .about3-wing-bubble--sky{background:#102a3d;border-color:#2b5875;color:#bae6fd}
+.dark .efips-about-v3 .about3-wing-bubble--gold{background:#33270f;border-color:#6b5426;color:#fde68a}
+.dark .efips-about-v3 .about3-wing-tooltip{background:#0f242c;color:#e2f3ec}
+.dark .efips-about-v3 .about3-wing-tooltip strong{color:#8ff0cd}
+.dark .efips-about-v3 .about3-wing-tooltip p{color:#b7cec4}
+.dark .efips-about-v3 .about3-wing-info{background:#10241c;color:#c9e8da}
+.dark .efips-about-v3 .about3-wing-info strong{color:#8ff0cd}
+.dark .efips-about-v3 .about3-service-bubble{background:#123528;color:#c9f5df}
+.dark .efips-about-v3 .about3-service-bubble--1{background:#33270f;border-color:#6b5426;color:#fde68a}
+.dark .efips-about-v3 .about3-service-bubble--2{background:#33161d;border-color:#6d3040;color:#fecdd3}
+.dark .efips-about-v3 .about3-panel-icon--green{background:#123528;color:#8ff0cd}
+.dark .efips-about-v3 .about3-panel-icon--rose{background:#33161d;color:#fecdd3}
+.dark .efips-about-v3 .about3-panel-kicker{color:#8ff0cd}
+.dark .efips-about-v3 .about3-hour-row{background:#10241c;border-color:#274b3f}
+.dark .efips-about-v3 .about3-hour-row--friday{background:#0f242c}
+.dark .efips-about-v3 .about3-hour-row--closed{background:#2b1219;border-color:#6d3040}
+.dark .efips-about-v3 .about3-hour-day{color:#c9e8da}
+.dark .efips-about-v3 .about3-hour-time{background:#0d1f19;border-color:#2c5b49;color:#d9f7e8}
+.dark .efips-about-v3 .about3-hour-row--closed .about3-hour-time{color:#fecdd3;border-color:#6d3040}
+.dark .efips-about-v3 .about3-contact-icon{background:#33161d;color:#fecdd3}
+.dark .efips-about-v3 .about3-footer p{color:#8ff0cd}

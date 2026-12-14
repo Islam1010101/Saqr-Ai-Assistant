@@ -646,7 +646,7 @@ const HomePage: React.FC = () => {
 
             {flyingPages.map(f => (
                 <div key={f.id} className="fixed z-[9999] pointer-events-none animate-flag-float" style={{ left: f.x, top: f.y, transform: `rotate(${f.rot}deg)` }}>
-                    <div className="p-1 bg-white/90 rounded-lg shadow-xl border border-amber-300">
+                    <div className="p-1 bg-white/90 dark:bg-slate-100 rounded-lg shadow-xl border border-amber-300">
                         <BookIcon />
                     </div>
                 </div>

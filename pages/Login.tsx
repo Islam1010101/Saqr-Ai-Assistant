@@ -171,22 +171,22 @@ export default function Login() {
 
   return (
     <div 
-      className="efips-login-page min-h-[100dvh] bg-[#f0f4f8] bg-[url('/bg-pattern-light.svg')] flex items-start justify-center px-3 pb-6 pt-20 sm:px-6 sm:pb-8 sm:pt-24 lg:pt-20 font-sans selection:bg-emerald-500 selection:text-white transition-colors duration-500 relative" 
+      className="efips-login-page min-h-[100dvh] bg-[#f0f4f8] dark:bg-slate-950 bg-[url('/bg-pattern-light.svg')] dark:bg-none flex items-start justify-center px-3 pb-6 pt-20 sm:px-6 sm:pb-8 sm:pt-24 lg:pt-20 font-sans selection:bg-emerald-500 selection:text-white transition-colors duration-500 relative" 
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
     >
       {/* 🌐 أزرار تغيير اللغة في أعلى الشاشة */}
       <div className={`efips-login-language absolute top-6 ${lang === 'ar' ? 'left-6' : 'right-6'} flex items-center gap-2 z-50`}>
-          <button onClick={() => setLang('ar')} className={`px-4 py-1.5 rounded-full font-bold text-xs md:text-sm border-2 transition-all ${lang === 'ar' ? 'bg-blue-600 border-blue-600 text-white shadow-md' : 'bg-white border-slate-300 text-slate-600 hover:border-blue-400'}`}>العربية</button>
-          <button onClick={() => setLang('en')} className={`px-4 py-1.5 rounded-full font-bold text-xs md:text-sm border-2 transition-all ${lang === 'en' ? 'bg-indigo-600 border-indigo-600 text-white shadow-md' : 'bg-white border-slate-300 text-slate-600 hover:border-indigo-400'}`}>English</button>
+          <button onClick={() => setLang('ar')} className={`px-4 py-1.5 rounded-full font-bold text-xs md:text-sm border-2 transition-all ${lang === 'ar' ? 'bg-blue-600 border-blue-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'}`}>العربية</button>
+          <button onClick={() => setLang('en')} className={`px-4 py-1.5 rounded-full font-bold text-xs md:text-sm border-2 transition-all ${lang === 'en' ? 'bg-indigo-600 border-indigo-600 text-white shadow-md' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-400'}`}>English</button>
       </div>
 
-      <div className="efips-login-frame max-w-[1180px] w-full bg-white/95 border border-emerald-100 rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col lg:flex-row z-10">
+      <div className="efips-login-frame max-w-[1180px] w-full bg-white/95 dark:bg-slate-900/95 border border-emerald-100 dark:border-slate-800 rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col lg:flex-row z-10">
         
         {/* ================= القسم الأول: الهوية البصرية وصقر (مع خلفية الفيديو العشوائية) ================= */}
-        <div className="efips-login-brand-panel lg:w-1/2 min-w-0 px-4 py-6 sm:px-8 sm:py-8 lg:px-8 xl:px-10 lg:py-9 flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-br from-emerald-50/80 to-sky-50/70 border-b lg:border-b-0 lg:border-l border-emerald-100">
+        <div className="efips-login-brand-panel lg:w-1/2 min-w-0 px-4 py-6 sm:px-8 sm:py-8 lg:px-8 xl:px-10 lg:py-9 flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-br from-emerald-50/80 to-sky-50/70 dark:from-emerald-950/70 dark:to-slate-900 border-b lg:border-b-0 lg:border-l border-emerald-100 dark:border-slate-800">
           
           {/* Muted inline playback with Safari resume and a static background fallback. */}
-          <div className="absolute inset-0 w-full h-full z-0 pointer-events-none overflow-hidden bg-gradient-to-br from-blue-100 to-slate-200">
+          <div className="absolute inset-0 w-full h-full z-0 pointer-events-none overflow-hidden bg-gradient-to-br from-blue-100 to-slate-200 dark:from-slate-900 dark:to-slate-950">
             {!videoUnavailable && (
               <video
                 ref={videoRef}
@@ -203,7 +203,7 @@ export default function Login() {
               />
             )}
             {/* طبقة تفتيح خفيفة لضمان وضوح الشعار والنصوص وشخصية صقر فوق الفيديو */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/65 via-white/55 to-sky-50/60"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-white/65 via-white/55 to-sky-50/60 dark:from-slate-950/75 dark:via-slate-950/65 dark:to-slate-900/60"></div>
           </div>
 
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
@@ -213,7 +213,7 @@ export default function Login() {
 
           <div className="efips-login-school relative z-10 mb-5 flex w-full flex-col items-center justify-center gap-2 text-center">
             <div className="relative group shrink-0">
-              <div className="absolute inset-0 -z-10 rounded-full bg-blue-100 blur-xl transition-all duration-500 group-hover:bg-blue-200"></div>
+              <div className="absolute inset-0 -z-10 rounded-full bg-blue-100 dark:bg-blue-900/60 blur-xl transition-all duration-500 group-hover:bg-blue-200 dark:group-hover:bg-blue-800/60"></div>
               <img
                 src="/school-logo.png"
                 alt="School Logo"
@@ -221,10 +221,10 @@ export default function Login() {
               />
             </div>
             <div className="w-full min-w-0 space-y-1">
-              <h2 dir="rtl" className="whitespace-nowrap text-[clamp(10px,2.3vw,14px)] font-black leading-[1.85] text-slate-800 drop-shadow-sm">
+              <h2 dir="rtl" className="whitespace-nowrap text-[clamp(10px,2.3vw,14px)] font-black leading-[1.85] text-slate-800 dark:text-slate-100 drop-shadow-sm">
                 مدرسة صقر الإمارات الدولية الخاصة
               </h2>
-              <h2 dir="ltr" className="whitespace-nowrap text-[clamp(9px,2.1vw,14px)] font-black leading-[1.65] text-slate-800 drop-shadow-sm">
+              <h2 dir="ltr" className="whitespace-nowrap text-[clamp(9px,2.1vw,14px)] font-black leading-[1.65] text-slate-800 dark:text-slate-100 drop-shadow-sm">
                 Emirates Falcon Int'l Private School
               </h2>
             </div>
@@ -235,7 +235,7 @@ export default function Login() {
                 keep all dots and letter ascenders outside clipped edges. */}
             <h1
               dir={lang === 'ar' ? 'rtl' : 'ltr'}
-              className="efips-brand-heading mx-auto mb-3 flex w-full min-w-0 flex-col items-center justify-center font-black text-sky-800"
+              className="efips-brand-heading mx-auto mb-3 flex w-full min-w-0 flex-col items-center justify-center font-black text-sky-800 dark:text-sky-200"
             >
               {lang === 'ar' ? (
                 <>
@@ -255,7 +255,7 @@ export default function Login() {
               <span
                 ref={subtitleTextRef}
                 dir={lang === 'ar' ? 'rtl' : 'ltr'}
-                className="efips-brand-subtitle inline-block whitespace-nowrap font-bold text-slate-700"
+                className="efips-brand-subtitle inline-block whitespace-nowrap font-bold text-slate-700 dark:text-slate-200"
                 style={{ transform: `scaleX(${subtitleScale})`, transformOrigin: 'center center' }}
               >
                 {lang === 'ar'
@@ -267,12 +267,12 @@ export default function Login() {
 
           {/* شخصية صقر التفاعلية مع ظهور علم الإمارات عند الضغط */}
           <div onClick={handleSaqrClick} className="efips-login-brand-mascot relative z-10 mt-1 mb-2 lg:mb-0 w-32 h-32 sm:w-44 sm:h-44 md:w-52 md:h-52 flex items-center justify-center cursor-pointer group">
-            <div className="absolute bottom-0 w-3/4 h-6 bg-slate-300/40 rounded-[100%] blur-md"></div>
+            <div className="absolute bottom-0 w-3/4 h-6 bg-slate-300/40 dark:bg-slate-950/50 rounded-[100%] blur-md"></div>
             
             {showFlag && (
-              <div className="absolute -top-10 z-30 animate-bounce bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-xl border-2 border-emerald-500 flex items-center gap-2">
+              <div className="absolute -top-10 z-30 animate-bounce bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-xl border-2 border-emerald-500 flex items-center gap-2">
                 <span className="text-2xl">🇦🇪</span>
-                <span className="font-black text-xs text-slate-800">{lang === 'ar' ? 'مرحبا بكم أنا صقر' : 'Wellcome Iam Saqr'}</span>
+                <span className="font-black text-xs text-slate-800 dark:text-slate-100">{lang === 'ar' ? 'مرحبا بكم أنا صقر' : 'Wellcome Iam Saqr'}</span>
               </div>
             )}
 
@@ -285,7 +285,7 @@ export default function Login() {
         </div>
 
         {/* ================= القسم الثاني: نموذج تسجيل الدخول ================= */}
-        <div className="efips-login-signin lg:w-1/2 min-w-0 px-5 pt-7 pb-8 sm:px-8 sm:pt-8 sm:pb-9 lg:px-8 lg:pt-8 xl:px-12 flex flex-col justify-start bg-white relative z-10">
+        <div className="efips-login-signin lg:w-1/2 min-w-0 px-5 pt-7 pb-8 sm:px-8 sm:pt-8 sm:pb-9 lg:px-8 lg:pt-8 xl:px-12 flex flex-col justify-start bg-white dark:bg-slate-900 relative z-10">
           {/* The sign-in header intentionally contains only the original Saqr
               entrance artwork and the localized title. Heritage appears on click. */}
           <header className="efips-login-hero relative mb-5 flex w-full min-w-0 flex-col items-center justify-center text-center">
@@ -332,20 +332,20 @@ export default function Login() {
                     <path d="M28 15h15M35 7v8M26 20c-5 6-6 12-6 23 0 8 5 13 15 13 9 0 15-5 15-13 0-11-2-17-7-23H26ZM19 31c-12-1-14-10-11-16 2 7 7 9 13 8M50 28c9-1 13-6 12-13-5 5-8 6-14 6M29 34h14M28 49h15" />
                   </svg>
 
-                  <p role="status" dir="rtl" className="efips-heritage-greeting absolute bottom-0 left-1/2 z-30 w-max max-w-[95%] -translate-x-1/2 rounded-2xl border border-emerald-200 bg-white/95 px-3 py-2 text-center text-base font-black leading-relaxed text-emerald-900 shadow-lg sm:px-5 sm:text-xl">
+                  <p role="status" dir="rtl" className="efips-heritage-greeting absolute bottom-0 left-1/2 z-30 w-max max-w-[95%] -translate-x-1/2 rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-white/95 dark:bg-slate-900/95 px-3 py-2 text-center text-base font-black leading-relaxed text-emerald-900 dark:text-emerald-100 shadow-lg sm:px-5 sm:text-xl">
                     حياك الله في صقر
                   </p>
                 </div>
               )}
             </div>
-            <h2 className="efips-login-title mt-4 w-full text-center text-3xl font-black leading-[1.85] text-[#065c38] sm:text-4xl">
+            <h2 className="efips-login-title mt-4 w-full text-center text-3xl font-black leading-[1.85] text-[#065c38] dark:text-emerald-300 sm:text-4xl">
               {lang === 'ar' ? 'تسجيل الدخول' : 'Sign In'}
             </h2>
           </header>
 
           {/* Google-only entry; school eligibility remains enforced by OAuth and backend. */}
           <div className="space-y-5 animate-fade-in">
-            {error && <div role="alert" className="bg-rose-50 border-2 border-rose-200 text-rose-700 p-3 rounded-2xl text-xs md:text-sm font-bold text-center">{error}</div>}
+            {error && <div role="alert" className="bg-rose-50 dark:bg-rose-950/50 border-2 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 p-3 rounded-2xl text-xs md:text-sm font-bold text-center">{error}</div>}
             <div className="relative group">
               <div aria-hidden="true" className="efips-login-button-glow pointer-events-none absolute -inset-1 rounded-[1.8rem] bg-gradient-to-r from-emerald-400/25 via-teal-400/25 to-sky-400/20 blur-md opacity-20 transition-opacity duration-500 group-hover:opacity-60" />
               <button
@@ -399,14 +399,14 @@ export default function Login() {
             <a href="https://www.moe.gov.ae/" target="_blank" rel="noopener noreferrer"
               title={lang === 'ar' ? 'وزارة التربية والتعليم الإماراتية' : 'UAE Ministry of Education'}
               aria-label={lang === 'ar' ? 'زيارة موقع وزارة التربية والتعليم الإماراتية' : 'Visit UAE Ministry of Education website'}
-              className="efips-login-partner flex min-w-0 items-center justify-center rounded-2xl border border-emerald-100 bg-white px-2 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
+              className="efips-login-partner flex min-w-0 items-center justify-center rounded-2xl border border-emerald-100 dark:border-slate-700 bg-white dark:bg-slate-100 px-2 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
               <img src="https://cdn.localized.world/organizations/271/6ff55175-e234-4fde-8566-132254b2d191.png"
                 alt={lang === 'ar' ? 'شعار وزارة التربية والتعليم' : 'UAE Ministry of Education logo'}
                 className="h-14 w-full object-contain sm:h-[76px]" loading="lazy" decoding="async" />
             </a>
             <a href="https://www.cognia.org/" target="_blank" rel="noopener noreferrer"
               title="Cognia" aria-label="Visit Cognia website"
-              className="efips-login-partner flex min-w-0 items-center justify-center rounded-2xl border border-emerald-100 bg-white px-2 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
+              className="efips-login-partner flex min-w-0 items-center justify-center rounded-2xl border border-emerald-100 dark:border-slate-700 bg-white dark:bg-slate-100 px-2 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
               <img src="https://masarschool.com/wp-content/uploads/2024/07/cognia.png"
                 alt="Cognia logo" width="156" height="156"
                 className="h-14 w-full object-contain sm:h-[76px]" loading="eager" decoding="async"
@@ -419,7 +419,7 @@ export default function Login() {
             <a href="https://www.adek.gov.ae/" target="_blank" rel="noopener noreferrer"
               title={lang === 'ar' ? 'دائرة التعليم والمعرفة أبوظبي' : 'Abu Dhabi Department of Education and Knowledge'}
               aria-label={lang === 'ar' ? 'زيارة موقع دائرة التعليم والمعرفة' : 'Visit Abu Dhabi Department of Education and Knowledge website'}
-              className="efips-login-partner flex min-w-0 items-center justify-center rounded-2xl border border-emerald-100 bg-white px-2 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
+              className="efips-login-partner flex min-w-0 items-center justify-center rounded-2xl border border-emerald-100 dark:border-slate-700 bg-white dark:bg-slate-100 px-2 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600">
               <img src="https://houbarafund.gov.ae/gallery/6DkkgYXTbm1G6H1c8IayktoDEbLNudBPSWa8ki3x.png"
                 alt={lang === 'ar' ? 'شعار دائرة التعليم والمعرفة' : 'ADEK logo'}
                 className="h-14 w-full object-contain sm:h-[76px]" loading="lazy" decoding="async" />

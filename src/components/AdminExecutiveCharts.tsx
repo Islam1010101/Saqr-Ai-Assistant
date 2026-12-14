@@ -82,7 +82,7 @@ export default function AdminExecutiveCharts({
       </div>
      </div>
      <div className="flex flex-wrap gap-2 lg:max-w-52 lg:flex-col">
-      <button type="button" onClick={()=>onNavigate('add-books')} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-xs font-black text-emerald-900 shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+      <button type="button" onClick={()=>onNavigate('add-books')} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-white dark:bg-slate-900 px-4 py-2.5 text-xs font-black text-emerald-900 dark:text-emerald-100 shadow-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{isAr?'إضافة كتاب':'Add a book'}
       </button>
       <button type="button" onClick={()=>onNavigate('reports')} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-black text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
