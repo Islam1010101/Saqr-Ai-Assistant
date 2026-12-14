@@ -3484,11 +3484,80 @@ async function recordSaqrProviderUsage(value:{
   }
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
-  // إعدادات السماح (CORS)
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+
+// ==========================================
+// حماية خفيفة للواجهة (لا تغيّر منطق المحادثة أو شكل الطلب/الرد)
+// Lightweight abuse guard only: it does not change chat logic, intent
+// routing, provider selection, or the request/response shapes. Limits are
+// deliberately generous so legitimate school use (including many students
+// behind one shared school IP) is never affected.
+// ==========================================
+const SAQR_ALLOWED_ORIGINS = new Set([
+  'https://efipslibrary.com',
+  'https://www.efipslibrary.com',
+]);
+function saqrOriginAllowed(origin: string): boolean {
+  if (SAQR_ALLOWED_ORIGINS.has(origin)) return true;
+  // Local development only.
+  return /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+}
+function saqrApplyCors(req: VercelRequest, res: VercelResponse) {
+  const origin = String(req.headers.origin || '');
+  if (origin && saqrOriginAllowed(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+}
+// Best-effort per-IP rate limit. NOTE: in-memory state is per serverless
+// instance, so this caps bursts on a warm instance but is not a global
+// quota; a shared store (e.g. Upstash/Vercel KV) would be the next step.
+const SAQR_RATE_LIMIT = 300; // requests per minute per IP (generous: shared school NAT)
+const SAQR_RATE_WINDOW_MS = 60_000;
+const saqrRateBuckets = new Map<string, { count: number; resetAt: number }>();
+function saqrRateLimited(req: VercelRequest): boolean {
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const ip = forwarded || String(req.headers['x-real-ip'] || '') ||
+    (req.socket && req.socket.remoteAddress) || 'unknown';
+  const now = Date.now();
+  if (saqrRateBuckets.size > 5000) {
+    for (const [key, bucket] of saqrRateBuckets) {
+      if (bucket.resetAt <= now) saqrRateBuckets.delete(key);
+    }
+  }
+  const bucket = saqrRateBuckets.get(ip);
+  if (!bucket || bucket.resetAt <= now) {
+    saqrRateBuckets.set(ip, { count: 1, resetAt: now + SAQR_RATE_WINDOW_MS });
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > SAQR_RATE_LIMIT;
+}
+// Generous payload ceilings: far above any real Saqr conversation, lesson
+// part, or proofreading request, but they stop unbounded payloads from
+// reaching the AI providers.
+const SAQR_MAX_MESSAGES = 100;
+const SAQR_MAX_MESSAGE_CHARS = 50_000;
+const SAQR_MAX_TOTAL_CHARS = 200_000;
+function saqrPayloadTooLarge(messages: unknown): boolean {
+  if (!Array.isArray(messages)) return true;
+  if (messages.length > SAQR_MAX_MESSAGES) return true;
+  let total = 0;
+  for (const message of messages) {
+    const content = (message as { content?: unknown })?.content;
+    if (typeof content === 'string') {
+      if (content.length > SAQR_MAX_MESSAGE_CHARS) return true;
+      total += content.length;
+      if (total > SAQR_MAX_TOTAL_CHARS) return true;
+    }
+  }
+  return false;
+}
+
+export default async function handler(req: VercelRequest, res: VercelResponse) {
+  // إعدادات السماح (CORS) — مقيدة بنطاق الموقع والتطوير المحلي
+  saqrApplyCors(req, res);
 
   if (req.method === 'OPTIONS') return res.status(200).end();
   // Optional bibliographic lookup shares the existing Chat function so the
@@ -3508,10 +3577,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
+  if (saqrRateLimited(req)) {
+    res.setHeader('Retry-After', '60');
+    return res.status(429).json({ error: 'Too many requests' });
+  }
+
   const apiKey = process.env.GROQ_API_KEY?.trim();
 
   try {
     const { messages = [], locale = 'en', catalogueIntent, lessonPart } = req.body || {};
+    if (saqrPayloadTooLarge(messages)) {
+      return res.status(400).json({ error: 'Invalid request' });
+    }
     // Teacher-plan parts get room to finish one section; normal Saqr chat is unchanged.
     const responseTokenLimit = lessonPart === true ? 900 : 500;
     const userMsg = messages[messages.length - 1]?.content || '';
@@ -3655,6 +3732,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   } catch (error: any) {
     console.error('Saqr chat error:', error?.name || 'RequestError');
-    return res.status(500).json({ error: error.message || 'Error executing request' });
+    return res.status(500).json({ error: 'Error executing request' });
   }
 }
