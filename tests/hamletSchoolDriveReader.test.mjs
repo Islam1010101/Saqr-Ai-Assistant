@@ -1,25 +1,19 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import test from 'node:test';
 const read=(path)=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 const HAMLET='EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo';
 
-test('Hamlet alone gets a dedicated school Drive photo access gate',()=>{
- const metadata=read('src/data/englishPhotoMeta/b01.ts');
- const at=metadata.indexOf('"id":"'+HAMLET+'"');
- const end=metadata.indexOf('},{',at);
- assert.ok(metadata.slice(at,end>0?end:at+1000).includes('"requiresSchoolGoogleAccess":true'));
- assert.equal((metadata.match(/"requiresSchoolGoogleAccess":true/g)||[]).length,1);
+test('Hamlet opens through the same reader path as every other English photo book',()=>{
  const page=read('pages/EnglishLibraryInternalPage.tsx');
- assert.ok(page.includes("String(book.id)==='EN_PH_1aO6gfMXRy2t0RT_sbelxzid3x65zLiJo'"));
- assert.ok(page.includes('<HamletSchoolDrivePhotoAccess book={book}'));
- const wrapper=read('src/components/HamletSchoolDrivePhotoAccess.tsx');
- assert.ok(wrapper.includes("scopes:'https://www.googleapis.com/auth/drive.readonly'"));
- assert.ok(wrapper.includes("redirectTo:window.location.origin+'/?efips_hamlet_drive_return=1'"));
- const callback=read('src/components/HamletDriveReturn.tsx');
- assert.ok(callback.includes("window.location.origin+'/#/digital-library/english?open='+encodeURIComponent(HAMLET_ID)"));
+ assert.ok(!page.includes(HAMLET),'Hamlet must not have a dedicated reader branch');
+ assert.ok(!page.includes('HamletSchoolDrivePhotoAccess'));
+ assert.ok(page.includes('<EnglishPhotoBookReader book={book}'));
+ assert.equal(existsSync(new URL('../src/components/HamletSchoolDrivePhotoAccess.tsx',import.meta.url)),false);
+ assert.equal(existsSync(new URL('../src/components/HamletDriveReturn.tsx',import.meta.url)),false);
  const app=read('App.tsx');
- assert.ok(app.includes("get('efips_hamlet_drive_return') === '1' ? <HamletDriveReturn />"));
+ assert.ok(!app.includes('efips_hamlet_drive_return'));
+ assert.ok(!app.includes('HamletDriveReturn'));
 });
 
 test('The shared PDF reader and regular school login stay unchanged',()=>{
@@ -31,7 +25,7 @@ test('The shared PDF reader and regular school login stay unchanged',()=>{
  assert.ok(genericLogin.includes('google-school-login'));
 });
 
-test('ImageBookPages keeps its original path for every book outside the opt-in Hamlet context',()=>{
+test('ImageBookPages keeps its original public Drive image path for every book',()=>{
  const reader=read('src/components/ImageBookPages.tsx');
  assert.ok(reader.includes('useSchoolDriveImageAccess'));
  assert.ok(reader.includes('driveReaderImage(fileId,width)'));
