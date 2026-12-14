@@ -25,6 +25,17 @@ test('The shared PDF reader and regular school login stay unchanged',()=>{
  assert.ok(genericLogin.includes('google-school-login'));
 });
 
+test('Hamlet page manifest lists 193 sequential unique Drive pages',()=>{
+ const manifest=read('src/data/englishPhotoPages/b01.ts');
+ const start=manifest.indexOf('"'+HAMLET+'":[');
+ assert.ok(start>=0,'Hamlet manifest entry exists');
+ const slice=manifest.slice(start,manifest.indexOf(']',start));
+ const entries=[...slice.matchAll(/\{"page":(\d+),"fileId":"([^"]+)"\}/g)];
+ assert.equal(entries.length,193);
+ entries.forEach((entry,i)=>assert.equal(Number(entry[1]),i+1));
+ assert.equal(new Set(entries.map(entry=>entry[2])).size,193);
+});
+
 test('ImageBookPages keeps its original public Drive image path for every book',()=>{
  const reader=read('src/components/ImageBookPages.tsx');
  assert.ok(reader.includes('useSchoolDriveImageAccess'));
