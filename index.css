@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Light/dark consistency base: native controls and page canvas follow the
+   active theme instead of staying light inside dark mode (or vice versa). */
+@layer base {
+  :root { color-scheme: light; }
+  .dark { color-scheme: dark; }
+  html, body { background-color: #f8fafc; }
+  .dark body { background-color: #020617; }
+  input, select, textarea { color-scheme: inherit; }
+  .dark option { background-color: #0f172a; color: #f1f5f9; }
+}

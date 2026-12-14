@@ -384,7 +384,7 @@ const BookCard = React.memo(({ book, onClick, t, progress }: { book: DigitalLibr
           {book.series && <p className="text-white/95 text-xs font-black" dir="auto">{book.series}{book.seriesOrder ? ' · #' + book.seriesOrder : ''}</p>}
           {book.readingAudience && <p className="text-white/95 text-xs font-bold">{({children:'أطفال',teens:'يافعون',adults:'كبار'} as const)[book.readingAudience]}</p>}
           {progress && <div className="text-white font-black text-xs">{'أكمل من صفحة ' + progress.page}{percent!==null ? ' · '+percent+'%' : ''}
-            <div className="h-1.5 w-full mt-1 bg-white/30 rounded-full overflow-hidden"><div className="h-full bg-white" style={{width:(percent??0)+'%'}} /></div>
+            <div className="h-1.5 w-full mt-1 bg-white/30 rounded-full overflow-hidden"><div className="h-full bg-white dark:bg-slate-950" style={{width:(percent??0)+'%'}} /></div>
           </div>}
           <div className="flex flex-wrap items-center justify-between gap-2 mt-1">
             <span className="text-white/95 text-xs font-black max-w-[55%] truncate" dir="auto">{isAi ? t('aiSubject') : book.subject}</span>

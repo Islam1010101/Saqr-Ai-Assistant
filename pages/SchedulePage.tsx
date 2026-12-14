@@ -416,8 +416,8 @@ const SchedulePage: React.FC = () => {
 
     if (!userData || (userType !== 'teacher' && userType !== 'admin')) {
         return (
-            <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4">
-                <div className="text-center text-white p-8 sm:p-10 bg-slate-800 rounded-3xl border border-slate-700 shadow-2xl max-w-lg">
+            <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-4">
+                <div className="text-center text-slate-900 dark:text-white p-8 sm:p-10 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl max-w-lg">
                     <div className="text-4xl mb-4" aria-hidden="true">🔒</div>
                     <h2 className="text-xl sm:text-2xl font-bold leading-relaxed mb-2">{t('accessDenied')}</h2>
                     <button onClick={() => window.location.href = '/login'} className="mt-6 min-h-11 px-6 py-3 bg-blue-600 rounded-xl hover:bg-blue-700 transition-colors font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
