@@ -117,7 +117,7 @@ export default function GoogleSchoolReturn() {
       <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full bg-teal-400/20 dark:bg-teal-600/10 blur-3xl animate-pulse" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 w-96 h-96 rounded-full bg-sky-400/20 dark:bg-indigo-500/10 blur-3xl animate-pulse" />
       <section role={step === 'checking' ? 'status' : 'alert'} className="relative z-10 w-full max-w-xl rounded-[2.5rem] border border-emerald-200/70 dark:border-emerald-900 bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl p-7 sm:p-10 text-center shadow-2xl">
-        <img src="/saqr-full.png" alt={lang === 'ar' ? 'صقر، مساعد المكتبة' : 'Saqr, library assistant'} className="h-40 sm:h-52 w-auto object-contain mx-auto mb-5 drop-shadow-xl animate-float" />
+        <img loading="lazy" decoding="async" src="/saqr-full.png" alt={lang === 'ar' ? 'صقر، مساعد المكتبة' : 'Saqr, library assistant'} className="h-40 sm:h-52 w-auto object-contain mx-auto mb-5 drop-shadow-xl animate-float" />
         <h1 className="text-xl sm:text-2xl font-black text-emerald-900 dark:text-emerald-100">{t.title}</h1>
         <p className="my-6 text-sm sm:text-base text-slate-700 dark:text-slate-200 font-bold leading-8">{t[step]}</p>
         {step === 'retryable' && <button type="button" onClick={() => setRetryKey(value => value + 1)} className="mb-3 inline-flex min-h-12 px-6 py-3 items-center justify-center rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-black">{t.retry}</button>}

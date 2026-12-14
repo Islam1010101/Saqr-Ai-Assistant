@@ -167,7 +167,7 @@ const IeltsPreparationCenterPage:React.FC=()=>{
           </div>
           <div className="relative flex w-full max-w-[330px] shrink-0 items-center justify-center md:w-[34%]">
             <div className="absolute inset-10 rounded-full border-4 border-dashed border-emerald-200/80 dark:border-emerald-800/40"/>
-            <img src="/SAQR%20IELTS.png" alt={l('شخصية صقر للتحضير لاختبار IELTS','Saqr IELTS character')} className="relative z-10 h-56 w-full object-contain drop-shadow-xl sm:h-72 md:h-80"/>
+            <img loading="lazy" decoding="async" src="/SAQR%20IELTS.png" alt={l('شخصية صقر للتحضير لاختبار IELTS','Saqr IELTS character')} className="relative z-10 h-56 w-full object-contain drop-shadow-xl sm:h-72 md:h-80"/>
           </div>
         </div>
       </header>

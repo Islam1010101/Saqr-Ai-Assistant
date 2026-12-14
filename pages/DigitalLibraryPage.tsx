@@ -255,7 +255,7 @@ const DigitalLibraryPage: React.FC = () => {
                             <div onClick={handleMascotInteraction} className={`relative cursor-pointer transition-transform duration-300 w-full flex justify-center items-center ${isMascotClicked ? 'scale-95' : 'hover:scale-105'}`}>
                                 
                                 {/* شعار المدرسة الباهت */}
-                                <img 
+                                <img loading="lazy" decoding="async" 
                                     src="/school-logo.png" 
                                     alt="EFIPS Seal" 
                                     className="absolute inset-0 m-auto w-[100%] h-[100%] object-contain rotate-6 opacity-10 dark:opacity-20 dark:brightness-0 dark:invert -z-10 pointer-events-none transition-all duration-1000" 
@@ -271,7 +271,7 @@ const DigitalLibraryPage: React.FC = () => {
                                     </div>
                                 ))}
 
-                                <img src="/saqr-digital.png" alt="Saqr Mascot" className="h-52 sm:h-64 md:h-[350px] lg:h-[420px] object-contain drop-shadow-xl relative z-10 animate-float" />
+                                <img loading="lazy" decoding="async" src="/saqr-digital.png" alt="Saqr Mascot" className="h-52 sm:h-64 md:h-[350px] lg:h-[420px] object-contain drop-shadow-xl relative z-10 animate-float" />
                                 
                                 {/* فقاعة المحادثة */}
                                 <div className="absolute -top-3 -right-2 md:-top-4 md:-right-4 bg-white dark:bg-slate-800 px-3.5 py-2.5 md:px-5 md:py-3.5 rounded-[1.5rem] rounded-br-none border-3 border-rose-400 shadow-md text-xs sm:text-sm md:text-lg font-black text-rose-500 animate-bounce z-25">

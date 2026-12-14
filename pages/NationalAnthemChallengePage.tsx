@@ -315,7 +315,7 @@ export default function NationalAnthemChallengePage() {
           {t('العودة لتحديات الهوية الوطنية','Back to National Identity')}
         </Link>
         <div className="flex items-center gap-2 text-xs font-bold text-emerald-900 dark:text-emerald-100">
-          <img src="/school-logo.png" alt="EFIPS" className="h-9 w-9 object-contain"/>
+          <img loading="lazy" decoding="async" src="/school-logo.png" alt="EFIPS" className="h-9 w-9 object-contain"/>
           <span>{t('مكتبة مدرسة صقر الإمارات','EFIPS School Library')}</span>
         </div>
       </nav>
@@ -352,7 +352,7 @@ export default function NationalAnthemChallengePage() {
             <span className="nh-v2-symbol nh-v2-symbol--star" aria-hidden="true">
               <MicrophoneIcon className="h-8 w-8"/>
             </span>
-            <img src="/SAQR%20Singer.png" alt="" className="nh-saqr nh-v2-character nh-anthem-singer" decoding="async" fetchPriority="high"/>
+            <img loading="lazy" decoding="async" src="/SAQR%20Singer.png" alt="" className="nh-saqr nh-v2-character nh-anthem-singer" decoding="async" fetchPriority="high"/>
           </div>
         </div>
       </section>
@@ -431,7 +431,7 @@ export default function NationalAnthemChallengePage() {
           {status === 'complete' && mp3Url && <div className="mt-7 rounded-2xl border-2 border-emerald-500 bg-emerald-50 p-5 dark:bg-emerald-950/50" role="status">
             <h3 className="text-lg font-black text-emerald-950 dark:text-emerald-100">{t('أحسنت! تسجيلك جاهز','Well done! Your recording is ready')}</h3>
             <p className="mt-2 text-sm text-emerald-900 dark:text-emerald-100">{t('استمع لصوتك مع الموسيقى، أو احتفظ بملف MP3 على جهازك.','Listen to your voice with the music, or save the MP3 to your device.')}</p>
-            <audio controls src={mp3Url} className="mt-4 w-full" aria-label={t('استمع إلى تسجيلك','Listen to your recording')}/>
+            <audio controls preload="none" src={mp3Url} className="mt-4 w-full" aria-label={t('استمع إلى تسجيلك','Listen to your recording')}/>
             <a href={mp3Url} download="EFIPS-Voice-of-the-Union.mp3"
               className="nh-anthem-download mt-4 inline-flex min-h-12 items-center justify-center rounded-xl bg-emerald-700 px-6 py-3 text-sm font-black text-white hover:bg-emerald-800">
               {t('تحميل تسجيلك بصيغة MP3','Download your MP3')}

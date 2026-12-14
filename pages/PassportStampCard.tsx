@@ -67,7 +67,7 @@ const PassportStampCard: React.FC<PassportStampCardProps> = ({
     <div className="nh-paper-flagline" aria-hidden="true"><i/><i/><i/><i/></div>
     <div className="nh-paper-body">
       <div className="nh-paper-letterhead">
-        <img src="/school-logo.png" alt={ar?'شعار مدرسة صقر الإمارات الدولية الخاصة':'EFIPS school logo'} className="nh-paper-logo"/>
+        <img loading="lazy" decoding="async" src="/school-logo.png" alt={ar?'شعار مدرسة صقر الإمارات الدولية الخاصة':'EFIPS school logo'} className="nh-paper-logo"/>
         <div className="nh-paper-letterhead-text">
           <strong>{ar?'مدرسة صقر الإمارات الدولية الخاصة':'Emirates Falcon International Private School'}</strong>
           <span>EFIPS • {ar?'المكتبة المدرسية':'School Library'}</span>

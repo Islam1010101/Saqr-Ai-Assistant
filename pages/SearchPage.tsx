@@ -732,7 +732,7 @@ const SearchPage: React.FC = () => {
                         <span className="catalog-hero-symbol catalog-hero-symbol-star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/></svg></span>
                         <span className="catalog-hero-spark catalog-hero-spark-first"/>
                         <span className="catalog-hero-spark catalog-hero-spark-second"/>
-                        <img className="catalog-hero-image" src="/Saqr%20Reaching.png" alt="" />
+                        <img loading="lazy" decoding="async" className="catalog-hero-image" src="/Saqr%20Reaching.png" alt="" />
                     </div>
                 </header>
 

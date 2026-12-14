@@ -60,7 +60,7 @@ const ChatAssistant: React.FC = () => {
       <div className="flex-1 overflow-y-auto px-2 sm:px-4 py-6 space-y-6 scrollbar-hide">
         {messages.length === 0 && (
             <div className="flex flex-col items-center justify-center h-full text-center space-y-4 animate-in fade-in duration-700">
-                <img src={SCHOOL_LOGO} alt="Logo" className="h-20 w-20 opacity-20 grayscale" />
+                <img loading="lazy" decoding="async" src={SCHOOL_LOGO} alt="Logo" className="h-20 w-20 opacity-20 grayscale" />
                 <p className="text-gray-400 font-bold text-sm">
                     {locale === 'ar' ? 'ابدأ المحادثة مع صقر المساعد الذكي' : 'Start chatting with Saqr AI'}
                 </p>
@@ -75,7 +75,7 @@ const ChatAssistant: React.FC = () => {
                 m.role === 'assistant' ? 'bg-white border-green-100' : 'bg-green-700 border-green-800'
             }`}>
                 {m.role === 'assistant' ? (
-                    <img src={SCHOOL_LOGO} alt="Saqr" className="w-7 h-7 object-contain" />
+                    <img loading="lazy" decoding="async" src={SCHOOL_LOGO} alt="Saqr" className="w-7 h-7 object-contain" />
                 ) : (
                     <span className="text-white text-xs font-bold">You</span>
                 )}
@@ -97,7 +97,7 @@ const ChatAssistant: React.FC = () => {
         {loading && (
           <div className="flex items-center gap-3 animate-pulse">
             <div className="w-9 h-9 rounded-full bg-white border border-green-100 flex items-center justify-center">
-                <img src={SCHOOL_LOGO} alt="Thinking" className="w-6 h-6 object-contain opacity-50" />
+                <img loading="lazy" decoding="async" src={SCHOOL_LOGO} alt="Thinking" className="w-6 h-6 object-contain opacity-50" />
             </div>
             <div className="bg-white dark:bg-gray-800 px-5 py-3 rounded-2xl border border-gray-100 dark:border-gray-700">
                 <div className="flex gap-1">

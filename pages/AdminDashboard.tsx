@@ -134,7 +134,7 @@ const buildBilingualBorrowEmail = (userName: string, bookName: string, borrowDat
     const html = `
     <div style="font-family:'Cairo','Segoe UI',Tahoma,sans-serif;max-width:650px;margin:0 auto;border:2px solid #e2e8f0;border-radius:20px;overflow:hidden;background:#fff;color:#1e293b">
       <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:24px;text-align:center">
-        <img src="https://www.efipslibrary.online/school-logo.png" alt="EFIPS Logo" style="width:75px;height:auto;margin-bottom:10px" />
+        <img loading="lazy" decoding="async" src="https://www.efipslibrary.online/school-logo.png" alt="EFIPS Logo" style="width:75px;height:auto;margin-bottom:10px" />
         <h2 style="margin:0;font-size:20px">مكتبة مدرسة صقر الإمارات الدولية الخاصة</h2>
         <p style="margin:4px 0 0;font-size:13px;color:#fbbf24">Emirates Falcon International Private School Library</p>
       </div>
@@ -605,7 +605,7 @@ const AdminDashboard: React.FC = () => {
          .school-name{font-size:13px;font-weight:900;color:#0c695e}
          .report-footer{margin-top:19px;border-top:1px solid #cbd5e1;padding-top:8px;text-align:center;color:#64748b;font-size:9px}
          @media print{.no-print{display:none!important}}
-        </style></head><body><div class="header"><img src="https://www.efipslibrary.online/school-logo.png" alt="EFIPS Logo"/><div class="school-name">مدرسة صقر الإمارات الدولية الخاصة</div><p>Emirates Falcon International Private School</p><h1>${t('title')}</h1><p>${t('subtitle')} | ${new Date().toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US')}</p></div>
+        </style></head><body><div class="header"><img loading="lazy" decoding="async" src="https://www.efipslibrary.online/school-logo.png" alt="EFIPS Logo"/><div class="school-name">مدرسة صقر الإمارات الدولية الخاصة</div><p>Emirates Falcon International Private School</p><h1>${t('title')}</h1><p>${t('subtitle')} | ${new Date().toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US')}</p></div>
         <div class="stats-grid"><div class="stat-card"><div class="stat-num">${stats.students}</div><div class="stat-label">${t('totalStudents')}</div></div><div class="stat-card"><div class="stat-num">${stats.teachers}</div><div class="stat-label">${t('totalTeachers')}</div></div><div class="stat-card"><div class="stat-num">${stats.studentLogins}</div><div class="stat-label">${t('studentLogins')}</div></div><div class="stat-card"><div class="stat-num">${stats.teacherLogins}</div><div class="stat-label">${t('teacherLogins')}</div></div></div>
         <h2>${isAr ? 'مؤشرات أثر المكتبة' : 'Library Impact Indicators'}</h2><table><tr><th>${isAr ? 'إعارات نشطة' : 'Active loans'}</th><th>${isAr ? 'طلبات معلقة' : 'Pending requests'}</th><th>${isAr ? 'إعارات متأخرة' : 'Overdue loans'}</th><th>${isAr ? 'فتح الكتب الرقمية' : 'Digital opens'}</th><th>${isAr ? 'سجلات التحضير' : 'Lesson records'}</th></tr><tr><td>${libraryImpact.active}</td><td>${libraryImpact.pending}</td><td>${libraryImpact.overdue}</td><td>${digitalBookReadStatsAvailable === false ? '-' : libraryImpact.digitalOpens}</td><td>${libraryImpact.lessonPlans}</td></tr></table>
         <h2>${t('topBooksTitle')}</h2><table><tr><th>#</th><th>${t('colBook')}</th><th>${isAr ? 'عدد مرات الاستعارة' : 'Borrow Count'}</th></tr>${topBooksStats.length ? topBooksStats.map(([book, count], idx) => `<tr><td>${idx + 1}</td><td><strong>${safePrintText(book)}</strong></td><td>${count}</td></tr>`).join('') : `<tr><td colspan="3" style="text-align:center">${t('noResults')}</td></tr>`}</table>

@@ -215,7 +215,7 @@ const CreatorsPortalPage: React.FC = () => {
                         <svg viewBox="0 0 24 24" className={'w-4 h-4 ' + (isAr ? 'rotate-180' : '')} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg>
                         {isAr ? 'العودة' : 'Back'}
                     </button>
-                    <span className="inline-flex items-center gap-2 text-xs font-black text-slate-500 dark:text-slate-400"><img src="/school-logo.png" alt="EFIPS" className="h-8 w-8 object-contain"/>{isAr ? 'مكتبة صقر الإمارات' : 'EFIPS Library'}</span>
+                    <span className="inline-flex items-center gap-2 text-xs font-black text-slate-500 dark:text-slate-400"><img loading="lazy" decoding="async" src="/school-logo.png" alt="EFIPS" className="h-8 w-8 object-contain"/>{isAr ? 'مكتبة صقر الإمارات' : 'EFIPS Library'}</span>
                 </nav>
                 <header className="creator-hero creator-gateway-hero relative text-white" onPointerMove={handleCreativePointerMove} onPointerLeave={resetCreativePointer}>
                     <div className="creator-gateway-tricolour" aria-hidden="true"><span className="bg-[#E23D40]"/><span className="bg-[#079457]"/><span className="bg-white"/><span className="bg-[#111C1A]"/></div>
@@ -241,7 +241,7 @@ const CreatorsPortalPage: React.FC = () => {
                         <span className="creator-gateway-symbol creator-gateway-symbol-stars" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/></svg></span>
                         <span className="creator-gateway-spark creator-gateway-spark-first" aria-hidden="true"/>
                         <span className="creator-gateway-spark creator-gateway-spark-second" aria-hidden="true"/>
-                        <img src="/Saqr%20Creative.png" alt={isAr ? 'صقر يشجع طلاب المدرسة على الإبداع' : 'Saqr celebrating student creativity'} className="creator-gateway-character" />
+                        <img loading="lazy" decoding="async" src="/Saqr%20Creative.png" alt={isAr ? 'صقر يشجع طلاب المدرسة على الإبداع' : 'Saqr celebrating student creativity'} className="creator-gateway-character" />
                     </div>
                 </header>
                 <section className="creator-collection-heading mb-6 flex flex-wrap items-end justify-between gap-3">

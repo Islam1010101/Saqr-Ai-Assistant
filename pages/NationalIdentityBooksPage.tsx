@@ -25,7 +25,7 @@ const NationalIdentityBooksPage:React.FC=()=>{
           {ar?'العودة إلى صقر وهوية وطن':'Back to Saqr & National Identity'}
         </Link>
         <div className="flex items-center gap-2 text-xs font-bold text-emerald-900 dark:text-emerald-200">
-          <img src="/school-logo.png" alt="EFIPS" className="w-9 h-9 object-contain"/>
+          <img loading="lazy" decoding="async" src="/school-logo.png" alt="EFIPS" className="w-9 h-9 object-contain"/>
           <span>{ar?'مكتبة مدرسة صقر الإمارات':'EFIPS School Library'}</span>
         </div>
       </nav>

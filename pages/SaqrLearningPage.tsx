@@ -108,7 +108,7 @@ export default function SaqrLearningPage() {
           {isAr ? 'العودة للرئيسية' : 'Back to home'}
         </Link>
         <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-slate-500 dark:text-slate-300">
-          <img src="/school-logo.png" alt="" className="h-9 w-9 object-contain" />
+          <img loading="lazy" decoding="async" src="/school-logo.png" alt="" className="h-9 w-9 object-contain" />
           {isAr ? 'مكتبة صقر الإمارات' : 'EFIPS Library'}
         </div>
       </div>
@@ -149,7 +149,7 @@ export default function SaqrLearningPage() {
               <span aria-hidden="true" className="saqr-learning-decoration saqr-learning-aura absolute bottom-4 h-[75%] w-[78%] rounded-full bg-gradient-to-br from-emerald-300/35 via-sky-300/20 to-amber-300/20 blur-[45px]" />
               <span aria-hidden="true" className="saqr-learning-decoration saqr-learning-floating-symbol absolute top-[12%] start-[6%] grid place-items-center h-14 w-14 rounded-2xl bg-white/15 border border-white/25 text-amber-200 shadow-xl rotate-[-12deg]"><ActivityIcon kind="read_together" className="h-8 w-8" /></span>
               <span aria-hidden="true" className="saqr-learning-decoration saqr-learning-floating-symbol saqr-learning-symbol-late absolute top-[30%] end-[3%] grid place-items-center h-12 w-12 rounded-xl bg-white/15 border border-white/25 text-sky-200 shadow-xl rotate-[12deg]"><ActivityIcon kind="picture_guidance" className="h-7 w-7" /></span>
-              <img src="/Saqr%20Hellping.png" alt={isAr ? 'شخصية صقر تساعد الطلاب' : 'Saqr helping students'}
+              <img loading="lazy" decoding="async" src="/Saqr%20Hellping.png" alt={isAr ? 'شخصية صقر تساعد الطلاب' : 'Saqr helping students'}
                 className="saqr-learning-mascot relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_16px_22px_rgba(0,0,0,.25)]"
                 decoding="async" />
             </div>
