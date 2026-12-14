@@ -1,4 +1,4 @@
-import React, { useState, useEffect, createContext, useContext, ReactNode, useRef } from 'react';
+import React, { useState, useEffect, createContext, useContext, ReactNode, useRef, lazy, Suspense } from 'react';
 import { createPortal } from 'react-dom';
 import { HashRouter, Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
 
@@ -10,34 +10,34 @@ import GoogleSchoolReturn from './src/components/GoogleSchoolReturn';
 import HamletDriveReturn from './src/components/HamletDriveReturn';
 import GoogleTeacherReturn from './src/components/GoogleTeacherReturn';
 import HomePage from './pages/HomePage';
-import SaqrLearningPage from './pages/SaqrLearningPage';
+const SaqrLearningPage = lazy(() => import('./pages/SaqrLearningPage'));
 import SaqrAccessibilityToolbar from './src/components/saqrLearning/SaqrAccessibilityToolbar';
 import { getSaqrLearningAccess } from './src/utils/saqrLearningAccess';
-import AdminDashboard from './pages/AdminDashboard';
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 import { syncApprovedPhysicalCatalog } from './src/utils/approvedPhysicalCatalog';
 import {refreshAdminCatalogAdditions} from './src/utils/liveCatalogAdditions';
 
-import SearchPage from './pages/SearchPage';
-import SmartSearchPage from './pages/SmartSearchPage';
-import AboutPage from './pages/AboutPage';
-import DigitalLibraryPage from './pages/DigitalLibraryPage';
-import ArabicLibraryInternalPage from './pages/ArabicLibraryInternalPage';
-import EnglishLibraryInternalPage from './pages/EnglishLibraryInternalPage';
-import IeltsPreparationCenterPage from './pages/IeltsPreparationCenterPage';
-import FeedbackPage from './pages/FeedbackPage';
-import CreatorsPortalPage from './pages/CreatorsPortalPage';
-import SaqrStudioPage from './pages/SaqrStudioPage';
-import SaqrReadingQuestPage from './pages/SaqrReadingQuestPage';
-import SaqrChallengesHubPage from './pages/SaqrChallengesHubPage';
-import PodcastPage from './pages/PodcastPage';
-import DeweyGame from './pages/game';
-import SchedulePage from './pages/SchedulePage';
-import TutorialPage from './pages/TutorialPage';
-import FlagDayChallenge from './pages/FlagDayChallenge'; // Prepared for future activation; intentionally not routed.
-import NationalIdentityPage from './pages/NationalIdentityPage';
-import NationalIdentityBooksPage from './pages/NationalIdentityBooksPage';
-import NationalIdentityDigitalBooksPage from './pages/NationalIdentityDigitalBooksPage';
-import NationalAnthemChallengePage from './pages/NationalAnthemChallengePage';
+const SearchPage = lazy(() => import('./pages/SearchPage'));
+const SmartSearchPage = lazy(() => import('./pages/SmartSearchPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const DigitalLibraryPage = lazy(() => import('./pages/DigitalLibraryPage'));
+const ArabicLibraryInternalPage = lazy(() => import('./pages/ArabicLibraryInternalPage'));
+const EnglishLibraryInternalPage = lazy(() => import('./pages/EnglishLibraryInternalPage'));
+const IeltsPreparationCenterPage = lazy(() => import('./pages/IeltsPreparationCenterPage'));
+const FeedbackPage = lazy(() => import('./pages/FeedbackPage'));
+const CreatorsPortalPage = lazy(() => import('./pages/CreatorsPortalPage'));
+const SaqrStudioPage = lazy(() => import('./pages/SaqrStudioPage'));
+const SaqrReadingQuestPage = lazy(() => import('./pages/SaqrReadingQuestPage'));
+const SaqrChallengesHubPage = lazy(() => import('./pages/SaqrChallengesHubPage'));
+const PodcastPage = lazy(() => import('./pages/PodcastPage'));
+const DeweyGame = lazy(() => import('./pages/game'));
+const SchedulePage = lazy(() => import('./pages/SchedulePage'));
+const TutorialPage = lazy(() => import('./pages/TutorialPage'));
+// FlagDayChallenge is prepared for future activation and intentionally not routed or bundled.
+const NationalIdentityPage = lazy(() => import('./pages/NationalIdentityPage'));
+const NationalIdentityBooksPage = lazy(() => import('./pages/NationalIdentityBooksPage'));
+const NationalIdentityDigitalBooksPage = lazy(() => import('./pages/NationalIdentityDigitalBooksPage'));
+const NationalAnthemChallengePage = lazy(() => import('./pages/NationalAnthemChallengePage'));
 import { canAccessNationalIdentity } from './src/utils/nationalIdentityAccess';
 import SchoolFeatureRoute, { useSchoolFeatureContext } from './src/components/SchoolFeatureRoute';
 import StudentLibraryScheduleView from './src/components/StudentLibraryScheduleView';
@@ -615,6 +615,7 @@ const MainLayout: React.FC = () => {
             : 'pt-20 md:pt-24'
         }`}
       >
+        <Suspense fallback={<div className="flex items-center justify-center py-24" role="status" aria-label="Loading"><div className="h-10 w-10 animate-spin rounded-full border-4 border-emerald-700 border-t-transparent" /></div>}>
         <Routes>
           {/* صفحات عامة لا تتطلب تسجيل الدخول */}
           <Route path="/" element={<Login />} />
@@ -645,6 +646,7 @@ const MainLayout: React.FC = () => {
           <Route path="/saqr-national-identity/anthem" element={<ProtectedRoute><SchoolFeatureRoute feature="voice_union"><NationalIdentityRoute><NationalAnthemChallengePage /></NationalIdentityRoute></SchoolFeatureRoute></ProtectedRoute>} />
           <Route path="/schedule" element={<ProtectedRoute><SchoolFeatureRoute feature="schedule">{access => access.role === 'student' ? <StudentLibraryScheduleView /> : <SchedulePage />}</SchoolFeatureRoute></ProtectedRoute>} />
         </Routes>
+        </Suspense>
       </main>
 
       {!hideFooter && (
@@ -660,7 +662,7 @@ const MainLayout: React.FC = () => {
         onClose={() => setIsSaqrModalOpen(false)}
       >
         <div className="w-full h-full flex flex-col saqr-chat-container overflow-hidden">
-          <SmartSearchPage />
+          <Suspense fallback={null}><SmartSearchPage /></Suspense>
         </div>
       </DraggableSaqrModal>
 
