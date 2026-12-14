@@ -368,6 +368,24 @@ export default function Login() {
                 </span>
               </button>
             </div>
+            <div className="pt-1">
+              <Link
+                to="/tutorial"
+                className="group relative flex min-h-[68px] w-full items-center justify-center gap-3 overflow-hidden rounded-2xl border border-emerald-300/80 bg-gradient-to-r from-emerald-50 via-white to-sky-50 px-5 py-4 text-sm font-black text-emerald-800 shadow-md shadow-emerald-900/5 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500 hover:shadow-lg hover:shadow-emerald-900/10 focus-visible:outline focus-visible:outline-4 focus-visible:outline-emerald-400 dark:border-emerald-800 dark:from-emerald-950/50 dark:via-slate-900 dark:to-sky-950/40 dark:text-emerald-200 sm:text-base"
+              >
+                <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-emerald-200/0 via-white/70 to-sky-200/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:via-white/5" />
+                <svg className="relative z-10 h-6 w-6 shrink-0 text-emerald-700 dark:text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+                </svg>
+                <span className="relative z-10 flex flex-col items-center text-center leading-tight">
+                  <span>{lang === 'ar' ? 'استكشف البوابة في جولة افتراضية' : 'Explore the Portal on a Virtual Tour'}</span>
+                  <span className="mt-1 text-[11px] font-semibold text-emerald-700/80 dark:text-emerald-300/80 sm:text-xs">
+                    {lang === 'ar' ? 'تعرّف على بوابة صقر قبل تسجيل الدخول' : 'Discover the Saqr portal before signing in'}
+                  </span>
+                </span>
+              </Link>
+            </div>
             <div className="text-center pt-3">
               <Link to="/about" className="text-xs md:text-sm font-bold text-blue-600 dark:text-blue-400 hover:underline transition-all">
                 {lang === 'ar' ? 'عن مدرسة صقر الإمارات الدولية الخاصة' : 'More About EFIPS'}
@@ -375,18 +393,6 @@ export default function Login() {
             </div>
           </div>
 
-          <div className="mt-6 text-center">
-            <Link
-              to="/tutorial"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-emerald-200 bg-emerald-50 px-5 py-3 text-xs sm:text-sm font-black text-emerald-800 shadow-sm transition-all hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
-            >
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
-              </svg>
-              {lang === 'ar' ? 'جولة افتراضية للبوابة' : 'Website Virtual tour'}
-            </Link>
-          </div>
           {/* Official institutions — fixed visual order, right to left on every locale. */}
           <nav className="efips-login-partners mt-5 grid grid-cols-3 gap-2 sm:gap-3" dir="rtl"
             aria-label={lang === 'ar' ? 'روابط الجهات التعليمية' : 'Education organizations'}>
