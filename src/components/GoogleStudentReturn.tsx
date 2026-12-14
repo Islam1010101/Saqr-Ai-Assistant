@@ -76,7 +76,7 @@ export default function GoogleStudentReturn() {
    <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full bg-teal-400/20 dark:bg-teal-600/10 blur-3xl animate-pulse" />
    <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 w-96 h-96 rounded-full bg-sky-400/20 dark:bg-indigo-500/10 blur-3xl animate-pulse" />
    <section role={state === 'checking' ? 'status' : 'alert'} className="relative z-10 w-full max-w-lg rounded-[2.5rem] border border-emerald-200/70 dark:border-emerald-900 bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl p-7 sm:p-10 text-center shadow-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-emerald-500/15">
-    <img src="/saqr-full.png" alt={lang === 'ar' ? 'صقر المساعد الذكي' : 'Saqr, the library assistant'} className="h-40 sm:h-52 w-auto max-w-full object-contain mx-auto mb-6 drop-shadow-xl animate-float"/>
+    <img loading="lazy" decoding="async" src="/saqr-full.png" alt={lang === 'ar' ? 'صقر المساعد الذكي' : 'Saqr, the library assistant'} className="h-40 sm:h-52 w-auto max-w-full object-contain mx-auto mb-6 drop-shadow-xl animate-float"/>
     <h1 className="font-black text-xl sm:text-2xl text-emerald-800 dark:text-emerald-200">{t.title}</h1>
     <p className="font-semibold text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-8 my-6">{t[state]}</p>
     {state !== 'checking' && <a href="/#/" className="inline-flex min-h-12 justify-center items-center rounded-2xl bg-emerald-700 px-6 py-3 text-white text-sm font-black hover:bg-emerald-800">{t.back}</a>}

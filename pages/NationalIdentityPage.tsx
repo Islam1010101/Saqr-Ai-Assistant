@@ -351,7 +351,7 @@ const NationalIdentityPage: React.FC = () => {
           {tr(l('العودة إلى المكتبة','Back to library'))}
         </Link>
         <div className="flex items-center gap-2 text-xs font-bold text-emerald-900 dark:text-emerald-200">
-          <img src="/school-logo.png" alt="EFIPS" className="h-8 w-8 object-contain"/>
+          <img loading="lazy" decoding="async" src="/school-logo.png" alt="EFIPS" className="h-8 w-8 object-contain"/>
           <span>{tr(l('مكتبة مدرسة صقر الإمارات','EFIPS School Library'))}</span>
         </div>
       </nav>
@@ -376,7 +376,7 @@ const NationalIdentityPage: React.FC = () => {
             <span className="nh-v2-symbol nh-v2-symbol--compass" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="m9 9 9-3-3 9-9 3 3-9Z"/></svg></span>
             <span className="nh-v2-symbol nh-v2-symbol--star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z"/></svg></span>
             <span className="nh-v2-spark nh-v2-spark--one" aria-hidden="true"/><span className="nh-v2-spark nh-v2-spark--two" aria-hidden="true"/>
-            <img className="nh-saqr nh-v2-character" src="/Saqr%20Flag.png" alt=""/>
+            <img loading="lazy" decoding="async" className="nh-saqr nh-v2-character" src="/Saqr%20Flag.png" alt=""/>
           </div>
         </div>
       </section>

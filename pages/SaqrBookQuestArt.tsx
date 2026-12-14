@@ -6,7 +6,7 @@ import React from 'react';
 export default function SaqrBookQuestArt({compact=false}:{compact?:boolean}){
  return <div className={'sq-illustration '+(compact?'sq-illustration--compact':'')} aria-hidden="true">
   <span className="sq-illustration-orbit"/>
-  <img src="/saqr-full.png" alt="" className="sq-illustration-mascot"/>
+  <img loading="lazy" decoding="async" src="/saqr-full.png" alt="" className="sq-illustration-mascot"/>
   <svg className="sq-illustration-book" viewBox="0 0 420 276" xmlns="http://www.w3.org/2000/svg" fill="none">
    <defs>
     <linearGradient id="sq-book-cover" x1="40" y1="235" x2="380" y2="235" gradientUnits="userSpaceOnUse">

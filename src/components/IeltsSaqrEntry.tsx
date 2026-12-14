@@ -23,7 +23,7 @@ export default function IeltsSaqrEntry({
   return (
     <section className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 overflow-y-auto px-4 py-5 text-center" aria-label={ar?'اختبر نفسك مع صقر':'Test yourself with Saqr'}>
       <div className="relative flex size-28 items-center justify-center rounded-full border-2 border-emerald-200 bg-emerald-50 shadow-lg dark:border-emerald-800 dark:bg-emerald-950/40 sm:size-36">
-        <img src="/saqr-avatar.png" alt={ar?'صقر المساعد الذكي':'Saqr AI Librarian'} className="h-full w-full object-contain"/>
+        <img loading="lazy" decoding="async" src="/saqr-avatar.png" alt={ar?'صقر المساعد الذكي':'Saqr AI Librarian'} className="h-full w-full object-contain"/>
       </div>
       <span className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-black text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">IELTS • EFIPS</span>
       <div className="max-w-2xl rounded-[1.75rem] border border-emerald-200 bg-white px-5 py-5 text-start shadow-md dark:border-emerald-800 dark:bg-slate-900 sm:px-8">

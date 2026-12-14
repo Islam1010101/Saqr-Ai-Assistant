@@ -97,7 +97,7 @@ export default function SaqrChallengesHubPage(){
      <span className="sq-hub-floating-icon sq-hub-float-book"><SvgIcon name="book" className="w-7 h-7"/></span>
      <span className="sq-hub-floating-icon sq-hub-float-compass"><SvgIcon name="compass" className="w-7 h-7"/></span>
      <span className="sq-hub-floating-icon sq-hub-float-spark"><SvgIcon name="spark" className="w-6 h-6"/></span>
-     <img className="sq-hub-character" src="/Saqr%20Challenges.png" alt=""/>
+     <img loading="lazy" decoding="async" className="sq-hub-character" src="/Saqr%20Challenges.png" alt=""/>
      <span className="sq-hub-character-platform"/>
     </div>
    </header>

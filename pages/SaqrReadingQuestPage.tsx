@@ -68,7 +68,7 @@ export default function SaqrReadingQuestPage(){
      </span>
      <span className="sq-reading-entry-spark sq-reading-entry-spark--one" aria-hidden="true"/>
      <span className="sq-reading-entry-spark sq-reading-entry-spark--two" aria-hidden="true"/>
-     <img className="sq-reading-entry-character" src="/Saqr%20Reading.png" alt={ar?'شخصية صقر في مغامرة القراءة':'Saqr reading challenge character'}/>
+     <img loading="lazy" decoding="async" className="sq-reading-entry-character" src="/Saqr%20Reading.png" alt={ar?'شخصية صقر في مغامرة القراءة':'Saqr reading challenge character'}/>
     </div>
    </header>
   ) : (

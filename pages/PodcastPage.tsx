@@ -441,7 +441,7 @@ const PodcastPage: React.FC = () => {
               </div>
             ))}
 
-            <img 
+            <img loading="lazy" decoding="async" 
               src={podcastHeaderImg} 
               alt="Saqr Podcast Logo" 
               onClick={triggerExplosion}
@@ -548,7 +548,7 @@ const PodcastPage: React.FC = () => {
               </h3>
               
               {/* مشغل الصوت */}
-              <audio ref={audioRef} src={audioUrl} controls className="w-full mb-10 outline-none dark:invert" crossOrigin="anonymous" />
+              <audio ref={audioRef} src={audioUrl} controls preload="none" className="w-full mb-10 outline-none dark:invert" crossOrigin="anonymous" />
 
               <h4 className="text-sm font-black text-slate-400 mb-6 uppercase tracking-widest">{t('effectsTitle')}</h4>
               

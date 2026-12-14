@@ -1002,7 +1002,7 @@ When the user asks for books, identify the matching titles exactly as recorded, 
               <span className="saqr-hero-symbol saqr-icon-bulb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0c-1 .7-1.5 1.4-1.5 3h-5C9.5 16.4 9 15.7 8 15zM12 2v2"/></svg></span>
               <span className="saqr-hero-symbol saqr-icon-pencil" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m4 17 11-11a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 21l-5 1 1-5Zm8-8 4 4"/></svg></span>
               <span className="saqr-hero-symbol saqr-icon-star" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/></svg></span>
-              <div className="saqr-portrait-disc"><img className="saqr-portrait-image" src="/saqr-avatar.png" alt={locale === 'ar' ? 'صقر المساعد الذكي' : 'Saqr AI Librarian'}  /></div>
+              <div className="saqr-portrait-disc"><img loading="lazy" decoding="async" className="saqr-portrait-image" src="/saqr-avatar.png" alt={locale === 'ar' ? 'صقر المساعد الذكي' : 'Saqr AI Librarian'}  /></div>
             </div>
             <p className="saqr-empty-heading">
               {locale === 'ar' ? 'كيف يمكن لصقر مساعدتك اليوم؟' : 'How can Saqr help you today?'}
@@ -1095,7 +1095,7 @@ When the user asks for books, identify the matching titles exactly as recorded, 
       {teacherLesson?.done && teacherLesson.stage===SAQR_TEACHER_LESSON_PARTS.length && (
         <section className="saqr-teacher-print" dir={locale==='ar'?'rtl':'ltr'}>
           <header className="saqr-teacher-print-header">
-            <img src="/school-logo.png" alt="EFIPS" />
+            <img loading="lazy" decoding="async" src="/school-logo.png" alt="EFIPS" />
             <div><h1>{locale==='ar'?'التحضير الكامل للدرس':'Complete Lesson Plan'}</h1>
               <p>Emirates Falcon International Private School</p></div>
           </header>
@@ -1109,7 +1109,7 @@ When the user asks for books, identify the matching titles exactly as recorded, 
         <div ref={certificateRef} className="saqr-certificate" dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}>
           <div className="cert-top-stripe" />
           <header className="cert-header">
-            <img src="/school-logo.png" className="cert-logo" alt={locale==='ar'?'شعار مدرسة صقر الإمارات':'EFIPS school logo'} />
+            <img loading="lazy" decoding="async" src="/school-logo.png" className="cert-logo" alt={locale==='ar'?'شعار مدرسة صقر الإمارات':'EFIPS school logo'} />
             <div className="cert-school"><h3>مدرسة صقر الإمارات الدولية الخاصة</h3><p dir="ltr">Emirates Falcon International Private School</p><span>{t('certChallenge')}</span></div>
             <div className="cert-header-mark" dir="ltr"><strong>EFIPS</strong><span>LIBRARY</span></div>
           </header>
@@ -1129,7 +1129,7 @@ When the user asks for books, identify the matching titles exactly as recorded, 
           <footer className="cert-footer">
             <div className="cert-footer-field"><span>{t('certDate')}</span><strong>{winnerData?.date}</strong></div>
             <div className="cert-seal" dir="ltr">
-              <div className="cert-seal-disc"><img src="/school-logo.png" alt={locale==='ar'?'شعار المدرسة داخل الختم':'School crest inside seal'} /></div>
+              <div className="cert-seal-disc"><img loading="lazy" decoding="async" src="/school-logo.png" alt={locale==='ar'?'شعار المدرسة داخل الختم':'School crest inside seal'} /></div>
               <small>{locale==='ar'?'ختم المدرسة':'School Seal'}</small>
             </div>
             <div className="cert-footer-field"><span>{locale === 'ar' ? 'توقيع صقر' : 'Saqr Signature'}</span><strong className="cert-signature">{locale === 'ar' ? 'صقر' : 'Saqr'}</strong><small>{t('certSaqr')}</small></div>

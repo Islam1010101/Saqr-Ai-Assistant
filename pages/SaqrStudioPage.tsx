@@ -98,7 +98,7 @@ const SaqrStudioPage: React.FC = () => {
               <span className="studio-orbit-symbol studio-orbit-film" aria-hidden="true"><DubbingIcon /></span>
               <span className="studio-art-sparkle studio-sparkle-one" aria-hidden="true" />
               <span className="studio-art-sparkle studio-sparkle-two" aria-hidden="true" />
-              <img src={saqrAvatar} className="studio-avatar" alt={isAr ? 'صقر في الاستديو' : 'Saqr Studio mascot'} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+              <img loading="lazy" decoding="async" src={saqrAvatar} className="studio-avatar" alt={isAr ? 'صقر في الاستديو' : 'Saqr Studio mascot'} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
             </div>
           </section>
           <section className="studio-options" aria-label={t('pageTitle')}>

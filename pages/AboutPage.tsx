@@ -157,7 +157,7 @@ const AboutPage: React.FC = () => {
             {l('العودة لصفحة تسجيل الدخول', 'Back to Login')}
           </button>
           <span className="about3-brand">
-            <img src="/school-logo.png" alt="" width="38" height="38" decoding="async" />
+            <img loading="lazy" decoding="async" src="/school-logo.png" alt="" width="38" height="38" decoding="async" />
             <span>{l('مدرسة صقر الإمارات', 'EFIPS School')}</span>
           </span>
         </header>
