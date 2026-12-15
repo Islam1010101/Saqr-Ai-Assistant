@@ -23,18 +23,18 @@ type Feature = {
 const features: Feature[] = [
   {
     key: 'read_together', ar: 'اقرأ معي', en: 'Read with me',
-    hintAr: 'اسمع صقر وجاوب على أسئلة القصة', hintEn: 'Listen and answer little story questions',
-    color: 'from-[#0E5D88] to-[#126E98]', baseColor: 'bg-sky-50 dark:bg-sky-950/30', border: 'border-[#176C9B]', groupAr: 'أقرأ وأستمع', groupEn: 'Read and listen'
+    hintAr: 'اسمع صقر وجاوب عن أسئلة الحكاية', hintEn: 'Listen and answer little story questions',
+    color: 'from-[#0E5D88] to-[#126E98]', baseColor: 'bg-sky-50 dark:bg-sky-950/30', border: 'border-[#176C9B]', groupAr: 'أقرا وأسمع', groupEn: 'Read and listen'
   },
   {
     key: 'picture_guidance', ar: 'تعلم بالصور', en: 'Learn with pictures',
-    hintAr: 'اكتشف الصور وأجب عن الأسئلة', hintEn: 'Explore illustrated picture questions',
+    hintAr: 'اكتشف الصور وجاوب عن الأسئلة', hintEn: 'Explore illustrated picture questions',
     color: 'from-[#56318A] to-[#7441A5]', baseColor: 'bg-violet-50 dark:bg-violet-950/30', border: 'border-[#6A389D]', groupAr: 'أتعلم بالصور', groupEn: 'Learn with pictures'
   },
   {
     key: 'focus_steps', ar: 'مهمة خطوة بخطوة', en: 'Step by step',
-    hintAr: 'أنجز مهام صغيرة على راحتك', hintEn: 'Complete small tasks at your own pace',
-    color: 'from-[#7A4600] to-[#965C07]', baseColor: 'bg-amber-50 dark:bg-amber-950/30', border: 'border-[#AE6613]', groupAr: 'أنجز خطوة خطوة', groupEn: 'Do one step at a time'
+    hintAr: 'خلّص مهام صغيرة على راحتك', hintEn: 'Complete small tasks at your own pace',
+    color: 'from-[#7A4600] to-[#965C07]', baseColor: 'bg-amber-50 dark:bg-amber-950/30', border: 'border-[#AE6613]', groupAr: 'أخلّص خطوة خطوة', groupEn: 'Do one step at a time'
   }
 ];
 
@@ -131,13 +131,13 @@ export default function SaqrLearningPage() {
       </nav>
 
       {status === 'loading' && <div role="status" className="py-20 text-center font-black text-emerald-800 dark:text-emerald-200">
-        {isAr ? 'جارٍ التحقق من حسابك المدرسي...' : 'Checking school access...'}
+        {isAr ? 'نتحقق من حسابك المدرسي الحين...' : 'Checking school access...'}
       </div>}
       {status === 'error' && <div role="alert" className="rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-slate-900 p-8 text-center font-bold text-amber-900 dark:text-amber-200">
-        {isAr ? 'تعذر التحقق الآن. أعد المحاولة أو ارجع للرئيسية.' : 'Access verification is temporarily unavailable.'}
+        {isAr ? 'ما قدرنا نتحقق الحين، جرّب مرة ثانية أو ارجع للرئيسية.' : 'Access verification is temporarily unavailable.'}
       </div>}
       {status === 'denied' && <div role="status" className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-8 text-center font-bold">
-        {isAr ? 'هذه المساحة غير متاحة لهذا الحساب.' : 'This learning space is not available for this account.'}
+        {isAr ? 'هالمساحة ما تتوفر لهالحساب.' : 'This learning space is not available for this account.'}
       </div>}
 
       {status === 'allowed' && settings && <>
@@ -153,16 +153,16 @@ export default function SaqrLearningPage() {
           <div className="relative grid gap-5 sm:grid-cols-[1.2fr_.8fr] items-center">
             <div className="relative z-20 space-y-3 text-center sm:text-start">
               <p className="saqr-learning-greeting block text-2xl sm:text-3xl lg:text-4xl font-black leading-[1.4] text-amber-100 break-words">
-                {isAr ? (userName ? 'أهلًا بك يا ' : 'أهلًا بك!') : (userName ? 'Welcome, ' : 'Welcome!')}
+                {isAr ? (userName ? 'هلا والله يا ' : 'هلا والله!') : (userName ? 'Welcome, ' : 'Welcome!')}
                 {userName && <span dir="auto" className="text-white">{userName}</span>}
               </p>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.5]">{isAr ? 'صقر يساعدني' : 'Saqr Helps Me'}</h1>
               <p className="max-w-xl text-base sm:text-lg lg:text-xl leading-[1.9] font-semibold text-emerald-50/95">
-                {isAr ? 'اختر نشاطًا واحدًا. خذ وقتك. لا يوجد مؤقت.' :
+                {isAr ? 'اختار نشاط واحد، وخذ راحتك. ما فيه مؤقت.' :
                   'Choose one activity. Take your time. There is no timer.'}
               </p>
               <ol className="flex flex-wrap gap-2 text-sm sm:text-base font-black" aria-label={isAr ? 'كيف تبدأ في ثلاث خطوات' : 'How to start in three steps'}>
-                {(isAr ? ['١. اختر نشاطًا', '٢. العب أو اقرأ', '٣. خذ استراحة متى شئت'] : ['1. Choose an activity', '2. Play or read', '3. Rest whenever you like']).map(step =>
+                {(isAr ? ['١. اختار نشاط', '٢. العب أو اقرا', '٣. خذ استراحة متى ما بغيت'] : ['1. Choose an activity', '2. Play or read', '3. Rest whenever you like']).map(step =>
                   <li key={step} className="rounded-full border border-white/40 bg-white/15 px-4 py-2 text-white">{step}</li>)}
               </ol>
             </div>
@@ -170,7 +170,7 @@ export default function SaqrLearningPage() {
               <span aria-hidden="true" className="saqr-learning-decoration saqr-learning-aura absolute bottom-4 h-[75%] w-[78%] rounded-full bg-gradient-to-br from-emerald-300/35 via-sky-300/20 to-amber-300/20 blur-[45px]" />
               <span aria-hidden="true" className="saqr-learning-decoration saqr-learning-floating-symbol absolute top-[12%] start-[6%] grid place-items-center h-14 w-14 rounded-2xl bg-white/15 border border-white/25 text-amber-200 shadow-xl rotate-[-12deg]"><ActivityIcon kind="read_together" className="h-8 w-8" /></span>
               <span aria-hidden="true" className="saqr-learning-decoration saqr-learning-floating-symbol saqr-learning-symbol-late absolute top-[30%] end-[3%] grid place-items-center h-12 w-12 rounded-xl bg-white/15 border border-white/25 text-sky-200 shadow-xl rotate-[12deg]"><ActivityIcon kind="picture_guidance" className="h-7 w-7" /></span>
-              <img loading="lazy" decoding="async" src="/Saqr%20Hellping.png" alt={isAr ? 'شخصية صقر تساعد الطلاب' : 'Saqr helping students'}
+              <img loading="lazy" decoding="async" src="/Saqr%20Hellping.png" alt={isAr ? 'صقر يساعد الطلاب' : 'Saqr helping students'}
                 className="saqr-learning-mascot relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_16px_22px_rgba(0,0,0,.25)]"
                 decoding="async" />
             </div>
@@ -180,9 +180,9 @@ export default function SaqrLearningPage() {
         <section id="saqr-learning-activities" aria-labelledby="saqr-learning-tools" className="saqr-learning-tools scroll-mt-24 space-y-5">
           <div className="saqr-learning-tools-header flex flex-wrap gap-3 items-end justify-between px-1">
             <div>
-              <p className="text-sm font-black tracking-wide text-emerald-700 dark:text-emerald-400">{isAr ? 'رحلتك مع صقر' : 'YOUR LEARNING JOURNEY'}</p>
-              <h2 id="saqr-learning-tools" className="mt-1 text-2xl sm:text-3xl font-black">{isAr ? 'ماذا تريد أن تفعل اليوم؟' : 'What will you try today?'}</h2>
-              <p className="mt-1 text-base leading-7 text-slate-700 dark:text-slate-200 font-semibold">{isAr ? 'اختر نشاطًا ثم ابدأ باللعب أو القراءة.' : 'Choose an activity and start reading or playing.'}</p>
+              <p className="text-sm font-black tracking-wide text-emerald-700 dark:text-emerald-400">{isAr ? 'رحلتك ويّا صقر' : 'YOUR LEARNING JOURNEY'}</p>
+              <h2 id="saqr-learning-tools" className="mt-1 text-2xl sm:text-3xl font-black">{isAr ? 'شو تبغي تسوي اليوم؟' : 'What will you try today?'}</h2>
+              <p className="mt-1 text-base leading-7 text-slate-700 dark:text-slate-200 font-semibold">{isAr ? 'اختار نشاط وابدأ اللعب أو القراية.' : 'Choose an activity and start reading or playing.'}</p>
             </div>
           </div>
           <ul className="saqr-learning-tools-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 list-none p-0 m-0">
@@ -230,7 +230,7 @@ export default function SaqrLearningPage() {
         </section>}
 
         <nav aria-label={isAr ? 'إنهاء النشاط والعودة' : 'Finish and go back'} className="saqr-learning-footnote rounded-[1.6rem] border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/20 p-5 sm:p-6 flex flex-wrap justify-between items-center gap-3">
-          <p className="text-base font-bold leading-8 text-slate-800 dark:text-slate-100">{isAr ? 'انتهيت؟ يمكنك العودة للمكتبة في أي وقت.' : 'Finished? You can go back to the library any time.'}</p>
+          <p className="text-base font-bold leading-8 text-slate-800 dark:text-slate-100">{isAr ? 'خلصت؟ تقدر ترجع للمكتبة أي وقت.' : 'Finished? You can go back to the library any time.'}</p>
           <Link to="/home" className="inline-flex min-h-12 items-center rounded-xl bg-emerald-800 text-white px-6 py-3 font-black text-base hover:bg-emerald-900 focus-visible:outline-4 focus-visible:outline-sky-500 focus-visible:outline-offset-2">{isAr ? 'العودة للمكتبة' : 'Back to library'}</Link>
         </nav>
       </>}

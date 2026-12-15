@@ -10,21 +10,23 @@ type ReadTogetherProps = { isAr: boolean; large: boolean; quiet: boolean; isAdmi
 const stories = learningStories;
 
 // Recording timings mark the silent gaps between the spoken title and ten sentences.
-// Every story is narrated from the approved MP3 in /public; no text-to-speech API
-// or device voice is called by this activity. Review timings if media is replaced.
+// Arabic stories use the Emirati-dialect narration generated from the exact
+// on-screen sentences; English keeps its approved MP3 in /public. No device
+// voice is called by this activity. Review timings if media is replaced.
 const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   "saqr-library": {
     "ar": [
-      2.154,
-      8.089,
-      14.674,
-      20.066,
-      26.031,
-      31.723,
-      37.459,
-      42.606,
-      48.09,
-      52.941
+      3.15,
+      9.78,
+      16.81,
+      23.56,
+      30.19,
+      36.46,
+      42.73,
+      47.96,
+      53.75,
+      59.58,
+      65.08
     ],
     "en": [
       2.205,
@@ -41,16 +43,17 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "little-tree": {
     "ar": [
-      2.019,
-      7.717,
-      12.137,
-      16.958,
-      22.09,
-      27.054,
-      32.701,
-      37.68,
-      42.348,
-      47.155
+      2.87,
+      9.26,
+      15.77,
+      20.56,
+      25.63,
+      30.82,
+      36.69,
+      41.44,
+      46.15,
+      52.14,
+      58.16
     ],
     "en": [
       1.717,
@@ -67,16 +70,17 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "school-morning": {
     "ar": [
-      2.637,
-      7.313,
-      11.843,
-      15.782,
-      19.799,
-      24.06,
-      28.094,
-      33.52,
-      38.137,
-      42.503
+      3.11,
+      8.62,
+      13.73,
+      18.44,
+      22.07,
+      27.26,
+      31.09,
+      36.92,
+      41.51,
+      46.5,
+      52.2
     ],
     "en": [
       2.063,
@@ -93,16 +97,17 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "friendly-ball": {
     "ar": [
-      2.891,
-      7.976,
-      12.259,
-      17.029,
-      22.196,
-      27.259,
-      32.123,
-      37.096,
-      42.122,
-      47.218
+      3.55,
+      8.54,
+      12.45,
+      17.0,
+      22.23,
+      27.14,
+      32.01,
+      37.32,
+      41.99,
+      47.3,
+      53.44
     ],
     "en": [
       2.573,
@@ -119,16 +124,17 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "rainy-day": {
     "ar": [
-      2.44,
-      8.23,
-      12.211,
-      17.455,
-      22.074,
-      27.198,
-      33.042,
-      38.378,
-      43.587,
-      48.933
+      2.79,
+      9.1,
+      14.13,
+      19.0,
+      24.39,
+      30.86,
+      36.29,
+      41.68,
+      47.63,
+      53.66,
+      59.88
     ],
     "en": [
       2.77,
@@ -145,16 +151,17 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "my-small-project": {
     "ar": [
-      2.358,
-      7.23,
-      12.005,
-      17.686,
-      23.236,
-      27.999,
-      33.399,
-      38.409,
-      44.8,
-      50.438
+      2.79,
+      8.82,
+      13.73,
+      19.64,
+      25.83,
+      31.1,
+      37.37,
+      41.84,
+      49.51,
+      54.7,
+      60.28
     ],
     "en": [
       2.731,
@@ -170,8 +177,22 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
     ]
   }
 };
+// Arabic narration is the Emirati-dialect recording matching the on-screen
+// text word for word. It is hosted on the school Drive (anyone-with-link
+// reader, like the digital library book pages) because the repository
+// upload tooling cannot carry binary audio; English keeps its local file.
+const emiratiAudioDriveIds: Record<string, string> = {
+  'saqr-library': '1aXLmQ-gR0YPVYzRxqffJw8RnE58cZO6e',
+  'little-tree': '1cY3sgpCh6s_8KA0HMX_Rl-B6pQOfQv-9',
+  'school-morning': '1ieG5gk1heMib8MOahoAXFm8iVU9K89PN',
+  'friendly-ball': '1z4mc2ZaOy1dNMNjeoEsKAY5vS2MTtEru',
+  'rainy-day': '19tmq0I9vvkLAmf5GXoc_uCChghdpYAYs',
+  'my-small-project': '1Id544IslUkDgYEajrhSLRr4RrnPWTKKZ',
+};
 const recordedAudioUrl = (id: string, language: 'ar' | 'en') =>
-  '/audio/saqr-reading/' + encodeURIComponent(id) + '/' + language + '.mp3';
+  language === 'ar' && emiratiAudioDriveIds[id]
+    ? 'https://drive.google.com/uc?export=download&id=' + emiratiAudioDriveIds[id]
+    : '/audio/saqr-reading/' + encodeURIComponent(id) + '/' + language + '.mp3';
 
 export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) {
   const [story, setStory] = useState(0);
@@ -437,7 +458,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
         if (quizAudioRef.current !== audio) return;
         stopQuizAudio();
         setQuizAudioError(isAr ?
-          'اضغط زر الاستماع لتشغيل السؤال والاختيارات على جهازك.' :
+          'اضغط زر السمع عشان يشتغل السؤال والاختيارات على جهازك.' :
           'Tap the listen button to play the question and choices on your device.');
       });
     };
@@ -447,7 +468,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
       if (quizAudioRef.current !== audio) return;
       stopQuizAudio();
       setQuizAudioError(isAr ?
-        'تعذر تحميل تسجيل السؤال، ويمكنك متابعة الإجابة المكتوبة.' :
+        'ما قدرنا نشغّل صوت السؤال، تقدر تقرا وتجاوب.' :
         'Question audio could not load; you can still read and answer.');
     };
     audio.load();
@@ -542,13 +563,13 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
       audio.onended = clear;
       void audio.play().catch(() => {
         clear();
-        setClueError(isAr ? 'تعذر تشغيل الجملة. يمكنك قراءتها في النص.' :
+        setClueError(isAr ? 'ما اشتغلت الجملة، تقدر تقراها في النص.' :
           'Could not play the sentence. You can read it in the text.');
       });
     };
     audio.onerror = () => {
       clear();
-      setClueError(isAr ? 'تعذر تحميل التسجيل. يمكنك قراءة الجملة في النص.' :
+      setClueError(isAr ? 'ما قدرنا نحمّل الصوت، تقدر تقرا الجملة في النص.' :
         'Could not load the recording. You can read the sentence in the text.');
     };
     audio.load();
@@ -578,13 +599,13 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
       void audio.play().then(() => trackWords(audio, line, finish)).catch(() => {
         stopWordTracking();
         stopClue();
-        setError(isAr ? 'تعذر تشغيل الجملة. يمكنك قراءتها في النص.' :
+        setError(isAr ? 'ما اشتغلت الجملة، تقدر تقراها في النص.' :
           'Could not play the sentence. You can read it in the text.');
       });
     };
     audio.onerror = () => {
       stopClue();
-      setError(isAr ? 'تعذر تحميل التسجيل. يمكنك قراءة الجملة في النص.' :
+      setError(isAr ? 'ما قدرنا نحمّل الصوت، تقدر تقرا الجملة في النص.' :
         'Could not load the recording. You can read the sentence in the text.');
     };
     audio.load();
@@ -667,7 +688,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
           if (sessionRef.current === id) {
             setState('paused');
             setError(isAr ?
-              'اضغط متابعة للسماح بتشغيل التسجيل على هذا الجهاز.' :
+              'اضغط «كمّل» عشان يشتغل الصوت على هالجهاز.' :
               'Tap Resume to allow audio playback on this device.');
           }
         });
@@ -679,7 +700,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
       if (sessionRef.current === id) {
         setState('idle');
         setError(isAr ?
-          'تعذر تحميل التسجيل الصوتي. يمكنك قراءة الجمل بنفسك.' :
+          'ما قدرنا نحمّل الصوت، تقدر تقرا الجمل بروحك.' :
           'The recording could not load. You can still read the sentences yourself.');
       }
     };
@@ -708,7 +729,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
           trackWords(audio, currentLine, cuts[currentLine + 1] ?? (audio.duration || undefined));
         }
       }).catch(() => setError(isAr ?
-        'تعذر تشغيل التسجيل. راجع إعدادات الصوت واضغط متابعة.' :
+        'ما اشتغل الصوت، تأكد من إعدادات الصوت واضغط «كمّل».' :
         'Audio could not start. Check the device settings and try again.'));
     } else if (state === 'playing') {
       audio.pause();
@@ -748,7 +769,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
         <div>
           <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">{isAr ? 'اختار حكايتك يا بطل' : 'Choose your story'}</h3>
           <p className="mt-1 text-sm leading-7 font-semibold text-slate-600 dark:text-slate-300">
-            {isAr ? 'اسمع مع صقر، وبعد كل جزء جاوب عن سؤال صغير.' : 'Listen with Saqr, then answer a little question at each stop.'}
+            {isAr ? 'اسمع ويّا صقر، وعقب كل جزء جاوب عن سؤال صغير.' : 'Listen with Saqr, then answer a little question at each stop.'}
           </p>
         </div>
       </div>
@@ -770,7 +791,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
           <button type="button" onClick={() => changeDifficulty('gentle')} aria-pressed={difficulty === 'gentle'}
             className={'min-h-12 rounded-xl px-4 py-3 border-2 font-black text-sm focus-visible:outline-4 focus-visible:outline-sky-400 ' +
               (difficulty === 'gentle' ? 'bg-emerald-700 text-white border-emerald-700' : 'border-emerald-300 bg-white dark:bg-slate-800 text-slate-800 dark:text-white')}>
-            {isAr ? 'متدرّج · 3 أسئلة بخيارين' : 'Guided · 3 questions, 2 choices'}
+            {isAr ? 'هادي · 3 أسئلة بخيارين' : 'Guided · 3 questions, 2 choices'}
           </button>
           <button type="button" onClick={() => changeDifficulty('explorer')} aria-pressed={difficulty === 'explorer'}
             className={'min-h-12 rounded-xl px-4 py-3 border-2 font-black text-sm focus-visible:outline-4 focus-visible:outline-sky-400 ' +
@@ -781,7 +802,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
       </div>
     </section>
 
-    <section aria-label={isAr ? 'رحلة القراءة' : 'Reading journey'} className="space-y-3">
+    <section aria-label={isAr ? 'رحلة القراية' : 'Reading journey'} className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3 px-1">
         <h3 className="text-xl sm:text-2xl font-black">{isAr ? stories[story].titleAr : stories[story].titleEn}</h3>
         <span className="rounded-full bg-amber-100 dark:bg-amber-950/40 text-amber-950 dark:text-amber-200 px-4 py-2 font-black text-sm">
@@ -789,7 +810,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
         </span>
       </div>
       <div role="progressbar" aria-valuenow={Math.min(nextIndex, lines.length)}
-        aria-valuemin={0} aria-valuemax={lines.length} aria-label={isAr ? 'تقدم القصة' : 'Story progress'}
+        aria-valuemin={0} aria-valuemax={lines.length} aria-label={isAr ? 'تقدم الحكاية' : 'Story progress'}
         className="h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
         <div className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-sky-500 transition-[width] duration-300"
           style={{ width: (Math.min(nextIndex, lines.length) / lines.length * 100) + '%' }} />
@@ -797,18 +818,18 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
       <article className="rounded-[1.9rem] border-2 border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-950 p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs font-black tracking-wide text-emerald-700 dark:text-emerald-300">
-            {isAr ? 'حكاية مرسومة مع صقر' : 'AN ANIMATED STORY WITH SAQR'}
+            {isAr ? 'حكاية مرسومة ويّا صقر' : 'AN ANIMATED STORY WITH SAQR'}
           </p>
           <p className="rounded-full bg-sky-100 dark:bg-sky-950/50 px-3 py-1.5 text-sm font-black text-sky-900 dark:text-sky-100">
-            {isAr ? 'مشهد ' : 'Scene '}{displayLine + 1} / {lines.length}
+            {isAr ? 'المشهد ' : 'Scene '}{displayLine + 1} / {lines.length}
           </p>
         </div>
         {!finished && <>
           <div className="overflow-hidden rounded-[1.4rem] border border-sky-100 dark:border-sky-900">
             <StorySceneArt storyId={stories[story].id} lineIndex={displayLine}
               animate={sceneAnimate} speaking={state === 'playing' && previewLine === null}
-              mascotLabel={isAr ? 'صقر يروي القصة' : 'Saqr narrating the story'}
-              label={(isAr ? 'مشهد مرسوم من القصة: ' : 'Drawn story scene: ') + lines[displayLine]} />
+              mascotLabel={isAr ? 'صقر يحكي الحكاية' : 'Saqr narrating the story'}
+              label={(isAr ? 'مشهد مرسوم من الحكاية: ' : 'Drawn story scene: ') + lines[displayLine]} />
           </div>
           <div aria-live="polite" className="rounded-[1.4rem] border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/20 p-5 sm:p-6 min-h-28 flex items-center">
             <p dir={isAr ? 'rtl' : 'ltr'} className={'font-black text-slate-900 dark:text-slate-100 ' +
@@ -821,11 +842,11 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
               any sentence. No previous/next scene buttons. */}
           <div className="rounded-[1.4rem] border border-emerald-200 dark:border-emerald-900 bg-emerald-50/80 dark:bg-slate-900/80 p-3 sm:p-4 space-y-3">
             <div className="flex flex-wrap items-center gap-2 sm:gap-3" role="group"
-              aria-label={isAr ? 'التحكم في القصة' : 'Story controls'}>
+              aria-label={isAr ? 'التحكم في الحكاية' : 'Story controls'}>
               {!question && (state === 'playing' ? (
                 <button type="button" onClick={togglePause}
                   className="min-h-16 flex-1 sm:flex-none rounded-2xl bg-amber-500 hover:bg-amber-600 px-7 py-4 text-lg font-black text-slate-950 shadow-md focus-visible:outline-4 focus-visible:outline-sky-400">
-                  {isAr ? '⏸ إيقاف مؤقت' : '⏸ Pause'}
+                  {isAr ? '⏸ وقّف شوي' : '⏸ Pause'}
                 </button>
               ) : state === 'paused' ? (
                 <button type="button" onClick={togglePause}
@@ -835,7 +856,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
               ) : (
                 <button type="button" onClick={() => play(nextIndex)}
                   className="min-h-16 flex-1 sm:flex-none rounded-2xl bg-emerald-700 hover:bg-emerald-800 px-7 py-4 text-lg font-black text-white shadow-md focus-visible:outline-4 focus-visible:outline-sky-400">
-                  {isAr ? (nextIndex > 0 ? '▶ كمّل الحكاية' : '▶ اسمع الحكاية مع صقر') : (nextIndex > 0 ? '▶ Continue the story' : '▶ Listen with Saqr')}
+                  {isAr ? (nextIndex > 0 ? '▶ كمّل الحكاية' : '▶ اسمع الحكاية ويّا صقر') : (nextIndex > 0 ? '▶ Continue the story' : '▶ Listen with Saqr')}
                 </button>
               ))}
               <button type="button" onClick={() => replayLine(displayLine)}
@@ -854,14 +875,14 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
                   className="min-h-12 rounded-xl border border-emerald-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 text-slate-900 dark:text-white focus-visible:outline-4 focus-visible:outline-sky-400"
                   value={rate} onChange={e => changeRate(Number(e.target.value))}>
                   <option value={0.75}>{isAr ? 'بطيئة' : 'Slow'}</option>
-                  <option value={0.9}>{isAr ? 'هادئة' : 'Gentle'}</option>
+                  <option value={0.9}>{isAr ? 'هادية' : 'Gentle'}</option>
                   <option value={1}>{isAr ? 'طبيعية' : 'Normal'}</option>
                   <option value={1.15}>{isAr ? 'أسرع' : 'Faster'}</option>
                 </select>
               </label>
             </div>
             <div className="flex flex-wrap items-center gap-1.5" role="group"
-              aria-label={isAr ? 'جمل القصة: اضغط أي رقم لترى جملته' : 'Story sentences: tap a number to view it'}>
+              aria-label={isAr ? 'جمل الحكاية: اضغط أي رقم عشان تشوف جملته' : 'Story sentences: tap a number to view it'}>
               {lines.map((_, i) => (
                 <button key={i} type="button" onClick={() => setPreviewLine(i)}
                   aria-label={(isAr ? 'الجملة ' : 'Sentence ') + (i + 1)}
@@ -878,20 +899,20 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
               {!question && (
                 <button type="button" onClick={advanceWithoutVoice}
                   className="ms-auto min-h-11 rounded-xl px-3 py-2 text-sm font-black text-sky-800 underline decoration-2 underline-offset-4 dark:text-sky-200 focus-visible:outline-4 focus-visible:outline-sky-400">
-                  {isAr ? 'أقرأ جملة بنفسي' : 'Read one myself'}
+                  {isAr ? 'أقرا جملة بروحي' : 'Read one myself'}
                 </button>
               )}
             </div>
             {storyQuestions.some(q => q.afterLine === displayLine && !answeredRef.current.has(q.id)) && !question && (
               <p className="flex items-center gap-2 rounded-xl bg-amber-100 dark:bg-amber-950/40 px-4 py-2.5 text-sm font-black text-amber-950 dark:text-amber-100">
                 <span aria-hidden="true" className="text-lg">🦅</span>
-                {isAr ? 'بعد الجملة دي صقر هيوقف ويسألك سؤال صغير، وبعدين نكمّل الحكاية.' :
+                {isAr ? 'عقب هالجملة بيوقف صقر ويسألك سؤال صغير، وبعدين نكمّل الحكاية.' :
                   'After this sentence Saqr will pause for a little question, then the story continues.'}
               </p>
             )}
             {previewLine !== null && previewLine !== nextIndex && state !== 'playing' && (
               <p className="text-sm font-bold text-slate-600 dark:text-slate-300">
-                {isAr ? 'أنت تشاهد جملة من القصة. اضغط «كمّل الحكاية» لتكمل من مكانك.' :
+                {isAr ? 'أنت تشوف جملة من الحكاية. اضغط «كمّل الحكاية» عشان تكمّل من مكانك.' :
                   'You are viewing one sentence. Tap “Continue the story” to carry on from your place.'}
               </p>
             )}
@@ -900,9 +921,9 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
         </>}
         <button type="button" onClick={() => setFullStory(value => !value)} aria-expanded={fullStory}
           className="min-h-11 rounded-xl border-2 border-slate-200 dark:border-slate-700 px-4 py-2.5 font-black text-sm text-emerald-800 dark:text-emerald-200 focus-visible:outline-4 focus-visible:outline-sky-400">
-          {fullStory ? (isAr ? 'إخفاء النص الكامل' : 'Hide full story') : (isAr ? 'عرض القصة كاملة' : 'Read the whole story')}
+          {fullStory ? (isAr ? 'سكّر النص الكامل' : 'Hide full story') : (isAr ? 'شوف الحكاية كاملة' : 'Read the whole story')}
         </button>
-        {fullStory && <div className="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-4" aria-label={isAr ? 'نص القصة الكامل' : 'Complete story'}>
+        {fullStory && <div className="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-4" aria-label={isAr ? 'نص الحكاية الكامل' : 'Complete story'}>
           {lines.map((line, index) => <p key={index} className={'rounded-xl px-3 py-2 font-semibold ' +
             (large ? 'text-xl leading-[2]' : 'text-base sm:text-lg leading-[1.9]') +
             (currentLine === index ? ' bg-amber-200 text-slate-950 dark:bg-amber-300' : ' text-slate-700 dark:text-slate-200')}>
@@ -915,18 +936,18 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     {question && questionIntro && (
       <section ref={questionRef} tabIndex={-1} aria-live="polite"
         className="scroll-mt-24 rounded-[1.9rem] border-[3px] border-amber-300 dark:border-amber-700 bg-gradient-to-br from-amber-50 to-white dark:from-slate-900 dark:to-slate-950 p-6 sm:p-8 text-center space-y-4 shadow-md">
-        <img src="/Saqr%20Reading.png" alt="" aria-hidden="true" loading="lazy" decoding="async"
+        <img src="/SAQR%20ENTER.png" alt="" aria-hidden="true" loading="lazy" decoding="async"
           className={'mx-auto h-36 w-auto object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,.25)] ' + (sceneAnimate ? 'saqr-mascot-idle' : '')} />
         <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
-          {isAr ? 'استنى يا بطل! 🦅' : 'Wait, hero! 🦅'}
+          {isAr ? 'لحظة يا بطل! 🦅' : 'Wait, hero! 🦅'}
         </h3>
         <p className="mx-auto max-w-md text-lg font-bold leading-relaxed text-slate-700 dark:text-slate-200">
-          {isAr ? 'صقر عنده سؤال صغير عن اللي سمعناه. جاوب براحتك، وبعدها نكمّل الحكاية على طول.' :
+          {isAr ? 'عند صقر سؤال صغير عن اللي سمعناه. جاوب على راحتك، وعقبها نكمّل الحكاية على طول.' :
             'Saqr has a little question about what we heard. Answer at your own pace, then the story continues right away.'}
         </p>
         <button type="button" onClick={() => setQuestionIntro(false)}
           className="min-h-16 rounded-2xl bg-emerald-700 hover:bg-emerald-800 px-8 py-4 text-lg font-black text-white shadow-md focus-visible:outline-4 focus-visible:outline-sky-400">
-          {isAr ? 'أنا جاهز، ورّيني السؤال ⭐' : 'I am ready, show me the question ⭐'}
+          {isAr ? 'أنا جاهز، شوّفني السؤال ⭐' : 'I am ready, show me the question ⭐'}
         </button>
       </section>
     )}
@@ -950,17 +971,17 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
         <button type="button"
           onClick={() => playRecordedQuiz([0, ...choiceOrder.map(optionIndex => optionIndex + 1)])}
           className="min-h-12 rounded-xl border-2 border-emerald-700 bg-emerald-800 px-5 py-3 text-white text-base font-black focus-visible:outline-4 focus-visible:outline-amber-500">
-          {isAr ? 'استمع للسؤال والاختيارات' : 'Listen to the question and choices'}
+          {isAr ? 'اسمع السؤال والاختيارات' : 'Listen to the question and choices'}
         </button>
         <button type="button" onClick={() => playRecordedQuiz([0])}
           className="min-h-12 rounded-xl border-2 border-sky-500 bg-white dark:bg-slate-800 px-4 py-3 text-sky-900 dark:text-sky-100 font-black focus-visible:outline-4 focus-visible:outline-amber-500">
-          {isAr ? 'إعادة سماع السؤال' : 'Replay question'}
+          {isAr ? 'اسمع السؤال مرة ثانية' : 'Replay question'}
         </button>
       </div>
       {quizAudioError && <p role="alert" className="text-center font-semibold text-amber-900 dark:text-amber-200">{quizAudioError}</p>}
       {support && <button type="button" onClick={replayStoryClue}
         className="min-h-12 w-full sm:w-auto rounded-xl border-2 border-sky-500 dark:border-sky-400 bg-white dark:bg-slate-800 px-5 py-3 text-base font-black text-sky-900 dark:text-sky-100 focus-visible:outline-4 focus-visible:outline-amber-500">
-        {isAr ? 'استمع مرة أخرى للجملة من القصة' : 'Replay a clue from the recorded story'}
+        {isAr ? 'اسمع جملة الحكاية مرة ثانية' : 'Replay a clue from the recorded story'}
       </button>}
       {clueError && <p role="alert" className="font-semibold text-amber-900 dark:text-amber-200">{clueError}</p>}
       <div className={'grid grid-cols-1 gap-3 ' + (choiceOrder.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3')}>
@@ -979,9 +1000,9 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
               <span className="text-center text-slate-900 dark:text-white">{isAr ? item.ar : item.en}</span>
             </button>
             <button type="button" onClick={() => playRecordedQuiz([optionIndex + 1])}
-              aria-label={isAr ? 'استمع إلى هذا الاختيار' : 'Listen to this answer choice'}
+              aria-label={isAr ? 'اسمع هالاختيار' : 'Listen to this answer choice'}
               className="min-h-11 rounded-xl border-2 border-sky-300 dark:border-sky-700 bg-sky-50 dark:bg-slate-800 px-4 py-2 text-sm font-black text-sky-900 dark:text-sky-100 focus-visible:outline-4 focus-visible:outline-amber-500">
-              {isAr ? 'استمع للاختيار' : 'Listen to choice'}
+              {isAr ? 'اسمع الاختيار' : 'Listen to choice'}
             </button>
           </div>;
         })}
@@ -991,46 +1012,46 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
           (correct ? 'bg-emerald-100 text-emerald-950 dark:bg-emerald-950/60 dark:text-emerald-100' :
             'bg-white dark:bg-slate-800 text-amber-900 dark:text-amber-200')}>
           {correct ? <>
-            <p className="font-black">{isAr ? 'أحسنت! لماذا هذه الإجابة صحيحة؟' : 'Well done! Why is this answer right?'}</p>
+            <p className="font-black">{isAr ? 'أحسنت يا بطل! ليش هالإجابة صح؟' : 'Well done! Why is this answer right?'}</p>
             <p>{isAr ? support?.explanationAr : support?.explanationEn}</p>
             {support && <blockquote className="border-s-4 border-emerald-600 dark:border-emerald-400 ps-3 leading-relaxed">
-              <p className="text-xs sm:text-sm font-black mb-1">{isAr ? 'الدليل من القصة:' : 'Evidence from the story:'}</p>
+              <p className="text-xs sm:text-sm font-black mb-1">{isAr ? 'الدليل من الحكاية:' : 'Evidence from the story:'}</p>
               <p>{lines[support.evidenceLine]}</p>
             </blockquote>}
           </> : <>
-            <p className="font-black">{isAr ? 'محاولة جيدة. جرّب مرة أخرى.' : 'Good try. Have another go.'}</p>
+            <p className="font-black">{isAr ? 'محاولة زينة، جرّب مرة ثانية.' : 'Good try. Have another go.'}</p>
             {support && <p><strong>{isAr ? 'تلميح: ' : 'Hint: '}</strong>{isAr ? support.hintAr : support.hintEn}</p>}
           </>}
         </div>}
       </div>
       {correct && <button type="button" onClick={() => { setQuestionId(null); setChoice(null); play(nextIndex); }}
         className="w-full min-h-14 rounded-2xl bg-emerald-700 hover:bg-emerald-800 px-6 py-4 font-black text-white text-lg focus-visible:outline-4 focus-visible:outline-sky-400">
-        {isAr ? (nextIndex >= lines.length ? 'شوف إنجازك' : 'كمّل الحكاية مع صقر') :
+        {isAr ? (nextIndex >= lines.length ? 'شوف إنجازك' : 'كمّل الحكاية ويّا صقر') :
           (nextIndex >= lines.length ? 'See your achievement' : 'Continue the story with Saqr')}
       </button>}
     </section>}
 
     {finished && <section aria-live="polite" className="rounded-[1.9rem] border-2 border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/20 p-6 sm:p-9 text-center space-y-4">
-      <div className="mx-auto h-32 w-40"><LearningPictureArt kind={cover} label={isAr ? 'انتهت القصة' : 'Story complete'} /></div>
-      <h3 className="text-2xl sm:text-3xl font-black">{isAr ? 'برافو! خلصت مغامرتك مع صقر' : 'Hooray! You finished your Saqr adventure'}</h3>
+      <div className="mx-auto h-32 w-40"><LearningPictureArt kind={cover} label={isAr ? 'خلصت الحكاية' : 'Story complete'} /></div>
+      <h3 className="text-2xl sm:text-3xl font-black">{isAr ? 'برافو يا بطل! خلصت مغامرتك ويّا صقر' : 'Hooray! You finished your Saqr adventure'}</h3>
       <p className="font-bold text-lg text-emerald-800 dark:text-emerald-200">
         {isAr ? 'جاوبت على ' : 'You answered '}{answeredCount}{isAr ? ' أسئلة من ' : ' of '}{storyQuestions.length}{isAr ? ' أسئلة.' : ' questions.'}
       </p>
-      <div role="group" aria-label={isAr ? 'ملخص المحاولة الحالية' : 'Current attempt summary'}
+      <div role="group" aria-label={isAr ? 'ملخص محاولتك الحين' : 'Current attempt summary'}
         className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-start">
         <p className="rounded-xl border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 p-4 font-black text-emerald-900 dark:text-emerald-200">
-          {isAr ? 'صحيحة من أول محاولة: ' : 'Correct on the first try: '}{firstTryCount} / {storyQuestions.length}
+          {isAr ? 'صح من أول مرة: ' : 'Correct on the first try: '}{firstTryCount} / {storyQuestions.length}
         </p>
         <p className="rounded-xl border border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-900 p-4 font-black text-sky-900 dark:text-sky-200">
-          {isAr ? 'أسئلة احتجت أن تحاولها مجددًا: ' : 'Questions needing another try: '}{hintedCount}
+          {isAr ? 'أسئلة حاولت فيها مرة ثانية: ' : 'Questions needing another try: '}{hintedCount}
         </p>
       </div>
       <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
-        {isAr ? 'هذا ملخص لهذه المحاولة فقط؛ لا يقيس مستوى القراءة أو الاحتياجات التعليمية.' :
+        {isAr ? 'هذي نتيجة محاولتك بس؛ ما تقيس مستوى القراية ولا الاحتياجات التعليمية.' :
           'This summarizes this attempt only. It does not assess reading level or educational needs.'}
       </p>
       <button type="button" onClick={resetProgress} className="min-h-14 rounded-2xl bg-emerald-700 text-white px-7 py-4 font-black text-lg focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2">
-        {isAr ? 'أعيد المغامرة' : 'Play the story again'}
+        {isAr ? 'ألعب الحكاية مرة ثانية' : 'Play the story again'}
       </button>
     </section>}
   </div>;
