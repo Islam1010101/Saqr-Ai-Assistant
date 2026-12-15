@@ -12,7 +12,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "saqr-library",
     "afterLine": 1,
     "level": 1,
-    "promptAr": "وين دخل صقر في الصباح؟",
+    "promptAr": "أين دخل صقر في الصباح؟",
     "promptEn": "Where did Saqr go in the morning?",
     "options": [
       {
@@ -38,11 +38,11 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "saqr-library",
     "afterLine": 3,
     "level": 1,
-    "promptAr": "شو القصة اللي طلبها صقر؟",
+    "promptAr": "أي قصة طلب صقر؟",
     "promptEn": "What kind of story did Saqr ask for?",
     "options": [
       {
-        "ar": "الربع والمساعدة",
+        "ar": "الصداقة والمساعدة",
         "en": "Friendship and helping"
       },
       {
@@ -61,19 +61,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "saqr-library",
     "afterLine": 5,
     "level": 2,
-    "promptAr": "ليش كان صقر يقرا الكتاب بهدوء؟",
+    "promptAr": "لماذا كان صقر يقرأ الكتاب بهدوء؟",
     "promptEn": "Why did Saqr read the book slowly?",
     "options": [
       {
-        "ar": "عشان يفهم الجمل زين",
+        "ar": "ليفهم الجمل جيدًا",
         "en": "To understand every sentence"
       },
       {
-        "ar": "عشان يخلص الكتاب بسرعة",
+        "ar": "لينهي الكتاب بسرعة",
         "en": "To finish as fast as possible"
       },
       {
-        "ar": "عشان يمنع غيره من القراية",
+        "ar": "ليمنع الآخرين من القراءة",
         "en": "To stop others from reading"
       }
     ],
@@ -84,19 +84,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "saqr-library",
     "afterLine": 7,
     "level": 2,
-    "promptAr": "ليش كان تصرف الولد في القصة حلو؟",
+    "promptAr": "لماذا كان موقف الطفل في القصة جميلًا؟",
     "promptEn": "Why was the child's action in the story kind?",
     "options": [
       {
-        "ar": "لأنه ساعد رفيجه يلقى الشنطة",
+        "ar": "لأنه ساعد صديقه في العثور على الحقيبة",
         "en": "He helped a friend find a lost bag"
       },
       {
-        "ar": "لأنه خبّى شنطة رفيجه",
+        "ar": "لأنه أخفى حقيبة صديقه",
         "en": "He hid a friend's bag"
       },
       {
-        "ar": "لأنه ما رضى يساعد رفيجه",
+        "ar": "لأنه رفض مساعدة صديقه",
         "en": "He refused to help a friend"
       }
     ],
@@ -107,19 +107,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "saqr-library",
     "afterLine": 9,
     "level": 3,
-    "promptAr": "شو نتعلم من قصة صقر؟",
+    "promptAr": "ماذا نتعلم من قصة صقر؟",
     "promptEn": "What can we learn from Saqr's story?",
     "options": [
       {
-        "ar": "نساعد غيرنا",
+        "ar": "نساعد الآخرين",
         "en": "We help others"
       },
       {
-        "ar": "نخرب الكتب",
+        "ar": "نؤذي الكتب",
         "en": "We damage books"
       },
       {
-        "ar": "نخلي الأشياء مو مرتبة",
+        "ar": "نترك الأشياء مبعثرة",
         "en": "We leave things messy"
       }
     ],
@@ -130,7 +130,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "little-tree",
     "afterLine": 1,
     "level": 1,
-    "promptAr": "شو زرعت ليلى في الحديقة؟",
+    "promptAr": "ماذا زرعت ليلى في الحديقة؟",
     "promptEn": "What did Layla plant in the garden?",
     "options": [
       {
@@ -144,7 +144,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "picture": "ball"
       },
       {
-        "ar": "كتاب",
+        "ar": "كتابًا",
         "en": "A book",
         "picture": "book"
       }
@@ -156,11 +156,11 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "little-tree",
     "afterLine": 3,
     "level": 1,
-    "promptAr": "شو عطت ليلى البذرة؟",
+    "promptAr": "ماذا أعطت ليلى البذرة؟",
     "promptEn": "What did Layla give the seed?",
     "options": [
       {
-        "ar": "الماي",
+        "ar": "الماء",
         "en": "Water"
       },
       {
@@ -168,7 +168,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "en": "Juice"
       },
       {
-        "ar": "الصبغ",
+        "ar": "الطلاء",
         "en": "Paint"
       }
     ],
@@ -179,11 +179,11 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "little-tree",
     "afterLine": 5,
     "level": 2,
-    "promptAr": "شلون عرفت ليلى إن البذرة بدت تكبر؟",
+    "promptAr": "كيف عرفت ليلى أن البذرة بدأت تنمو؟",
     "promptEn": "How did Layla know the seed was beginning to grow?",
     "options": [
       {
-        "ar": "طلعت ورقة خضرا صغيرة",
+        "ar": "ظهرت ورقة خضراء صغيرة",
         "en": "A small green leaf appeared"
       },
       {
@@ -191,7 +191,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "en": "The garden disappeared"
       },
       {
-        "ar": "صارت البذرة كرة",
+        "ar": "تحولت البذرة إلى كرة",
         "en": "The seed turned into a ball"
       }
     ],
@@ -202,19 +202,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "little-tree",
     "afterLine": 7,
     "level": 2,
-    "promptAr": "ليش ظلت ليلى تعتني بالنبتة؟",
+    "promptAr": "لماذا استمرت ليلى في العناية بالنبتة؟",
     "promptEn": "Why did Layla keep caring for the plant?",
     "options": [
       {
-        "ar": "عشان تساعدها تكبر",
+        "ar": "لتساعدها على النمو",
         "en": "To help it grow"
       },
       {
-        "ar": "عشان توديها البيت",
+        "ar": "لتنقلها إلى البيت",
         "en": "To move it inside"
       },
       {
-        "ar": "عشان تخليها تختفي",
+        "ar": "لتجعلها تختفي",
         "en": "To make it disappear"
       }
     ],
@@ -225,19 +225,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "little-tree",
     "afterLine": 9,
     "level": 3,
-    "promptAr": "ليش كان صبر ليلى وعنايتها بالشجرة مهمين؟",
+    "promptAr": "لماذا كان صبر ليلى وعنايتها بالشجرة مهمين؟",
     "promptEn": "Why were Layla's patience and care important?",
     "options": [
       {
-        "ar": "لأنهما ساعدوا الشجرة تكبر وصارت مكان يرتاح فيه طير",
+        "ar": "لأنهما ساعدا الشجرة على النمو وأصبحت مأوى لطائر",
         "en": "They helped the tree grow and shelter a bird"
       },
       {
-        "ar": "لأن الشجرة تكبر بدون ماي ولا عناية",
+        "ar": "لأن الشجرة تنمو دون ماء أو رعاية",
         "en": "Because trees need no water or care"
       },
       {
-        "ar": "لأن الطير زرع الشجرة بدالها",
+        "ar": "لأن الطائر زرع الشجرة بدلًا منها",
         "en": "Because the bird planted the tree for her"
       }
     ],
@@ -248,11 +248,11 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "school-morning",
     "afterLine": 1,
     "level": 1,
-    "promptAr": "شو حط سالم في شنطته؟",
+    "promptAr": "ماذا وضع سالم في حقيبته؟",
     "promptEn": "What did Salem put in his bag?",
     "options": [
       {
-        "ar": "كتاب القراية",
+        "ar": "كتاب القراءة",
         "en": "A reading book",
         "picture": "book"
       },
@@ -262,7 +262,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "picture": "ball"
       },
       {
-        "ar": "تفاحة فوق الشنطة",
+        "ar": "تفاحة فوق الحقيبة",
         "en": "An apple on the bag",
         "picture": "apple"
       }
@@ -274,19 +274,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "school-morning",
     "afterLine": 3,
     "level": 1,
-    "promptAr": "شو تريق سالم قبل ما يروح المدرسة؟",
+    "promptAr": "ماذا تناول سالم قبل المدرسة؟",
     "promptEn": "What did Salem have before school?",
     "options": [
       {
-        "ar": "الريوق والماي",
+        "ar": "الفطور والماء",
         "en": "Breakfast and water"
       },
       {
-        "ar": "الحلاوة بس",
+        "ar": "الحلوى فقط",
         "en": "Only sweets"
       },
       {
-        "ar": "ما كل شي",
+        "ar": "لم يأكل شيئًا",
         "en": "Nothing"
       }
     ],
@@ -297,7 +297,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "school-morning",
     "afterLine": 5,
     "level": 2,
-    "promptAr": "أي تصرف بيّن إن سالم جاهز يتعلم؟",
+    "promptAr": "أي تصرف أظهر أن سالم مستعد للتعلم؟",
     "promptEn": "Which action showed Salem was ready to learn?",
     "options": [
       {
@@ -305,11 +305,11 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "en": "He organized his school supplies"
       },
       {
-        "ar": "خلى أدواته في الممر",
+        "ar": "ترك أدواته في الممر",
         "en": "He left his supplies in the hallway"
       },
       {
-        "ar": "بدا يركض في الفصل",
+        "ar": "بدأ الركض في الفصل",
         "en": "He ran around the classroom"
       }
     ],
@@ -320,19 +320,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "school-morning",
     "afterLine": 7,
     "level": 2,
-    "promptAr": "ليش رفع سالم إيده وقت المهمة؟",
+    "promptAr": "لماذا رفع سالم يده أثناء المهمة؟",
     "promptEn": "Why did Salem raise his hand during the task?",
     "options": [
       {
-        "ar": "عشان يطلب مساعدة المعلمة بهدوء",
+        "ar": "ليطلب مساعدة المعلمة بهدوء",
         "en": "To ask his teacher for help calmly"
       },
       {
-        "ar": "عشان ما يكمل المهمة",
+        "ar": "ليتجنب إكمال المهمة",
         "en": "To avoid finishing his task"
       },
       {
-        "ar": "عشان يشتت ربعه",
+        "ar": "ليشتت زملاءه",
         "en": "To distract his classmates"
       }
     ],
@@ -343,19 +343,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "school-morning",
     "afterLine": 9,
     "level": 3,
-    "promptAr": "ليش استانس سالم وحس بالفخر في آخر اليوم؟",
+    "promptAr": "لماذا شعر سالم بالفخر والسعادة في نهاية اليوم؟",
     "promptEn": "Why did Salem feel proud and happy at the end of the day?",
     "options": [
       {
-        "ar": "لأنه نظم وقته وخلص مهامه بهدوء",
+        "ar": "لأنه نظم وقته وأكمل مهامه بهدوء",
         "en": "He managed his time and completed tasks calmly"
       },
       {
-        "ar": "لأنه خلى شغله بدون ما يكمله",
+        "ar": "لأنه ترك أعماله دون إكمال",
         "en": "He left his work unfinished"
       },
       {
-        "ar": "لأنه نسى أدوات المدرسة",
+        "ar": "لأنه نسي أدواته المدرسية",
         "en": "He forgot his school supplies"
       }
     ],
@@ -366,7 +366,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "friendly-ball",
     "afterLine": 1,
     "level": 1,
-    "promptAr": "شو ياب راشد للملعب؟",
+    "promptAr": "ماذا أحضر راشد إلى الملعب؟",
     "promptEn": "What did Rashid bring to the playground?",
     "options": [
       {
@@ -375,12 +375,12 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "picture": "ball"
       },
       {
-        "ar": "قلم",
+        "ar": "قلمًا",
         "en": "A pencil",
         "picture": "pencil"
       },
       {
-        "ar": "كتاب",
+        "ar": "كتابًا",
         "en": "A book",
         "picture": "book"
       }
@@ -392,19 +392,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "friendly-ball",
     "afterLine": 3,
     "level": 1,
-    "promptAr": "منو شاف راشد صوب الملعب؟",
+    "promptAr": "مَن رأى راشد قرب الملعب؟",
     "promptEn": "Who did Rashid notice near the field?",
     "options": [
       {
-        "ar": "طالب يديد",
+        "ar": "طالبًا جديدًا",
         "en": "A new student"
       },
       {
-        "ar": "قطو",
+        "ar": "قطة",
         "en": "A cat"
       },
       {
-        "ar": "معلم شايل شنطة",
+        "ar": "معلمًا يحمل حقيبة",
         "en": "A teacher with a bag"
       }
     ],
@@ -415,19 +415,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "friendly-ball",
     "afterLine": 5,
     "level": 2,
-    "promptAr": "ليش ابتسم الطالب اليديد لما راح صوبه راشد؟",
+    "promptAr": "لماذا ابتسم الطالب الجديد عندما اقترب منه راشد؟",
     "promptEn": "Why did the new student smile when Rashid approached?",
     "options": [
       {
-        "ar": "لأن راشد دعاه يلعب ويّا المجموعة",
+        "ar": "لأن راشد دعاه للعب مع المجموعة",
         "en": "Rashid invited him to join the game"
       },
       {
-        "ar": "لأن راشد طلب منه يروح",
+        "ar": "لأن راشد طلب منه المغادرة",
         "en": "Rashid asked him to leave"
       },
       {
-        "ar": "لأن اللعب خلص على طول",
+        "ar": "لأن اللعب انتهى فورًا",
         "en": "Playtime ended immediately"
       }
     ],
@@ -438,19 +438,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "friendly-ball",
     "afterLine": 7,
     "level": 2,
-    "promptAr": "ليش اتفقوا الربع يلعبون بالدور؟",
+    "promptAr": "لماذا اتفق الأصدقاء على اللعب بالتناوب؟",
     "promptEn": "Why did the friends agree to take turns?",
     "options": [
       {
-        "ar": "عشان كل ولد يحصل فرصة يشارك",
+        "ar": "حتى يحصل كل طفل على فرصة للمشاركة",
         "en": "So every child could take part"
       },
       {
-        "ar": "عشان راشد يخلي الكرة عنده دايماً",
+        "ar": "حتى يحتفظ راشد بالكرة دائمًا",
         "en": "So Rashid could keep the ball"
       },
       {
-        "ar": "عشان الطالب اليديد ما يلعب",
+        "ar": "حتى لا يلعب الطالب الجديد",
         "en": "So the new student would not play"
       }
     ],
@@ -461,19 +461,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "friendly-ball",
     "afterLine": 9,
     "level": 3,
-    "promptAr": "شو تعلم راشد؟",
+    "promptAr": "ماذا تعلم راشد؟",
     "promptEn": "What did Rashid learn?",
     "options": [
       {
-        "ar": "الدعوة الطيبة تخلي غيرنا يحسون إنهم مرحب فيهم",
+        "ar": "الدعوة الطيبة تجعل الآخرين مرحبًا بهم",
         "en": "A kind invitation makes others welcome"
       },
       {
-        "ar": "نمنع غيرنا من اللعب",
+        "ar": "منع الآخرين من اللعب",
         "en": "Keep others out of games"
       },
       {
-        "ar": "ننسى ربعنا",
+        "ar": "نسيان الأصدقاء",
         "en": "Forget friends"
       }
     ],
@@ -484,11 +484,11 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "rainy-day",
     "afterLine": 1,
     "level": 1,
-    "promptAr": "شو شاف صقر يدخل من دريشته؟",
+    "promptAr": "ماذا رأى صقر يدخل من نافذته؟",
     "promptEn": "What did Saqr see coming through his window?",
     "options": [
       {
-        "ar": "نور الشمس",
+        "ar": "أشعة الشمس",
         "en": "Sunlight"
       },
       {
@@ -507,7 +507,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "rainy-day",
     "afterLine": 3,
     "level": 1,
-    "promptAr": "وين دور صقر جواب لسؤاله؟",
+    "promptAr": "أين بحث صقر عن إجابة لسؤاله؟",
     "promptEn": "Where did Saqr search for an answer?",
     "options": [
       {
@@ -530,11 +530,11 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "rainy-day",
     "afterLine": 5,
     "level": 2,
-    "promptAr": "شو يصير لما تدور الأرض حول نفسها؟",
+    "promptAr": "ماذا يسبب دوران الأرض حول نفسها؟",
     "promptEn": "What does Earth's rotation cause?",
     "options": [
       {
-        "ar": "يي الليل والنهار",
+        "ar": "تعاقب الليل والنهار",
         "en": "Day and night"
       },
       {
@@ -542,7 +542,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "en": "The Sun to stop"
       },
       {
-        "ar": "تختفي الكواكب",
+        "ar": "اختفاء الكواكب",
         "en": "Planets to disappear"
       }
     ],
@@ -553,7 +553,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "rainy-day",
     "afterLine": 7,
     "level": 2,
-    "promptAr": "شلون ساعد رسم صقر ربعه يتعلمون؟",
+    "promptAr": "كيف ساعد رسم صقر أصدقاءه على التعلم؟",
     "promptEn": "How did Saqr's drawing help his friends learn?",
     "options": [
       {
@@ -561,11 +561,11 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "en": "It showed the Sun and Earth and he explained the idea"
       },
       {
-        "ar": "خبّى الكتاب عن ربعه",
+        "ar": "أخفى الكتاب عن أصدقائه",
         "en": "He hid the book from his friends"
       },
       {
-        "ar": "منعهم يسألون",
+        "ar": "منعهم من طرح الأسئلة",
         "en": "It stopped them from asking questions"
       }
     ],
@@ -576,19 +576,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "rainy-day",
     "afterLine": 9,
     "level": 3,
-    "promptAr": "ليش كان صقر وربعه متحمسين يدورون أسرار ثانية في الكون؟",
+    "promptAr": "لماذا كان صقر وأصدقاؤه متحمسين للبحث عن أسرار أخرى في الكون؟",
     "promptEn": "Why were Saqr and his friends excited to explore more of the universe?",
     "options": [
       {
-        "ar": "لأن فضولهم شجعهم يسألون أسئلة يديدة ويتعلمون",
+        "ar": "لأن فضولهم شجعهم على طرح أسئلة جديدة والتعلم",
         "en": "Their curiosity inspired more questions and learning"
       },
       {
-        "ar": "لأنهم قرروا يوقفون القراية",
+        "ar": "لأنهم قرروا التوقف عن القراءة",
         "en": "They decided to stop reading"
       },
       {
-        "ar": "لأنهم ظنوا ما في شي يديد يتعلمونه",
+        "ar": "لأنهم ظنوا أنه لا توجد أشياء جديدة ليتعلموها",
         "en": "They thought nothing new could be learned"
       }
     ],
@@ -599,7 +599,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "my-small-project",
     "afterLine": 1,
     "level": 1,
-    "promptAr": "وين شاف صقر صورة السفينة الخشب؟",
+    "promptAr": "أين شاهد صقر صورة السفينة الخشبية؟",
     "promptEn": "Where did Saqr see the picture of a wooden boat?",
     "options": [
       {
@@ -611,7 +611,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "en": "On the playground"
       },
       {
-        "ar": "في باص المدرسة",
+        "ar": "في حافلة المدرسة",
         "en": "On the school bus"
       }
     ],
@@ -622,19 +622,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "my-small-project",
     "afterLine": 3,
     "level": 1,
-    "promptAr": "ليش كان بعض أهل الإمارات يروحون البحر؟",
+    "promptAr": "لماذا كان بعض أهل الإمارات يذهبون إلى البحر؟",
     "promptEn": "Why did some people in the UAE go to sea?",
     "options": [
       {
-        "ar": "عشان يصيدون ويدورون اللؤلؤ",
+        "ar": "للصيد والبحث عن اللؤلؤ",
         "en": "To fish and search for pearls"
       },
       {
-        "ar": "عشان يجمعون الكتب",
+        "ar": "لجمع الكتب",
         "en": "To collect books"
       },
       {
-        "ar": "عشان يلعبون كرة",
+        "ar": "للعب بالكرة",
         "en": "To play football"
       }
     ],
@@ -645,7 +645,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "my-small-project",
     "afterLine": 5,
     "level": 2,
-    "promptAr": "شو القيم اللي تعلمها صقر عن الغواصين؟",
+    "promptAr": "ما القيم التي تعلمها صقر عن الغواصين؟",
     "promptEn": "What did Saqr learn about the divers?",
     "options": [
       {
@@ -657,7 +657,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "en": "Laziness and fear"
       },
       {
-        "ar": "نسيان الربع",
+        "ar": "نسيان الأصدقاء",
         "en": "Forgetting friends"
       }
     ],
@@ -668,7 +668,7 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "my-small-project",
     "afterLine": 7,
     "level": 2,
-    "promptAr": "شو كان يبغي صقر يوضح بالكلمات اللي كتبها تحت رسم السفينة؟",
+    "promptAr": "ماذا أراد صقر أن يوضح بالكلمات المكتوبة تحت رسم السفينة؟",
     "promptEn": "What did Saqr want to show with the words under his boat drawing?",
     "options": [
       {
@@ -676,11 +676,11 @@ export const learningQuestions: StoryQuizQuestion[] = [
         "en": "The divers' values: courage, teamwork, determination"
       },
       {
-        "ar": "أسماء ربعه في الفصل",
+        "ar": "أسماء زملائه في الفصل",
         "en": "The names of his classmates"
       },
       {
-        "ar": "ألوان موج البحر",
+        "ar": "ألوان الأمواج في البحر",
         "en": "The colors of the sea waves"
       }
     ],
@@ -691,19 +691,19 @@ export const learningQuestions: StoryQuizQuestion[] = [
     "storyId": "my-small-project",
     "afterLine": 9,
     "level": 3,
-    "promptAr": "ليش تساعدنا قراية قصص الغوص واللؤلؤ نفهم وطننا؟",
+    "promptAr": "لماذا تساعدنا قراءة قصص الغوص واللؤلؤ على فهم وطننا؟",
     "promptEn": "Why can reading stories of pearl diving help us understand our country?",
     "options": [
       {
-        "ar": "لأنها تعرفنا على شغل أهل الإمارات وقيمهم في الماضي",
+        "ar": "لأنها تعرفنا بعمل أهل الإمارات وقيمهم في الماضي",
         "en": "They teach us about UAE history, work, and values"
       },
       {
-        "ar": "لأنها تخلينا ننسى تاريخنا",
+        "ar": "لأنها تجعلنا ننسى تاريخنا",
         "en": "They help us forget our history"
       },
       {
-        "ar": "لأنها تقول إن التعاون مو مهم",
+        "ar": "لأنها تؤكد أن التعاون غير مهم",
         "en": "They show teamwork was unimportant"
       }
     ],

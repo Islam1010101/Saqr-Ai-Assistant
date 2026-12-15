@@ -1,91 +1,91 @@
 /** Time-aligned, user-supplied recordings of the approved bilingual quiz bank.
  * Each story contains 5 sets of [question, option 1, option 2, option 3].
  * Times in seconds, verified against 20 utterances per language.
- * Arabic clips are the Emirati-dialect narration of the exact on-screen questions and choices; English clips are the approved recordings.
+ * No generated audio; approved story narrations are unchanged.
  */
 export type QuestionClip = [number, number];
 export const questionClipTimes: Record<string, {ar:QuestionClip[];en:QuestionClip[]}> = {
  "saqr-library": {
   "ar": [
    [
-    0.0,
-    2.64
+    0,
+    2.07
    ],
    [
-    3.24,
-    4.4
+    2.76,
+    3.51
    ],
    [
-    5.0,
-    6.08
+    4.16,
+    5.02
    ],
    [
-    6.68,
-    7.84
+    5.6,
+    6.38
    ],
    [
-    8.44,
-    10.96
+    7.4,
+    9.15
    ],
    [
-    11.56,
-    13.84
+    9.8,
+    11.68
    ],
    [
-    14.44,
-    16.44
+    12.29,
+    13.61
    ],
    [
-    17.04,
-    18.24
+    14.3,
+    15.47
    ],
    [
-    18.84,
-    21.88
+    16.56,
+    19.49
    ],
    [
-    22.48,
-    24.92
+    20.32,
+    22.02
    ],
    [
-    25.52,
-    28.12
+    22.64,
+    24.29
    ],
    [
-    28.72,
-    31.64
+    24.89,
+    26.96
    ],
    [
-    32.24,
-    35.24
+    27.85,
+    30.88
    ],
    [
-    35.84,
-    38.8
+    31.54,
+    34.73
    ],
    [
-    39.4,
-    42.24
+    35.29,
+    37.54
    ],
    [
-    42.84,
-    45.56
+    38.1,
+    40.46
    ],
    [
-    46.16,
-    48.68
+    41.44,
+    43.68
    ],
    [
-    49.28,
-    50.92
+    44.39,
+    45.76
    ],
    [
-    51.52,
-    53.12
+    46.32,
+    47.5
    ],
    [
-    53.72,
-    56.4
+    48,
+    49.8
    ]
   ],
   "en": [
@@ -256,84 +256,84 @@ export const questionClipTimes: Record<string, {ar:QuestionClip[];en:QuestionCli
   ],
   "ar": [
    [
-    0.0,
-    2.76
+    0,
+    2.09
    ],
    [
-    3.36,
-    5.08
+    2.71,
+    3.92
    ],
    [
-    5.68,
-    7.12
+    4.38,
+    5.5
    ],
    [
-    7.72,
-    8.48
+    5.92,
+    6.64
    ],
    [
-    9.08,
-    11.76
+    7.34,
+    9.08
    ],
    [
-    12.36,
-    13.44
+    9.47,
+    10.05
    ],
    [
-    14.04,
-    15.2
+    10.51,
+    11.27
    ],
    [
-    15.8,
-    17.2
+    11.69,
+    12.39
    ],
    [
-    17.8,
-    21.24
+    13.14,
+    16.24
    ],
    [
-    21.84,
-    24.52
+    16.68,
+    19.06
    ],
    [
-    25.12,
-    26.84
+    19.54,
+    20.86
    ],
    [
-    27.44,
-    29.6
+    21.3,
+    23.26
    ],
    [
-    30.2,
-    33.0
+    23.82,
+    26.64
    ],
    [
-    33.6,
-    35.76
+    27.02,
+    28.7
    ],
    [
-    36.36,
-    38.24
+    29.08,
+    30.71
    ],
    [
-    38.84,
-    40.88
+    31.04,
+    32.5
    ],
    [
-    41.48,
-    45.84
+    33.01,
+    36.96
    ],
    [
-    46.44,
-    51.68
+    37.44,
+    42.15
    ],
    [
-    52.28,
-    55.92
+    42.59,
+    45.65
    ],
    [
-    56.52,
-    59.24
+    46.01,
+    48.92
    ]
   ]
  },
@@ -422,168 +422,168 @@ export const questionClipTimes: Record<string, {ar:QuestionClip[];en:QuestionCli
   ],
   "ar": [
    [
-    0.0,
-    2.56
+    0.14,
+    2.24
    ],
    [
-    3.16,
-    4.68
+    2.87,
+    3.9
    ],
    [
-    5.28,
-    6.44
+    4.37,
+    5.24
    ],
    [
-    7.04,
-    9.36
+    5.68,
+    7.52
    ],
    [
-    9.96,
-    13.08
+    8.09,
+    10.36
    ],
    [
-    13.68,
-    15.48
+    10.8,
+    11.98
    ],
    [
-    16.08,
-    17.6
+    12.43,
+    13.37
    ],
    [
-    18.2,
-    19.64
+    13.81,
+    14.92
    ],
    [
-    20.24,
-    24.0
+    15.48,
+    19.36
    ],
    [
-    24.6,
-    27.0
+    19.82,
+    21.88
    ],
    [
-    27.6,
-    29.92
+    22.22,
+    24.03
    ],
    [
-    30.52,
-    33.0
+    24.32,
+    25.79
    ],
    [
-    33.6,
-    36.4
+    26.4,
+    29.27
    ],
    [
-    37.0,
-    40.6
+    29.64,
+    32.28
    ],
    [
-    41.2,
-    43.76
+    32.65,
+    34.61
    ],
    [
-    44.36,
-    46.32
+    34.88,
+    36.38
    ],
    [
-    46.92,
-    51.24
+    36.82,
+    40.48
    ],
    [
-    51.84,
-    55.36
+    40.86,
+    44.44
    ],
    [
-    55.96,
-    58.56
+    44.77,
+    47.37
    ],
    [
-    59.16,
-    61.72
+    47.72,
+    50.16
    ]
   ]
  },
  "friendly-ball": {
   "ar": [
    [
-    0.0,
-    2.4
+    0.12,
+    2.43
    ],
    [
-    3.0,
-    4.92
+    2.78,
+    3.88
    ],
    [
-    5.52,
-    6.04
+    4.37,
+    4.94
    ],
    [
-    6.64,
-    7.4
+    5.42,
+    6.08
    ],
    [
-    8.0,
-    10.72
+    7.34,
+    9.47
    ],
    [
-    11.32,
-    12.64
+    9.72,
+    10.9
    ],
    [
-    13.24,
-    13.88
+    11.34,
+    11.82
    ],
    [
-    14.48,
-    16.6
+    12.26,
+    14.19
    ],
    [
-    17.2,
-    21.08
+    15.11,
+    18.7
    ],
    [
-    21.68,
-    25.32
+    19.24,
+    22.19
    ],
    [
-    25.92,
-    28.68
+    22.55,
+    25
    ],
    [
-    29.28,
-    31.72
+    25.38,
+    27.2
    ],
    [
-    32.32,
-    35.36
+    28.22,
+    31.53
    ],
    [
-    35.96,
-    39.76
+    31.76,
+    35.42
    ],
    [
-    40.36,
-    43.96
+    35.76,
+    38.48
    ],
    [
-    44.56,
-    47.48
+    38.87,
+    41.04
    ],
    [
-    48.08,
-    50.28
+    41.98,
+    43.38
    ],
    [
-    50.88,
-    55.32
+    43.9,
+    47.52
    ],
    [
-    55.92,
-    58.88
+    47.89,
+    49.85
    ],
    [
-    59.48,
-    61.28
+    50.05,
+    51.45
    ]
   ],
   "en": [
@@ -754,84 +754,84 @@ export const questionClipTimes: Record<string, {ar:QuestionClip[];en:QuestionCli
   ],
   "ar": [
    [
-    0.0,
-    2.96
+    0,
+    2.6
    ],
    [
-    3.56,
-    4.92
+    3,
+    4.16
    ],
    [
-    5.52,
-    7.04
+    4.33,
+    5.4
    ],
    [
-    7.64,
-    8.84
+    5.62,
+    6.5
    ],
    [
-    9.44,
-    12.36
+    6.98,
+    9.63
    ],
    [
-    12.96,
-    14.44
+    10,
+    11.26
    ],
    [
-    15.04,
-    16.36
+    11.46,
+    12.28
    ],
    [
-    16.96,
-    18.16
+    12.47,
+    13.5
    ],
    [
-    18.76,
-    22.28
+    13.91,
+    16.74
    ],
    [
-    22.88,
-    24.64
+    17.15,
+    18.77
    ],
    [
-    25.24,
-    26.72
+    18.98,
+    20.13
    ],
    [
-    27.32,
-    29.16
+    20.33,
+    21.54
    ],
    [
-    29.76,
-    33.52
+    22.07,
+    25.32
    ],
    [
-    34.12,
-    38.04
+    25.69,
+    28.71
    ],
    [
-    38.64,
-    40.84
+    29.14,
+    30.93
    ],
    [
-    41.44,
-    43.72
+    31.28,
+    32.99
    ],
    [
-    44.32,
-    49.44
+    33.37,
+    38.63
    ],
    [
-    50.04,
-    55.24
+    38.98,
+    43.36
    ],
    [
-    55.84,
-    58.72
+    43.69,
+    46.12
    ],
    [
-    59.32,
-    62.96
+    46.42,
+    50.61
    ]
   ]
  },
@@ -920,112 +920,95 @@ export const questionClipTimes: Record<string, {ar:QuestionClip[];en:QuestionCli
   ],
   "ar": [
    [
-    0.0,
-    3.48
+    0,
+    2.98
    ],
    [
-    4.08,
-    6.52
+    3.66,
+    5.39
    ],
    [
-    7.12,
-    8.52
+    5.82,
+    6.54
    ],
    [
-    9.12,
-    10.92
+    6.94,
+    8.22
    ],
    [
-    11.52,
-    15.12
+    8.74,
+    13.08
    ],
    [
-    15.72,
-    18.72
+    13.54,
+    15.65
    ],
    [
-    19.32,
-    21.56
+    16.02,
+    17.16
    ],
    [
-    22.16,
-    24.08
+    17.38,
+    18.42
    ],
    [
-    24.68,
-    28.24
+    18.97,
+    22.07
    ],
    [
-    28.84,
-    31.28
+    22.48,
+    24
    ],
    [
-    31.88,
-    34.24
+    24.37,
+    25.8
    ],
    [
-    34.84,
+    26.04,
+    27.2
+   ],
+   [
+    27.67,
+    32.14
+   ],
+   [
+    32.59,
     36.52
    ],
    [
-    37.12,
-    41.92
+    36.89,
+    38.66
    ],
    [
-    42.52,
-    47.0
+    39.05,
+    40.67
    ],
    [
-    47.6,
-    49.96
+    41.04,
+    45.62
    ],
    [
-    50.56,
-    52.4
+    46.01,
+    50.01
    ],
    [
-    53.0,
-    57.68
+    50.42,
+    52.88
    ],
    [
-    58.28,
-    62.68
-   ],
-   [
-    63.28,
-    66.0
-   ],
-   [
-    66.6,
-    69.88
+    53.27,
+    56.18
    ]
   ]
  }
 };
 export const feedbackClipTimes: Record<'ar'|'en', {correct: QuestionClip; retry: QuestionClip}> = {
-  ar:{correct:[0.0,1.6],retry:[2.2,4.92]},
+  ar:{correct:[0,1.85],retry:[2.48,4.5]},
   en:{correct:[0,1.43],retry:[2.4,4.2]}
 };
-// Arabic question/feedback clips are the Emirati-dialect recordings matching
-// the on-screen questions and choices, hosted on the school Drive
-// (anyone-with-link reader) like the Arabic story narration.
-const emiratiQuestionDriveIds: Record<string, string> = {
- 'saqr-library': '1PppO6JstYWeVLII4Jpx7sAFXI5y0zhFm',
- 'little-tree': '1rdWEmZHM0qg-YOILBebPGlg6Avbhhb8h',
- 'school-morning': '1pK6Zr22B78t69nzbruEtN3Fm3Vv8BB9O',
- 'friendly-ball': '1sEP61hFh3dvT_dPuYEnT6pWXanGeR2B6',
- 'rainy-day': '1bURnOt1ptyDyLgvkbH6-_jkTsVW5e2sQ',
- 'my-small-project': '1gboqy1A4-VIC8GfND3F42VwlHZMQgNta',
-};
 export function questionRecordingUrl(storyId:string, language:'ar'|'en'):string {
- if (language === 'ar' && emiratiQuestionDriveIds[storyId]) {
-  return 'https://drive.google.com/uc?export=download&id=' + emiratiQuestionDriveIds[storyId];
- }
  return '/audio/saqr-reading/questions/' + encodeURIComponent(storyId) + '/' + language + '.mp3';
 }
 export function feedbackRecordingUrl(language:'ar'|'en'):string {
- if (language === 'ar') {
-  return 'https://drive.google.com/uc?export=download&id=1t7CUVAWUrheoiEIc2WsP7sWSflD5VS-u';
- }
  return '/audio/saqr-reading/feedback/' + language + '.mp3';
 }
