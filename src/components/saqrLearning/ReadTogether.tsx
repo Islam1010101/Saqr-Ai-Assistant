@@ -10,23 +10,21 @@ type ReadTogetherProps = { isAr: boolean; large: boolean; quiet: boolean; isAdmi
 const stories = learningStories;
 
 // Recording timings mark the silent gaps between the spoken title and ten sentences.
-// Arabic stories use the Emirati-dialect narration generated from the exact
-// on-screen sentences; English keeps its approved MP3 in /public. No device
-// voice is called by this activity. Review timings if media is replaced.
+// Every story is narrated from the approved MP3 in /public; no text-to-speech API
+// or device voice is called by this activity. Review timings if media is replaced.
 const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   "saqr-library": {
     "ar": [
-      3.15,
-      9.78,
-      16.81,
-      23.56,
-      30.19,
-      36.46,
-      42.73,
-      47.96,
-      53.75,
-      59.58,
-      65.08
+      2.154,
+      8.089,
+      14.674,
+      20.066,
+      26.031,
+      31.723,
+      37.459,
+      42.606,
+      48.09,
+      52.941
     ],
     "en": [
       2.205,
@@ -43,17 +41,16 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "little-tree": {
     "ar": [
-      2.87,
-      9.26,
-      15.77,
-      20.56,
-      25.63,
-      30.82,
-      36.69,
-      41.44,
-      46.15,
-      52.14,
-      58.16
+      2.019,
+      7.717,
+      12.137,
+      16.958,
+      22.09,
+      27.054,
+      32.701,
+      37.68,
+      42.348,
+      47.155
     ],
     "en": [
       1.717,
@@ -70,17 +67,16 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "school-morning": {
     "ar": [
-      3.11,
-      8.62,
-      13.73,
-      18.44,
-      22.07,
-      27.26,
-      31.09,
-      36.92,
-      41.51,
-      46.5,
-      52.2
+      2.637,
+      7.313,
+      11.843,
+      15.782,
+      19.799,
+      24.06,
+      28.094,
+      33.52,
+      38.137,
+      42.503
     ],
     "en": [
       2.063,
@@ -97,17 +93,16 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "friendly-ball": {
     "ar": [
-      3.55,
-      8.54,
-      12.45,
-      17.0,
-      22.23,
-      27.14,
-      32.01,
-      37.32,
-      41.99,
-      47.3,
-      53.44
+      2.891,
+      7.976,
+      12.259,
+      17.029,
+      22.196,
+      27.259,
+      32.123,
+      37.096,
+      42.122,
+      47.218
     ],
     "en": [
       2.573,
@@ -124,17 +119,16 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "rainy-day": {
     "ar": [
-      2.79,
-      9.1,
-      14.13,
-      19.0,
-      24.39,
-      30.86,
-      36.29,
-      41.68,
-      47.63,
-      53.66,
-      59.88
+      2.44,
+      8.23,
+      12.211,
+      17.455,
+      22.074,
+      27.198,
+      33.042,
+      38.378,
+      43.587,
+      48.933
     ],
     "en": [
       2.77,
@@ -151,17 +145,16 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
   },
   "my-small-project": {
     "ar": [
-      2.79,
-      8.82,
-      13.73,
-      19.64,
-      25.83,
-      31.1,
-      37.37,
-      41.84,
-      49.51,
-      54.7,
-      60.28
+      2.358,
+      7.23,
+      12.005,
+      17.686,
+      23.236,
+      27.999,
+      33.399,
+      38.409,
+      44.8,
+      50.438
     ],
     "en": [
       2.731,
@@ -177,22 +170,8 @@ const recordedCuts: Record<string, { ar: number[]; en: number[] }> = {
     ]
   }
 };
-// Arabic narration is the Emirati-dialect recording matching the on-screen
-// text word for word. It is hosted on the school Drive (anyone-with-link
-// reader, like the digital library book pages) because the repository
-// upload tooling cannot carry binary audio; English keeps its local file.
-const emiratiAudioDriveIds: Record<string, string> = {
-  'saqr-library': '1aXLmQ-gR0YPVYzRxqffJw8RnE58cZO6e',
-  'little-tree': '1cY3sgpCh6s_8KA0HMX_Rl-B6pQOfQv-9',
-  'school-morning': '1ieG5gk1heMib8MOahoAXFm8iVU9K89PN',
-  'friendly-ball': '1z4mc2ZaOy1dNMNjeoEsKAY5vS2MTtEru',
-  'rainy-day': '19tmq0I9vvkLAmf5GXoc_uCChghdpYAYs',
-  'my-small-project': '1Id544IslUkDgYEajrhSLRr4RrnPWTKKZ',
-};
 const recordedAudioUrl = (id: string, language: 'ar' | 'en') =>
-  language === 'ar' && emiratiAudioDriveIds[id]
-    ? 'https://drive.google.com/uc?export=download&id=' + emiratiAudioDriveIds[id]
-    : '/audio/saqr-reading/' + encodeURIComponent(id) + '/' + language + '.mp3';
+  '/audio/saqr-reading/' + encodeURIComponent(id) + '/' + language + '.mp3';
 
 export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) {
   const [story, setStory] = useState(0);

@@ -14,212 +14,212 @@ export type ReadingQuestionSupport = {
 export const questionSupport: Record<string, ReadingQuestionSupport> = {
   "saqr-library-1": {
     "evidenceLine": 0,
-    "hintAr": "فكر في المكان اللي تترتب فيه الكتب على الرفوف.",
+    "hintAr": "فكّر في المكان الذي تُرتّب فيه الكتب على الرفوف.",
     "hintEn": "Think of the place where books are kept on shelves.",
-    "explanationAr": "دخل صقر المكتبة، وهي المكان اللي بدت فيه أحداث القصة.",
+    "explanationAr": "دخل صقر إلى المكتبة؛ فهي المكان الذي بدأت فيه أحداث القصة.",
     "explanationEn": "Saqr entered the library, where the story began."
   },
   "saqr-library-2": {
     "evidenceLine": 2,
-    "hintAr": "تذكر نوع الحكاية اللي طلبها صقر من أمين المكتبة.",
+    "hintAr": "تذكّر نوع الحكاية التي طلبها صقر من أمين المكتبة.",
     "hintEn": "Remember the kind of story Saqr asked the librarian to find.",
-    "explanationAr": "طلب صقر قصة عن الربع ومساعدة غيره، مو عن موضوع ثاني.",
+    "explanationAr": "طلب صقر قصة عن الصداقة ومساعدة الآخرين، لا عن موضوع آخر.",
     "explanationEn": "Saqr specifically asked for a story about friendship and helping others."
   },
   "saqr-library-3": {
     "evidenceLine": 5,
-    "hintAr": "فكر: شو فايدة القراية بدون عجلة؟",
+    "hintAr": "فكّر: ما الفائدة من القراءة دون عجلة؟",
     "hintEn": "Think: why might someone read without rushing?",
-    "explanationAr": "قرا صقر شوي شوي لأنه كان يبغي يفهم كل جملة، مو بس يخلص الكتاب.",
+    "explanationAr": "قرأ صقر ببطء لأنه أراد فهم كل جملة، وليس مجرد الانتهاء من الكتاب.",
     "explanationEn": "Saqr read slowly to understand every sentence, not just to finish quickly."
   },
   "saqr-library-4": {
     "evidenceLine": 6,
-    "hintAr": "تذكر شو سوّى الولد لما ضاعت شنطة رفيجه.",
+    "hintAr": "تذكّر ماذا فعل الطفل عندما فقد صديقه حقيبته.",
     "hintEn": "Recall what the child did when a friend lost a school bag.",
-    "explanationAr": "كان تصرفه حلو لأنه ساعد رفيجه يلقى الشنطة الضايعة.",
+    "explanationAr": "كان التصرف لطيفًا لأنه ساعد صديقه على إيجاد الحقيبة المفقودة.",
     "explanationEn": "The action was kind because the child helped a friend find a lost bag."
   },
   "saqr-library-5": {
     "evidenceLine": 9,
-    "hintAr": "شو التصرف الحلو اللي عجب صقر وكان يبغي يسوي مثله؟",
+    "hintAr": "ما السلوك الجميل الذي أعجب صقر وأراد تقليده؟",
     "hintEn": "Which kind action did Saqr admire and want to copy?",
-    "explanationAr": "تبين القصة إن مساعدة غيرنا قيمة نقدر نسويها ويّا ربعنا.",
+    "explanationAr": "تُظهر القصة أن مساعدة الآخرين قيمة يمكننا تطبيقها مع أصدقائنا.",
     "explanationEn": "The story shows that helping others is a useful lesson we can practice."
   },
   "little-tree-1": {
     "evidenceLine": 0,
-    "hintAr": "شو أول شي حطته ليلى داخل التراب؟",
+    "hintAr": "ما أول شيء وضعته ليلى داخل التراب؟",
     "hintEn": "What did Layla first place in the soil?",
-    "explanationAr": "بدت ليلى بزراعة بذرة صغيرة في حديقة المدرسة.",
+    "explanationAr": "بدأت ليلى بزراعة بذرة صغيرة في حديقة المدرسة.",
     "explanationEn": "Layla began by planting a tiny seed in the school garden."
   },
   "little-tree-2": {
     "evidenceLine": 2,
-    "hintAr": "شو يابت ليلى في الكوب؟",
+    "hintAr": "ماذا أحضرت ليلى في الكوب؟",
     "hintEn": "What did Layla bring in the cup?",
-    "explanationAr": "سقت ليلى البذرة بالماي عشان تعتني فيها عقب ما زرعتها.",
+    "explanationAr": "سقت ليلى البذرة بالماء لتعتني بها بعد زراعتها.",
     "explanationEn": "Layla gave the seed water to care for it after planting."
   },
   "little-tree-3": {
     "evidenceLine": 4,
-    "hintAr": "شوف شو طلع فوق التراب عقب كم يوم.",
+    "hintAr": "لاحظ ما الذي ظهر فوق سطح التراب بعد عدة أيام.",
     "hintEn": "Notice what appeared above the soil after several days.",
-    "explanationAr": "طلوع الورقة الخضرا الصغيرة كان علامة إن البذرة بدت تكبر.",
+    "explanationAr": "ظهور الورقة الخضراء الصغيرة كان علامة على بدء نمو البذرة.",
     "explanationEn": "The small green leaf showed that the seed had started to grow."
   },
   "little-tree-4": {
     "evidenceLine": 6,
-    "hintAr": "شو تبغي النبتة خلال الأيام والأسابيع؟",
+    "hintAr": "ما الذي تحتاجه النبتة خلال الأيام والأسابيع؟",
     "hintEn": "What does a plant need over days and weeks?",
-    "explanationAr": "ظلت ليلى تسقي النبتة وتعتني فيها لأن النمو يبغي وقت وعناية.",
+    "explanationAr": "واصلت ليلى السقي والعناية لأن النمو يحتاج وقتًا ورعاية.",
     "explanationEn": "Layla kept watering and caring for the plant because growing takes time and care."
   },
   "little-tree-5": {
     "evidenceLine": 9,
-    "hintAr": "فكر في نتيجة العناية بالشجرة مع الوقت.",
+    "hintAr": "فكّر في نتيجة العناية بالشجرة مع مرور الوقت.",
     "hintEn": "Think about what happened after the tree received care over time.",
-    "explanationAr": "الصبر والعناية ساعدوا الشجرة تكبر، لين قدر طير يرتاح على غصنها.",
+    "explanationAr": "الصبر والرعاية ساعدا الشجرة على النمو، حتى استطاع طائر أن يستريح على غصنها.",
     "explanationEn": "Patience and care helped the tree grow until a bird could rest on a branch."
   },
   "school-morning-1": {
     "evidenceLine": 2,
-    "hintAr": "تذكر واحد من الأشياء اللي شافها سالم قبل ما يروح المدرسة.",
+    "hintAr": "تذكّر أحد الأشياء التي راجعها سالم قبل الذهاب للمدرسة.",
     "hintEn": "Remember an item Salem packed before school.",
-    "explanationAr": "حط سالم كتاب القراية في الشنطة ويّا دفتره وقلمه.",
+    "explanationAr": "وضع سالم كتاب القراءة في الحقيبة مع دفتره وقلمه.",
     "explanationEn": "Salem packed his reading book along with his notebook and pencil."
   },
   "school-morning-2": {
     "evidenceLine": 3,
-    "hintAr": "فكر شو سوّى سالم عشان يبدا يومه جاهز.",
+    "hintAr": "فكّر فيما فعله سالم ليبدأ يومه مستعدًا.",
     "hintEn": "Think about what Salem did to get ready for his day.",
-    "explanationAr": "تريق سالم وشرب الماي قبل ما يروح المدرسة.",
+    "explanationAr": "تناول سالم فطوره وشرب الماء قبل أن يذهب للمدرسة.",
     "explanationEn": "Salem ate breakfast and drank water before going to school."
   },
   "school-morning-3": {
     "evidenceLine": 5,
-    "hintAr": "شوف شلون جهز سالم مكانه لما دخل الفصل.",
+    "hintAr": "لاحظ كيف جهّز سالم مكانه عندما دخل الفصل.",
     "hintEn": "Notice how Salem prepared his space when he entered class.",
-    "explanationAr": "ترتيب الأدوات على الطاولة بيّن إن سالم جاهز يبدا ويتعلم.",
+    "explanationAr": "ترتيب الأدوات على الطاولة أظهر استعداد سالم للبدء والتعلّم.",
     "explanationEn": "Putting his supplies neatly on the desk showed that Salem was ready to learn."
   },
   "school-morning-4": {
     "evidenceLine": 7,
-    "hintAr": "شو يسوي الطالب لما يحتاج مساعدة المعلم؟",
+    "hintAr": "ماذا يفعل الطالب عندما يحتاج مساعدة المعلم؟",
     "hintEn": "What can a student do when they need the teacher's help?",
-    "explanationAr": "رفع سالم إيده وطلب المساعدة بهدوء بدال ما يوقف بدون ما يسأل.",
+    "explanationAr": "رفع سالم يده وطلب المساعدة بهدوء بدل أن يتوقف دون سؤال.",
     "explanationEn": "Salem raised his hand and asked for help calmly instead of giving up."
   },
   "school-morning-5": {
     "evidenceLine": 9,
-    "hintAr": "فكر شلون ساعد التنظيم سالم يخلص يومه.",
+    "hintAr": "تأمل كيف ساعد التنظيم سالم على إنهاء يومه.",
     "hintEn": "Think about how being organized helped Salem finish his day.",
-    "explanationAr": "حس سالم بالفخر لأنه خلص شغله بترتيب وهدوء.",
+    "explanationAr": "شعر سالم بالفخر لأنه أنجز أعماله بترتيب وهدوء.",
     "explanationEn": "Salem felt proud because he completed his work calmly and stayed organized."
   },
   "friendly-ball-1": {
     "evidenceLine": 0,
-    "hintAr": "شو الشي اللي يابه راشد للساحة؟",
+    "hintAr": "ما الشيء الذي حمله راشد إلى الساحة؟",
     "hintEn": "What did Rashid carry into the playground?",
-    "explanationAr": "يا راشد ساحة المدرسة وشايل كرة ملونة.",
+    "explanationAr": "جاء راشد إلى ساحة المدرسة حاملًا كرة ملونة.",
     "explanationEn": "Rashid arrived at the playground with a colorful ball."
   },
   "friendly-ball-2": {
     "evidenceLine": 1,
-    "hintAr": "منو كان واقف بروحه صوب الملعب؟",
+    "hintAr": "من كان واقفًا وحده قرب الملعب؟",
     "hintEn": "Who was standing alone near the field?",
-    "explanationAr": "شاف راشد طالب يديد واقف بروحه، فراح صوبه.",
+    "explanationAr": "لاحظ راشد طالبًا جديدًا يقف بمفرده، فاقترب منه.",
     "explanationEn": "Rashid noticed a new student standing alone and went over to him."
   },
   "friendly-ball-3": {
     "evidenceLine": 2,
-    "hintAr": "تذكر الكلمات الحلوة اللي قالها راشد للطالب اليديد.",
+    "hintAr": "تذكّر الكلمات الودودة التي قالها راشد للطالب الجديد.",
     "hintEn": "Recall the friendly words Rashid said to the new student.",
-    "explanationAr": "ابتسم الطالب لأن راشد دعاه يلعب ويّاهم، فحس إنه مرحب فيه.",
+    "explanationAr": "ابتسم الطالب لأن راشد دعاه للمشاركة في اللعب، فشعر بالترحيب.",
     "explanationEn": "The new student smiled because Rashid invited him to play and feel welcome."
   },
   "friendly-ball-4": {
     "evidenceLine": 4,
-    "hintAr": "شلون نخلي اللعب عادل لكل الأولاد؟",
+    "hintAr": "كيف نجعل اللعب منصفًا لجميع الأطفال؟",
     "hintEn": "How can children make a game fair for everyone?",
-    "explanationAr": "اللعب بالدور عطى كل ولد فرصة يشارك، بدال ما يبقى أحد برا اللعب.",
+    "explanationAr": "التناوب في اللعب أعطى كل طفل فرصة للمشاركة بدل استبعاد أحد.",
     "explanationEn": "Taking turns gave each child a chance to join instead of leaving someone out."
   },
   "friendly-ball-5": {
     "evidenceLine": 9,
-    "hintAr": "شلون حس الطالب لما دعاه راشد يلعب؟",
+    "hintAr": "كيف شعر الطالب عندما دعاه راشد إلى اللعب؟",
     "hintEn": "How did the new student feel after Rashid invited him to play?",
-    "explanationAr": "دعوة راشد الطيبة ساعدت الطالب اليديد يحس إنه مرحب فيه.",
+    "explanationAr": "دعوة راشد اللطيفة ساعدت الطالب الجديد على الشعور بأنه مرحّب به.",
     "explanationEn": "Rashid's kind invitation helped the new student feel welcome."
   },
   "rainy-day-1": {
     "evidenceLine": 0,
-    "hintAr": "شو نوّر غرفة صقر في الصباح؟",
+    "hintAr": "ما الذي أضاء غرفة صقر في الصباح؟",
     "hintEn": "What made Saqr's room bright in the morning?",
-    "explanationAr": "شاف صقر نور الشمس يدخل من دريشته لما قام.",
+    "explanationAr": "رأى صقر ضوء الشمس يدخل من نافذته عندما استيقظ.",
     "explanationEn": "Saqr saw sunlight coming through his window when he woke up."
   },
   "rainy-day-2": {
     "evidenceLine": 2,
-    "hintAr": "وين راح صقر عشان يلقى كتاب يشرح سؤاله؟",
+    "hintAr": "أين ذهب صقر ليجد كتابًا يشرح سؤاله؟",
     "hintEn": "Where did Saqr go to find a book that explained his question?",
-    "explanationAr": "راح صقر مكتبة المدرسة عشان يدور الجواب.",
+    "explanationAr": "اتجه صقر إلى مكتبة المدرسة ليبحث عن الإجابة.",
     "explanationEn": "Saqr went to the school library to look for an answer."
   },
   "rainy-day-3": {
     "evidenceLine": 4,
-    "hintAr": "فكر شو يصير لما تدور الأرض حول نفسها.",
+    "hintAr": "فكّر فيما يحدث عندما تدور الأرض حول محورها.",
     "hintEn": "Think about what happens as Earth turns on its axis.",
-    "explanationAr": "دوران الأرض حول نفسها يخلي الليل والنهار ييون واحد عقب الثاني.",
+    "explanationAr": "دوران الأرض حول نفسها يسبب تعاقب الليل والنهار.",
     "explanationEn": "Earth's rotation on its axis causes day and night."
   },
   "rainy-day-4": {
     "evidenceLine": 6,
-    "hintAr": "شلون يقدر الرسم يساعدنا نشرح فكرة علمية؟",
+    "hintAr": "كيف يمكن للرسم أن يساعدنا في شرح فكرة علمية؟",
     "hintEn": "How might a drawing help explain a science idea?",
-    "explanationAr": "استخدم صقر رسم الشمس والأرض وعقب شرح الصورة، فقرّب الفكرة لربعه.",
+    "explanationAr": "استخدم صقر رسم الشمس والأرض ثم شرح الصورة، فقرّب الفكرة لأصدقائه.",
     "explanationEn": "Saqr drew the Sun and Earth and explained the picture to help his friends understand."
   },
   "rainy-day-5": {
     "evidenceLine": 9,
-    "hintAr": "ليش نسأل أسئلة يديدة عقب ما نتعلم شي؟",
+    "hintAr": "لماذا نطرح أسئلة جديدة بعد أن نتعلم شيئًا؟",
     "hintEn": "Why might learning something lead us to ask more questions?",
-    "explanationAr": "فضول صقر وربعه شجعهم يكملون البحث ويتعلمون أشياء يديدة.",
+    "explanationAr": "فضول صقر وأصدقائه شجّعهم على مواصلة البحث وتعلّم أشياء جديدة.",
     "explanationEn": "Saqr and his friends were curious, so they wanted to keep exploring and learning."
   },
   "my-small-project-1": {
     "evidenceLine": 1,
-    "hintAr": "في أي جزء من المكتبة شاف صقر صورة السفينة الخشب؟",
+    "hintAr": "في أي جزء من المكتبة رأى صقر صورة القارب الخشبي؟",
     "hintEn": "Which part of the library had the picture of a wooden boat?",
-    "explanationAr": "شاف صقر صورة السفينة في جناح التراث بمكتبة المدرسة.",
+    "explanationAr": "رأى صقر صورة السفينة في جناح التراث بمكتبة المدرسة.",
     "explanationEn": "Saqr saw the wooden boat picture in the library's heritage corner."
   },
   "my-small-project-2": {
     "evidenceLine": 3,
-    "hintAr": "شو الشغل اللي كانوا يسوونه أهل البحر في الماضي؟",
+    "hintAr": "ما العمل الذي كان يقوم به أهل البحر في الماضي؟",
     "hintEn": "What jobs did people do at sea in the past?",
-    "explanationAr": "كان بعض أهل الإمارات يروحون البحر عشان يصيدون ويدورون اللؤلؤ.",
+    "explanationAr": "كان بعض أهل الإمارات يبحرون للصيد والبحث عن اللؤلؤ.",
     "explanationEn": "Some people in the UAE sailed to fish and search for pearls."
   },
   "my-small-project-3": {
     "evidenceLine": 5,
-    "hintAr": "تذكر شلون تعاملوا الغواصين ويّا الشغل الصعب ويّا بعض.",
+    "hintAr": "تذكّر كيف تعامل الغواصون مع العمل الصعب معًا.",
     "hintEn": "Remember how the divers approached difficult work together.",
-    "explanationAr": "بيّنت حكايات الغواصين الشجاعة والتعاون ومساعدتهم لبعضهم بعض.",
+    "explanationAr": "أظهرت حكايات الغواصين الشجاعة والتعاون ومساعدة بعضهم بعضًا.",
     "explanationEn": "The divers showed courage and teamwork by helping one another."
   },
   "my-small-project-4": {
     "evidenceLine": 7,
-    "hintAr": "شوف الكلمات الثلاث اللي كتبها صقر تحت رسمته.",
+    "hintAr": "تأمل الكلمات الثلاث التي كتبها صقر تحت رسمته.",
     "hintEn": "Think about the three words Saqr wrote under his drawing.",
-    "explanationAr": "كتب صقر شجاعة وتعاون وعزيمة لأنها قيم تعلمها من تراث الغوص.",
+    "explanationAr": "كتب صقر شجاعة وتعاونًا وعزيمة لأنها قيم تعلّمها من تراث الغوص.",
     "explanationEn": "Saqr wrote courage, teamwork, and determination because these were values he learned from pearl diving."
   },
   "my-small-project-5": {
     "evidenceLine": 9,
-    "hintAr": "شو نتعلم عن وطننا لما نقرا قصص أهل البحر؟",
+    "hintAr": "ماذا نتعلم عن وطننا عندما نقرأ قصص أهل البحر؟",
     "hintEn": "What can stories about people at sea teach us about our country?",
-    "explanationAr": "قراية التراث تعرفنا على حياة أهل الإمارات وشغلهم وقيمهم في الماضي.",
+    "explanationAr": "قراءة التراث تعرّفنا بحياة أهل الإمارات وعملهم وقيمهم في الماضي.",
     "explanationEn": "Reading about heritage helps us understand UAE people's past lives, work, and values."
   }
 };
