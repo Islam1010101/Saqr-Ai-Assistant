@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { learningStories } from '../../../supabase/functions/saqr-learning-narration/stories';
 import { learningQuestions, type StoryQuizQuestion } from '../../../supabase/functions/saqr-learning-narration/questions';
 import LearningPictureArt, { type LearningPicture } from './LearningPictureArt';
+import StorySceneArt from './StorySceneArt';
 import { questionSupport } from './readingQuestionSupport';
 import { questionClipTimes, questionRecordingUrl, feedbackClipTimes, feedbackRecordingUrl } from './recordedQuestionClips';
 
@@ -197,6 +198,17 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
   const quizAudioRef = useRef<HTMLAudioElement | null>(null);
   const feedbackAudioRef = useRef<HTMLAudioElement | null>(null);
   const [clueError, setClueError] = useState('');
+  // Scene preview only: browsing scenes never changes progress, checkpoints,
+  // permissions, or who can see the story.
+  const [previewLine, setPreviewLine] = useState<number | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   const [quizAudioError, setQuizAudioError] = useState('');
   const lines = isAr ? stories[story].ar : stories[story].en;
   const language = isAr ? 'ar' : 'en';
@@ -216,6 +228,9 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
   const correct = !!question && choice === question.correctIndex;
   const coverPictures: LearningPicture[] = ['book', 'tree', 'desk', 'ball', 'sun', 'book'];
   const cover = coverPictures[story] || 'book';
+  const displayLine = Math.max(0, Math.min(
+    previewLine ?? (currentLine >= 0 ? currentLine : nextIndex), lines.length - 1));
+  const sceneAnimate = !quiet && !reducedMotion;
 
   const stopClue = useCallback(() => {
     const audio = clueAudioRef.current;
@@ -320,6 +335,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     setChoice(null);
     setNextIndex(0);
     setFinished(false);
+    setPreviewLine(null);
     setFullStory(false);
     setError('');
     setClueError('');
@@ -483,6 +499,41 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     audio.load();
   };
 
+  // Replay one sentence from the approved recording without touching
+  // progress or checkpoints.
+  const replayLine = (index: number) => {
+    stopQuizAudio();
+    stopFeedbackAudio();
+    stopClue();
+    setClueError('');
+    const cuts = recordedCuts[stories[story].id][language];
+    const line = Math.max(0, Math.min(index, cuts.length - 1));
+    const audio = new Audio(recordedAudioUrl(stories[story].id, language));
+    clueAudioRef.current = audio;
+    audio.preload = 'auto';
+    audio.playbackRate = rate;
+    audio.onloadedmetadata = () => {
+      if (clueAudioRef.current !== audio) return;
+      audio.currentTime = Math.min(cuts[line], Math.max(0, audio.duration - 0.1));
+      const finish = cuts[line + 1];
+      audio.ontimeupdate = () => {
+        if (finish !== undefined && audio.currentTime >= finish - 0.07) stopClue();
+      };
+      audio.onended = stopClue;
+      void audio.play().catch(() => {
+        stopClue();
+        setError(isAr ? 'تعذر تشغيل الجملة. يمكنك قراءتها في النص.' :
+          'Could not play the sentence. You can read it in the text.');
+      });
+    };
+    audio.onerror = () => {
+      stopClue();
+      setError(isAr ? 'تعذر تحميل التسجيل. يمكنك قراءة الجملة في النص.' :
+        'Could not load the recording. You can read the sentence in the text.');
+    };
+    audio.load();
+  };
+
   const play = (startAt = 0) => {
     stopQuizAudio();
     stopFeedbackAudio();
@@ -509,6 +560,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     }
     setError('');
     setFinished(false);
+    setPreviewLine(null);
     const id = ++sessionRef.current;
     const audio = canReuse ? audioRef.current! : new Audio(url);
     audio.preload = 'auto';
@@ -679,27 +731,52 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
         <div className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-sky-500 transition-[width] duration-300"
           style={{ width: (Math.min(nextIndex, lines.length) / lines.length * 100) + '%' }} />
       </div>
-      <article className="rounded-[1.9rem] border-2 border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-950 p-5 sm:p-7 space-y-4">
-        <div className="flex items-center gap-4">
-          <span className="h-24 w-28 sm:h-28 sm:w-36 shrink-0 overflow-hidden rounded-2xl border border-sky-100 dark:border-sky-900">
-            <LearningPictureArt kind={cover} label={isAr ? stories[story].titleAr : stories[story].titleEn} />
-          </span>
-          <div className="min-w-0">
-            <p className="text-xs font-black tracking-wide text-emerald-700 dark:text-emerald-300">
-              {isAr ? 'حكاية مع صقر' : 'STORY WITH SAQR'}
-            </p>
-            <p className="mt-2 text-base sm:text-lg font-black leading-relaxed">{isAr ? stories[story].titleAr : stories[story].titleEn}</p>
-            <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              {isAr ? 'جملة واحدة في كل مرة' : 'One sentence at a time'}
+      <article className="rounded-[1.9rem] border-2 border-sky-200 dark:border-sky-800 bg-white dark:bg-slate-950 p-4 sm:p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-black tracking-wide text-emerald-700 dark:text-emerald-300">
+            {isAr ? 'حكاية مرسومة مع صقر' : 'AN ANIMATED STORY WITH SAQR'}
+          </p>
+          <p className="rounded-full bg-sky-100 dark:bg-sky-950/50 px-3 py-1.5 text-sm font-black text-sky-900 dark:text-sky-100">
+            {isAr ? 'مشهد ' : 'Scene '}{displayLine + 1} / {lines.length}
+          </p>
+        </div>
+        {!finished && <>
+          <div className="overflow-hidden rounded-[1.4rem] border border-sky-100 dark:border-sky-900">
+            <StorySceneArt storyId={stories[story].id} lineIndex={displayLine}
+              animate={sceneAnimate} speaking={state === 'playing' && previewLine === null}
+              mascotLabel={isAr ? 'صقر يروي القصة' : 'Saqr narrating the story'}
+              label={(isAr ? 'مشهد مرسوم من القصة: ' : 'Drawn story scene: ') + lines[displayLine]} />
+          </div>
+          <div aria-live="polite" className="rounded-[1.4rem] border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/20 p-5 sm:p-6 min-h-28 flex items-center">
+            <p className={'font-black text-slate-900 dark:text-slate-100 ' +
+              (large ? 'text-2xl sm:text-3xl leading-[2]' : 'text-xl sm:text-2xl leading-[1.9]')}>
+              {lines[displayLine]}
             </p>
           </div>
-        </div>
-        {!finished && <div aria-live="polite" className="rounded-[1.4rem] border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/20 p-5 sm:p-6 min-h-32 flex items-center">
-          <p className={'font-black text-slate-900 dark:text-slate-100 ' +
-            (large ? 'text-2xl sm:text-3xl leading-[2]' : 'text-xl sm:text-2xl leading-[1.9]')}>
-            {lines[Math.max(0, Math.min(currentLine >= 0 ? currentLine : nextIndex, lines.length - 1))]}
-          </p>
-        </div>}
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3" role="group"
+            aria-label={isAr ? 'التحكم في مشاهد القصة' : 'Story scene controls'}>
+            <button type="button" disabled={displayLine <= 0}
+              onClick={() => setPreviewLine(Math.max(0, displayLine - 1))}
+              className="min-h-14 flex-1 sm:flex-none rounded-2xl border-2 border-sky-300 dark:border-sky-700 bg-white dark:bg-slate-800 px-5 py-3 text-base font-black text-sky-900 dark:text-sky-100 disabled:opacity-40 focus-visible:outline-4 focus-visible:outline-sky-400">
+              {isAr ? '➡ المشهد السابق' : '⬅ Previous scene'}
+            </button>
+            <button type="button" onClick={() => replayLine(displayLine)}
+              className="min-h-14 flex-1 sm:flex-none rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 px-5 py-3 text-base font-black text-emerald-900 dark:text-emerald-100 focus-visible:outline-4 focus-visible:outline-sky-400">
+              {isAr ? '🔊 اسمع الجملة' : '🔊 Hear the sentence'}
+            </button>
+            <button type="button" disabled={displayLine >= lines.length - 1}
+              onClick={() => setPreviewLine(Math.min(lines.length - 1, displayLine + 1))}
+              className="min-h-14 flex-1 sm:flex-none rounded-2xl border-2 border-sky-300 dark:border-sky-700 bg-white dark:bg-slate-800 px-5 py-3 text-base font-black text-sky-900 dark:text-sky-100 disabled:opacity-40 focus-visible:outline-4 focus-visible:outline-sky-400">
+              {isAr ? 'المشهد التالي ⬅' : 'Next scene ➡'}
+            </button>
+          </div>
+          {previewLine !== null && previewLine !== nextIndex && (
+            <p className="text-sm font-bold text-slate-600 dark:text-slate-300">
+              {isAr ? 'أنت تتفرج على مشهد. اضغط «استمع إلى التسجيل المعتمد» لتكمل القصة من مكانك.' :
+                'You are previewing a scene. Tap “Listen to the recorded story” to continue from your place.'}
+            </p>
+          )}
+        </>}
         <button type="button" onClick={() => setFullStory(value => !value)} aria-expanded={fullStory}
           className="min-h-11 rounded-xl border-2 border-slate-200 dark:border-slate-700 px-4 py-2.5 font-black text-sm text-emerald-800 dark:text-emerald-200 focus-visible:outline-4 focus-visible:outline-sky-400">
           {fullStory ? (isAr ? 'إخفاء النص الكامل' : 'Hide full story') : (isAr ? 'عرض القصة كاملة' : 'Read the whole story')}
@@ -829,6 +906,12 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
             {isAr ? 'اقرأ جملة بنفسي' : 'Read one sentence myself'}
           </button>
         </>}
+        {!question && !finished && (nextIndex > 0 || previewLine !== null) && (
+          <button type="button" onClick={resetProgress}
+            className="min-h-14 rounded-2xl border-2 border-amber-400 bg-amber-50 dark:bg-amber-950/30 px-5 py-3 text-base font-black text-amber-900 dark:text-amber-100 focus-visible:outline-4 focus-visible:outline-sky-400">
+            {isAr ? '↺ من الأول' : '↺ Start over'}
+          </button>
+        )}
         {state !== 'idle' && <>
           <button type="button" onClick={togglePause} className="min-h-12 rounded-xl border-2 border-emerald-400 px-4 py-3 font-black text-emerald-900 dark:text-emerald-100 focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2">
             {state === 'paused' ? (isAr ? 'متابعة' : 'Resume') : (isAr ? 'إيقاف مؤقت' : 'Pause')}
