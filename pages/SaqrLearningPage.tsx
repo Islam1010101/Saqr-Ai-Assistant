@@ -16,23 +16,25 @@ type Feature = {
   color: string;
   baseColor: string;
   border: string;
+  groupAr: string;
+  groupEn: string;
 };
 
 const features: Feature[] = [
   {
     key: 'read_together', ar: 'اقرأ معي', en: 'Read with me',
     hintAr: 'اسمع صقر وجاوب على أسئلة القصة', hintEn: 'Listen and answer little story questions',
-    color: 'from-[#0E5D88] to-[#126E98]', baseColor: 'bg-sky-50 dark:bg-sky-950/30', border: 'border-[#176C9B]'
+    color: 'from-[#0E5D88] to-[#126E98]', baseColor: 'bg-sky-50 dark:bg-sky-950/30', border: 'border-[#176C9B]', groupAr: 'أقرأ وأستمع', groupEn: 'Read and listen'
   },
   {
     key: 'picture_guidance', ar: 'تعلم بالصور', en: 'Learn with pictures',
     hintAr: 'اكتشف الصور وأجب عن الأسئلة', hintEn: 'Explore illustrated picture questions',
-    color: 'from-[#56318A] to-[#7441A5]', baseColor: 'bg-violet-50 dark:bg-violet-950/30', border: 'border-[#6A389D]'
+    color: 'from-[#56318A] to-[#7441A5]', baseColor: 'bg-violet-50 dark:bg-violet-950/30', border: 'border-[#6A389D]', groupAr: 'أتعلم بالصور', groupEn: 'Learn with pictures'
   },
   {
     key: 'focus_steps', ar: 'مهمة خطوة بخطوة', en: 'Step by step',
     hintAr: 'أنجز مهام صغيرة على راحتك', hintEn: 'Complete small tasks at your own pace',
-    color: 'from-[#7A4600] to-[#965C07]', baseColor: 'bg-amber-50 dark:bg-amber-950/30', border: 'border-[#AE6613]'
+    color: 'from-[#7A4600] to-[#965C07]', baseColor: 'bg-amber-50 dark:bg-amber-950/30', border: 'border-[#AE6613]', groupAr: 'أنجز خطوة خطوة', groupEn: 'Do one step at a time'
   }
 ];
 
@@ -76,6 +78,8 @@ export default function SaqrLearningPage() {
   const [active, setActive] = useState<FeatureName | null>(null);
   const { quiet } = useSaqrAccessibilityDisplay();
   const activityRef = useRef<HTMLElement>(null);
+  const activityHeadingRef = useRef<HTMLHeadingElement>(null);
+  const optionRefs = useRef<Partial<Record<FeatureName, HTMLButtonElement | null>>>({});
 
   useEffect(() => {
     let mounted = true;
@@ -94,6 +98,16 @@ export default function SaqrLearningPage() {
     window.requestAnimationFrame(() => {
       const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches || quiet ? 'auto' : 'smooth';
       activityRef.current?.scrollIntoView({ behavior, block: 'start' });
+      // Move keyboard/screen-reader focus to the opened activity heading so
+      // the reading order follows what just appeared on screen.
+      activityHeadingRef.current?.focus({ preventScroll: true });
+    });
+  };
+  const closeActivity = () => {
+    const previous = active;
+    setActive(null);
+    window.requestAnimationFrame(() => {
+      if (previous) optionRefs.current[previous]?.focus({ preventScroll: false });
     });
   };
   const current = features.find(item => item.key === active);
@@ -102,8 +116,11 @@ export default function SaqrLearningPage() {
     (quiet ? 'saqr-learning-page--calm ' : '') +
     (status === 'allowed' && !active ? 'saqr-learning-page--overview' : '')}>
     <main className="saqr-learning-main relative mx-auto max-w-[1220px] space-y-6 md:space-y-9">
-      <div className="saqr-learning-topbar flex flex-wrap items-center justify-between gap-3 px-1">
-        <Link to="/home" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-slate-900 px-4 py-2.5 text-base font-black text-emerald-800 dark:text-emerald-200 shadow-sm hover:border-emerald-400 transition-colors">
+      <a href="#saqr-learning-activities" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:rounded-xl focus:bg-emerald-800 focus:px-5 focus:py-3 focus:font-black focus:text-white">
+        {isAr ? 'تخطَّ إلى الأنشطة' : 'Skip to activities'}
+      </a>
+      <nav aria-label={isAr ? 'التنقل في صفحة صقر يساعدني' : 'Saqr Helps Me navigation'} className="saqr-learning-topbar flex flex-wrap items-center justify-between gap-3 px-1">
+        <Link to="/home" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-slate-900 px-4 py-2.5 text-base font-black text-emerald-800 dark:text-emerald-200 shadow-sm hover:border-emerald-400 transition-colors focus-visible:outline-4 focus-visible:outline-sky-500 focus-visible:outline-offset-2">
           <svg aria-hidden="true" viewBox="0 0 24 24" className={'w-5 h-5 ' + (isAr ? 'rotate-180' : '')} fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M19 12H5m7-7-7 7 7 7" /></svg>
           {isAr ? 'العودة للرئيسية' : 'Back to home'}
         </Link>
@@ -111,7 +128,7 @@ export default function SaqrLearningPage() {
           <img loading="lazy" decoding="async" src="/school-logo.png" alt="" className="h-9 w-9 object-contain" />
           {isAr ? 'مكتبة صقر الإمارات' : 'EFIPS Library'}
         </div>
-      </div>
+      </nav>
 
       {status === 'loading' && <div role="status" className="py-20 text-center font-black text-emerald-800 dark:text-emerald-200">
         {isAr ? 'جارٍ التحقق من حسابك المدرسي...' : 'Checking school access...'}
@@ -119,7 +136,7 @@ export default function SaqrLearningPage() {
       {status === 'error' && <div role="alert" className="rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-slate-900 p-8 text-center font-bold text-amber-900 dark:text-amber-200">
         {isAr ? 'تعذر التحقق الآن. أعد المحاولة أو ارجع للرئيسية.' : 'Access verification is temporarily unavailable.'}
       </div>}
-      {status === 'denied' && <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-8 text-center font-bold">
+      {status === 'denied' && <div role="status" className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-8 text-center font-bold">
         {isAr ? 'هذه المساحة غير متاحة لهذا الحساب.' : 'This learning space is not available for this account.'}
       </div>}
 
@@ -141,9 +158,13 @@ export default function SaqrLearningPage() {
               </p>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-[1.5]">{isAr ? 'صقر يساعدني' : 'Saqr Helps Me'}</h1>
               <p className="max-w-xl text-base sm:text-lg lg:text-xl leading-[1.9] font-semibold text-emerald-50/95">
-                {isAr ? 'أهلًا بك في عالم صقر! اسمع القصص، اختار الصور، وخد وقتك في كل مغامرة.' :
-                  'Welcome to Saqr’s world! Listen to stories, choose pictures, and enjoy every little adventure.'}
+                {isAr ? 'اختر نشاطًا واحدًا. خذ وقتك. لا يوجد مؤقت.' :
+                  'Choose one activity. Take your time. There is no timer.'}
               </p>
+              <ol className="flex flex-wrap gap-2 text-sm sm:text-base font-black" aria-label={isAr ? 'كيف تبدأ في ثلاث خطوات' : 'How to start in three steps'}>
+                {(isAr ? ['١. اختر نشاطًا', '٢. العب أو اقرأ', '٣. خذ استراحة متى شئت'] : ['1. Choose an activity', '2. Play or read', '3. Rest whenever you like']).map(step =>
+                  <li key={step} className="rounded-full border border-white/40 bg-white/15 px-4 py-2 text-white">{step}</li>)}
+              </ol>
             </div>
             <div className="saqr-learning-art relative mx-auto w-full max-w-[310px] sm:max-w-[390px] h-[220px] sm:h-[320px] lg:h-[370px] flex items-end justify-center">
               <span aria-hidden="true" className="saqr-learning-decoration saqr-learning-aura absolute bottom-4 h-[75%] w-[78%] rounded-full bg-gradient-to-br from-emerald-300/35 via-sky-300/20 to-amber-300/20 blur-[45px]" />
@@ -156,7 +177,7 @@ export default function SaqrLearningPage() {
           </div>
         </header>
 
-        <section aria-labelledby="saqr-learning-tools" className="saqr-learning-tools space-y-5">
+        <section id="saqr-learning-activities" aria-labelledby="saqr-learning-tools" className="saqr-learning-tools scroll-mt-24 space-y-5">
           <div className="saqr-learning-tools-header flex flex-wrap gap-3 items-end justify-between px-1">
             <div>
               <p className="text-sm font-black tracking-wide text-emerald-700 dark:text-emerald-400">{isAr ? 'رحلتك مع صقر' : 'YOUR LEARNING JOURNEY'}</p>
@@ -164,20 +185,28 @@ export default function SaqrLearningPage() {
               <p className="mt-1 text-base leading-7 text-slate-700 dark:text-slate-200 font-semibold">{isAr ? 'اختر نشاطًا ثم ابدأ باللعب أو القراءة.' : 'Choose an activity and start reading or playing.'}</p>
             </div>
           </div>
-          <div className="saqr-learning-tools-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            {features.filter(x => settings[x.key]).map((item, index) => <button key={item.key} type="button"
+          <ul className="saqr-learning-tools-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 list-none p-0 m-0">
+            {features.filter(x => settings[x.key]).map((item, index) => <li key={item.key} className="contents"><button type="button"
+              ref={el => { optionRefs.current[item.key] = el; }}
               onClick={() => selectActivity(item.key)} aria-pressed={active === item.key}
+              aria-label={(isAr ? item.ar : item.en) + ' — ' + (isAr ? item.hintAr : item.hintEn)}
               className={'saqr-learning-option group relative isolate flex flex-col items-start min-h-[200px] sm:min-h-[240px] overflow-hidden rounded-[1.8rem] border-b-[7px] p-5 sm:p-6 text-start shadow-lg transition-[transform,box-shadow] duration-300 focus-visible:outline-4 focus-visible:outline-sky-400 bg-gradient-to-br ' +
                 item.color + ' ' + item.border + (active === item.key ? ' ring-4 ring-amber-300 dark:ring-amber-600' : '')}>
               <span aria-hidden="true" className="saqr-learning-decoration absolute -end-8 -top-8 h-36 w-36 rounded-full border-[22px] border-white/10" />
               <span className="relative grid place-items-center h-16 w-16 rounded-2xl bg-white/20 border border-white/30 text-white shadow-sm group-hover:rotate-3 transition-transform">
                 <ActivityIcon kind={item.key} />
               </span>
+              <span className="relative mt-4 inline-flex self-start rounded-full bg-white/20 border border-white/40 px-3 py-1 text-sm font-black text-white">{isAr ? item.groupAr : item.groupEn}</span>
               <span className="relative mt-auto pt-6 block font-black text-white text-2xl leading-snug">{isAr ? item.ar : item.en}</span>
               <span className="relative mt-2 text-base sm:text-lg font-semibold text-white leading-7">{isAr ? item.hintAr : item.hintEn}</span>
-              <span aria-hidden="true" className="absolute end-4 bottom-3 text-white/80 text-lg">{String(index + 1).padStart(2, '0')}</span>
-            </button>)}
-          </div>
+              <span className="relative mt-4 inline-flex items-center gap-2 self-start rounded-xl bg-white px-4 py-2.5 text-base font-black text-slate-900">
+                {active === item.key
+                  ? <><span aria-hidden="true">✓</span>{isAr ? 'النشاط الحالي' : 'Current activity'}</>
+                  : <><span aria-hidden="true">▶</span>{isAr ? 'ابدأ النشاط' : 'Start activity'}</>}
+              </span>
+              <span aria-hidden="true" className="absolute end-4 top-4 text-white/80 text-lg font-black">{String(index + 1).padStart(2, '0')}</span>
+            </button></li>)}
+          </ul>
         </section>
 
         {current && settings[current.key] && <section ref={activityRef} aria-labelledby="saqr-learning-current"
@@ -187,11 +216,11 @@ export default function SaqrLearningPage() {
               <span className="grid place-items-center rounded-xl bg-emerald-700 text-white p-2.5"><ActivityIcon kind={current.key} className="h-7 w-7" /></span>
               <div>
                 <p className="text-xs font-bold text-emerald-700 dark:text-emerald-300">{isAr ? 'نشاطي الآن' : 'MY ACTIVITY'}</p>
-                <h2 id="saqr-learning-current" className="text-xl sm:text-2xl font-black">{isAr ? current.ar : current.en}</h2>
+                <h2 id="saqr-learning-current" ref={activityHeadingRef} tabIndex={-1} className="text-xl sm:text-2xl font-black focus-visible:outline-4 focus-visible:outline-sky-500 focus-visible:outline-offset-4 rounded-lg">{isAr ? current.ar : current.en}</h2>
               </div>
             </div>
-            <button type="button" onClick={() => setActive(null)}
-              className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 min-h-11 font-black text-sm hover:border-emerald-400 focus-visible:outline-4 focus-visible:outline-sky-400">
+            <button type="button" onClick={closeActivity}
+              className="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-5 py-3 min-h-12 font-black text-base hover:border-emerald-400 focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2">
               {isAr ? 'إغلاق النشاط' : 'Close activity'}
             </button>
           </div>
@@ -200,9 +229,10 @@ export default function SaqrLearningPage() {
           {current.key === 'focus_steps' && <StepByStep isAr={isAr} large={true} />}
         </section>}
 
-        <div className="saqr-learning-footnote rounded-[1.6rem] border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/20 p-5 sm:p-6 flex flex-wrap justify-between items-center gap-3">
-          <Link to="/home" className="rounded-xl bg-emerald-800 text-white px-5 py-3 font-black text-base hover:bg-emerald-900">{isAr ? 'العودة للمكتبة' : 'Back to library'}</Link>
-        </div>
+        <nav aria-label={isAr ? 'إنهاء النشاط والعودة' : 'Finish and go back'} className="saqr-learning-footnote rounded-[1.6rem] border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/20 p-5 sm:p-6 flex flex-wrap justify-between items-center gap-3">
+          <p className="text-base font-bold leading-8 text-slate-800 dark:text-slate-100">{isAr ? 'انتهيت؟ يمكنك العودة للمكتبة في أي وقت.' : 'Finished? You can go back to the library any time.'}</p>
+          <Link to="/home" className="inline-flex min-h-12 items-center rounded-xl bg-emerald-800 text-white px-6 py-3 font-black text-base hover:bg-emerald-900 focus-visible:outline-4 focus-visible:outline-sky-500 focus-visible:outline-offset-2">{isAr ? 'العودة للمكتبة' : 'Back to library'}</Link>
+        </nav>
       </>}
     </main>
     <style>{String.raw`
@@ -223,92 +253,6 @@ export default function SaqrLearningPage() {
       .saqr-learning-option:focus-visible {outline:4px solid #0EA5E9;outline-offset:3px}
       .saqr-learning-option [class*="text-white"] {text-shadow:0 1px 1px rgba(0,0,0,.15)}
       .saqr-learning-hero .saqr-learning-greeting {color:#FEF3C7}
-      @media (min-width:1024px) and (min-height:690px) {
-        /* Only the activity overview is fitted to one desktop screen.
-           Selected educational activities retain natural document scrolling. */
-        .saqr-learning-page--overview {
-          box-sizing:border-box;
-          height:calc(100dvh - 96px)!important;
-          min-height:0!important;
-          padding:8px 20px 10px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-main {
-          height:100%;max-width:1280px;display:flex;flex-direction:column;
-          justify-content:space-between;gap:7px;
-        }
-        .saqr-learning-page--overview .saqr-learning-main > * + * {margin-top:0!important}
-        .saqr-learning-page--overview .saqr-learning-topbar {flex:0 0 auto;min-height:40px}
-        .saqr-learning-page--overview .saqr-learning-hero {
-          flex:0 0 auto;min-height:0!important;padding:12px 22px!important;
-          border-radius:25px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-hero > .relative.grid {gap:10px}
-        .saqr-learning-page--overview .saqr-learning-hero .space-y-3 > * + * {margin-top:5px!important}
-        .saqr-learning-page--overview .saqr-learning-hero .saqr-learning-greeting {
-          font-size:clamp(24px,2.3vw,30px)!important;line-height:1.3!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-hero h1 {
-          font-size:clamp(30px,3vw,38px)!important;line-height:1.25!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-hero p.max-w-xl {
-          font-size:16px!important;line-height:1.5!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-hero .flex.flex-wrap span {
-          font-size:13px!important;padding:5px 9px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-art {
-          height:clamp(155px,20dvh,218px)!important;
-          max-width:260px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-tools {
-          flex:0 0 auto;margin:0!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-tools > * + * {margin-top:8px!important}
-        .saqr-learning-page--overview .saqr-learning-tools-header h2 {
-          font-size:clamp(23px,2.1vw,28px)!important;line-height:1.35!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-tools-header p {
-          margin-top:2px!important;line-height:1.35!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-tools-grid {
-          grid-template-columns:repeat(3,minmax(0,1fr));gap:9px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-option {
-          min-height:146px!important;padding:10px 15px!important;border-bottom-width:5px!important;
-          border-radius:19px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-option .relative.grid {
-          width:43px!important;height:43px!important;border-radius:12px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-option .relative.grid svg {
-          width:29px!important;height:29px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-option span.font-black {
-          font-size:clamp(20px,1.8vw,24px)!important;line-height:1.25!important;
-          padding-top:7px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-option span.font-semibold {
-          font-size:16px!important;line-height:1.35!important;margin-top:3px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-footnote {
-          flex:0 0 auto;padding:7px 14px!important;border-radius:15px!important;gap:8px!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-footnote p {
-          font-size:15px!important;line-height:1.45!important;
-        }
-        .saqr-learning-page--overview .saqr-learning-footnote a {
-          padding:8px 13px!important;font-size:15px!important;
-        }
-      }
-      /* In compact laptop heights the duplicate explanatory footnote (and its
-         duplicate Back link) is shown after choosing an activity, not on the overview. */
-      @media (min-width:1024px) and (min-height:690px) and (max-height:800px) {
-        .saqr-learning-page--overview .saqr-learning-footnote {display:none!important}
-        .saqr-learning-page--overview .saqr-learning-hero {padding-block:9px!important}
-        .saqr-learning-page--overview .saqr-learning-art {height:clamp(142px,19dvh,175px)!important}
-        .saqr-learning-page--overview .saqr-learning-option {min-height:140px!important}
-        .saqr-learning-page--overview .saqr-learning-tools > * + * {margin-top:6px!important}
-      }
       /* Short and zoomed viewports scroll naturally so content is never hidden. */
       @media (hover:hover) and (pointer:fine) {
         .saqr-learning-option:hover { transform:translateY(-8px) scale(1.012);box-shadow:0 21px 32px rgba(8,69,62,.23) }
