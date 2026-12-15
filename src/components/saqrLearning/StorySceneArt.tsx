@@ -457,11 +457,40 @@ const sceneCss = `
 .saqr-scene-animated .saqr-page { animation: saqrPage 3.2s ease-in-out infinite; }
 .saqr-scene-animated .saqr-sunpulse { animation: saqrHeartbeat 4s ease-in-out infinite; transform-origin: 52px 44px; }
 .saqr-scene-in { animation: saqrSceneIn .55s ease-out; }
-@keyframes saqrMascotIdle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes saqrMascotSpeaking { 0%,100% { transform: translateY(0) rotate(0deg); } 30% { transform: translateY(-7px) rotate(-1.2deg); } 60% { transform: translateY(-2px) rotate(1.2deg); } }
-@keyframes saqrVoiceBar { 0%,100% { transform: scaleY(.45); } 50% { transform: scaleY(1.25); } }
-.saqr-scene-animated .saqr-mascot-idle { animation: saqrMascotIdle 3.2s ease-in-out infinite; }
-.saqr-scene-animated .saqr-mascot-speaking { animation: saqrMascotSpeaking 1.15s ease-in-out infinite; }
+/* Saqr himself must clearly move: big narrator gestures, not a subtle drift.
+   Layered: wrapper sways side to side, image nods/bounces/breathes,
+   a pointing hand and mood badge react to the scene. All off when calm. */
+@keyframes saqrMascotIdle {
+  0%,100% { transform: translateY(0) rotate(-1.6deg) scale(1); }
+  25% { transform: translateY(-12px) rotate(1.4deg) scale(1.025); }
+  50% { transform: translateY(-4px) rotate(-.6deg) scale(1.01); }
+  75% { transform: translateY(-14px) rotate(1.8deg) scale(1.03); }
+}
+@keyframes saqrMascotSpeaking {
+  0%,100% { transform: translateY(0) rotate(-2.4deg) scale(1); }
+  20% { transform: translateY(-16px) rotate(2deg) scale(1.045); }
+  40% { transform: translateY(-5px) rotate(-1.4deg) scale(1.02); }
+  60% { transform: translateY(-18px) rotate(2.6deg) scale(1.05); }
+  80% { transform: translateY(-6px) rotate(-2deg) scale(1.025); }
+}
+@keyframes saqrMascotSway {
+  0%,100% { transform: translateX(0); }
+  50% { transform: translateX(14px); }
+}
+@keyframes saqrPointHand {
+  0%,100% { transform: translate(0,0) rotate(-8deg); }
+  50% { transform: translate(10px,-12px) rotate(10deg); }
+}
+@keyframes saqrMoodPop {
+  0%,100% { transform: translateY(0) scale(1) rotate(-6deg); }
+  50% { transform: translateY(-12px) scale(1.18) rotate(8deg); }
+}
+@keyframes saqrVoiceBar { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1.45); } }
+.saqr-scene-animated .saqr-mascot-wrap { animation: saqrMascotSway 3.6s ease-in-out infinite; }
+.saqr-scene-animated .saqr-mascot-idle { animation: saqrMascotIdle 2.8s ease-in-out infinite; transform-origin: 50% 92%; }
+.saqr-scene-animated .saqr-mascot-speaking { animation: saqrMascotSpeaking 1.05s ease-in-out infinite; transform-origin: 50% 92%; }
+.saqr-scene-animated .saqr-point-hand { animation: saqrPointHand 1.05s ease-in-out infinite; }
+.saqr-scene-animated .saqr-mood-badge { animation: saqrMoodPop 1.6s ease-in-out infinite; }
 .saqr-scene-animated .saqr-voice-bar { animation: saqrVoiceBar .7s ease-in-out infinite; transform-origin: bottom; }
 @media (prefers-reduced-motion: reduce) {
   .saqr-scene-animated *, .saqr-scene-in { animation: none !important; }
@@ -475,6 +504,18 @@ type Props = {
   label: string;
   speaking?: boolean;
   mascotLabel: string;
+};
+
+const moodFor = (scene: StoryScene): string => {
+  if (scene.props.includes('question')) return '❓';
+  if (scene.props.includes('idea')) return '💡';
+  if (scene.props.includes('heart')) return '❤️';
+  if (scene.props.includes('star')) return '⭐';
+  if (scene.props.includes('ball')) return '⚽';
+  if (scene.props.includes('sun')) return '☀️';
+  if (scene.props.includes('boat')) return '⛵';
+  if (scene.props.includes('sprout') || scene.props.includes('treeBig')) return '🌱';
+  return '📖';
 };
 
 export default function StorySceneArt({ storyId, lineIndex, animate, label, speaking, mascotLabel }: Props) {
@@ -495,14 +536,22 @@ export default function StorySceneArt({ storyId, lineIndex, animate, label, spea
       </svg>
       {/* Saqr himself: the existing site mascot asset, reused as narrator.
           No new media file is added to the repository. */}
-      <img src="/Saqr%20Reading.png" alt={mascotLabel} loading="lazy" decoding="async"
-        className={'pointer-events-none absolute bottom-0 start-1 h-[62%] w-auto max-w-[42%] object-contain object-bottom drop-shadow-[0_10px_16px_rgba(0,0,0,.25)] ' +
-          (animate ? (speaking ? 'saqr-mascot-speaking' : 'saqr-mascot-idle') : '')} />
+      <span aria-hidden="true" className={'pointer-events-none absolute bottom-0 start-0 block h-[74%] w-[46%] ' + (animate ? 'saqr-mascot-wrap' : '')}>
+        <img src="/Saqr%20Reading.png" alt={mascotLabel} loading="lazy" decoding="async"
+          className={'h-full w-full object-contain object-bottom drop-shadow-[0_12px_18px_rgba(0,0,0,.3)] ' +
+            (animate ? (speaking ? 'saqr-mascot-speaking' : 'saqr-mascot-idle') : '')} />
+        {/* Pointing hand: Saqr gestures toward the scene while he narrates. */}
+        <span className={'absolute bottom-[34%] end-[2%] text-3xl sm:text-4xl drop-shadow ' + (animate ? 'saqr-point-hand' : '')}>👉</span>
+        <span key={`${storyId}-${lineIndex}`}
+          className={'absolute top-[2%] end-[10%] flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-2xl shadow-lg ring-2 ring-amber-300 ' + (animate ? 'saqr-mood-badge' : '')}>
+          {moodFor(scene)}
+        </span>
+      </span>
       {speaking && (
-        <span aria-hidden="true" className="absolute bottom-[58%] start-[30%] flex items-end gap-1 rounded-full bg-white/90 px-2.5 py-1.5 shadow">
-          {[0, 1, 2].map(i => (
-            <span key={i} className={'w-1.5 rounded-full bg-emerald-600 ' + (animate ? 'saqr-voice-bar' : 'h-3')}
-              style={{ height: 12, animationDelay: `${i * 0.18}s` }} />
+        <span aria-hidden="true" className="absolute bottom-[66%] start-[34%] flex items-end gap-1 rounded-full bg-white/95 px-3 py-2 shadow-lg ring-2 ring-emerald-300">
+          {[0, 1, 2, 3].map(i => (
+            <span key={i} className={'w-2 rounded-full bg-emerald-600 ' + (animate ? 'saqr-voice-bar' : '')}
+              style={{ height: 16, animationDelay: `${i * 0.14}s` }} />
           ))}
         </span>
       )}
