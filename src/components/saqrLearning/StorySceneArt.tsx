@@ -16,6 +16,70 @@ export type SceneProp =
 
 export type StoryScene = { bg: SceneBg; chars: SceneChar[]; props: SceneProp[] };
 
+// Saqr's presence follows the text and dialogue, never a uniform narrator
+// pasted into every scene holding a book. He appears only when he is in the
+// event or addressing the student, in a pose/motion matching the action,
+// and he is absent from scenes (and whole stories) where he has no place:
+// Layla's tree, Salem's morning, and Rashid's ball are told without him.
+// Poses reuse the site's existing Saqr assets; no new media is added.
+export type SaqrPose = 'enter' | 'reaching' | 'helping' | 'reading' | 'teacher' | 'creative' | 'search' | 'flag' | 'avatar';
+export type SaqrMotion = 'walk' | 'wave' | 'point' | 'think' | 'draw' | 'search' | 'celebrate' | 'talk' | 'read' | 'flag';
+export type SaqrPresence = { pose: SaqrPose; motion: SaqrMotion; side: 'start' | 'end' | 'center'; size: 'lg' | 'md' | 'sm' };
+export const saqrPoseAssets: Record<SaqrPose, string> = {
+  enter: '/SAQR%20ENTER.png',
+  reaching: '/Saqr%20Reaching.png',
+  helping: '/Saqr%20Hellping.png',
+  reading: '/Saqr%20Reading.png',
+  teacher: '/Saqr%20Teacher.png',
+  creative: '/Saqr%20Creative.png',
+  search: '/Saqr%20Challenges.png',
+  flag: '/Saqr%20Flag.png',
+  avatar: '/saqr-avatar.png',
+};
+const P = (pose: SaqrPose, motion: SaqrMotion, side: SaqrPresence['side'], size: SaqrPresence['size']): SaqrPresence =>
+  ({ pose, motion, side, size });
+export const saqrPresence: Record<string, (SaqrPresence | null)[]> = {
+  'saqr-library': [
+    P('enter', 'walk', 'start', 'lg'),       // enters the library excited
+    null,                                     // the shelves alone
+    P('avatar', 'talk', 'end', 'md'),         // asks the librarian
+    P('reaching', 'point', 'end', 'lg'),      // guided to the story shelf
+    P('reading', 'read', 'start', 'md'),      // sits with the blue book
+    P('reading', 'read', 'end', 'lg'),        // opens the first page
+    null,                                     // the boy and friend inside the book
+    P('avatar', 'think', 'start', 'md'),      // thinks how to help his friends
+    P('reaching', 'point', 'end', 'md'),      // returns the book, thanks
+    P('enter', 'celebrate', 'center', 'lg'),  // smiling closing line
+  ],
+  'little-tree': [null, null, null, null, null, null, null, null, null, null],
+  'school-morning': [null, null, null, null, null, null, null, null, null, null],
+  'friendly-ball': [null, null, null, null, null, null, null, null, null, null],
+  'rainy-day': [
+    P('avatar', 'think', 'end', 'md'),        // wakes, sunlight at the window
+    P('avatar', 'think', 'start', 'lg'),      // wonders why the sun rises
+    P('enter', 'walk', 'start', 'lg'),        // goes to the library
+    P('search', 'search', 'end', 'lg'),       // finds the sun/Earth book
+    P('teacher', 'point', 'end', 'md'),       // Earth spins: day and night
+    P('search', 'search', 'start', 'md'),     // studies the Earth picture
+    P('creative', 'draw', 'end', 'lg'),       // draws sun and Earth
+    P('teacher', 'point', 'start', 'lg'),     // explains to his friends
+    P('helping', 'talk', 'end', 'lg'),        // friends explore together
+    P('enter', 'celebrate', 'center', 'lg'),  // closing line
+  ],
+  'my-small-project': [
+    P('enter', 'walk', 'start', 'lg'),        // visits the heritage corner
+    null,                                     // the wooden boat at sea
+    P('avatar', 'talk', 'end', 'md'),         // asks the librarian
+    null,                                     // pearl divers at sea
+    P('search', 'search', 'start', 'lg'),     // opens the diving book
+    null,                                     // the divers helping each other
+    P('avatar', 'think', 'end', 'md'),        // has his idea
+    P('creative', 'draw', 'start', 'lg'),     // draws the boat and words
+    P('teacher', 'point', 'end', 'lg'),       // presents to the class
+    P('flag', 'flag', 'center', 'lg'),        // homeland closing line
+  ],
+};
+
 // One scene per sentence, in story order. Texts live in stories.ts and are
 // unchanged; this only describes what is drawn while each sentence plays.
 export const storyScenes: Record<string, StoryScene[]> = {
@@ -492,6 +556,59 @@ const sceneCss = `
 .saqr-scene-animated .saqr-point-hand { animation: saqrPointHand 1.05s ease-in-out infinite; }
 .saqr-scene-animated .saqr-mood-badge { animation: saqrMoodPop 1.6s ease-in-out infinite; }
 .saqr-scene-animated .saqr-voice-bar { animation: saqrVoiceBar .7s ease-in-out infinite; transform-origin: bottom; }
+/* Varied Saqr presence: each pose moves the way the action reads.
+   Walk crosses into the scene, wave greets, point reaches toward the
+   prop, think tilts slowly, draw circles, search leans in, celebrate
+   jumps, flag sways. Speaking adds a lively bounce on the image. */
+@keyframes saqrPoseWalk {
+  0% { transform: translateX(-46px) translateY(0); }
+  25% { transform: translateX(-22px) translateY(-12px); }
+  50% { transform: translateX(2px) translateY(0); }
+  75% { transform: translateX(18px) translateY(-12px); }
+  100% { transform: translateX(-46px) translateY(0); }
+}
+@keyframes saqrPoseWave {
+  0%,100% { transform: rotate(-3.4deg) translateY(0); }
+  50% { transform: rotate(3.4deg) translateY(-10px); }
+}
+@keyframes saqrPosePoint {
+  0%,100% { transform: translate(0,0) rotate(-1.6deg); }
+  50% { transform: translate(16px,-10px) rotate(1.8deg); }
+}
+@keyframes saqrPoseThink {
+  0%,100% { transform: rotate(-2.6deg) translateY(0); }
+  50% { transform: rotate(2.2deg) translateY(-7px); }
+}
+@keyframes saqrPoseDraw {
+  0%,100% { transform: translate(0,0) rotate(-1.4deg); }
+  25% { transform: translate(9px,-6px) rotate(1.2deg); }
+  50% { transform: translate(2px,-13px) rotate(-.6deg); }
+  75% { transform: translate(-8px,-6px) rotate(1.6deg); }
+}
+@keyframes saqrPoseSearch {
+  0%,100% { transform: translateX(-8px) rotate(-2.8deg); }
+  50% { transform: translateX(12px) rotate(2.8deg) translateY(-5px); }
+}
+@keyframes saqrPoseCelebrate {
+  0%,100% { transform: translateY(0) scale(1) rotate(-1.6deg); }
+  35% { transform: translateY(-26px) scale(1.05) rotate(2.2deg); }
+  60% { transform: translateY(-6px) scale(1.02) rotate(-1deg); }
+  80% { transform: translateY(-20px) scale(1.04) rotate(1.6deg); }
+}
+@keyframes saqrPoseFlag {
+  0%,100% { transform: rotate(-2.2deg) translateY(0); }
+  50% { transform: rotate(2.2deg) translateY(-9px); }
+}
+.saqr-scene-animated .saqr-pose-walk { animation: saqrPoseWalk 3.4s ease-in-out infinite; }
+.saqr-scene-animated .saqr-pose-wave { animation: saqrPoseWave 1.8s ease-in-out infinite; transform-origin: 50% 92%; }
+.saqr-scene-animated .saqr-pose-point { animation: saqrPosePoint 1.7s ease-in-out infinite; transform-origin: 50% 92%; }
+.saqr-scene-animated .saqr-pose-think { animation: saqrPoseThink 3.2s ease-in-out infinite; transform-origin: 50% 88%; }
+.saqr-scene-animated .saqr-pose-draw { animation: saqrPoseDraw 2.2s ease-in-out infinite; transform-origin: 50% 92%; }
+.saqr-scene-animated .saqr-pose-search { animation: saqrPoseSearch 2.4s ease-in-out infinite; transform-origin: 50% 92%; }
+.saqr-scene-animated .saqr-pose-celebrate { animation: saqrPoseCelebrate 1.5s ease-in-out infinite; transform-origin: 50% 94%; }
+.saqr-scene-animated .saqr-pose-flag { animation: saqrPoseFlag 2.8s ease-in-out infinite; transform-origin: 50% 94%; }
+.saqr-scene-animated .saqr-pose-talk { animation: saqrMascotSway 3.6s ease-in-out infinite; }
+.saqr-scene-animated .saqr-pose-read { animation: saqrPoseThink 3.8s ease-in-out infinite; transform-origin: 50% 92%; }
 @media (prefers-reduced-motion: reduce) {
   .saqr-scene-animated *, .saqr-scene-in { animation: none !important; }
 }
@@ -521,6 +638,11 @@ const moodFor = (scene: StoryScene): string => {
 export default function StorySceneArt({ storyId, lineIndex, animate, label, speaking, mascotLabel }: Props) {
   const scenes = storyScenes[storyId] || storyScenes['saqr-library'];
   const scene = scenes[Math.max(0, Math.min(lineIndex, scenes.length - 1))];
+  const presence = (saqrPresence[storyId] || [])[Math.max(0, Math.min(lineIndex, scenes.length - 1))] ?? null;
+  const presenceBox = presence && (
+    presence.size === 'lg' ? 'h-[82%] w-[52%]' : presence.size === 'md' ? 'h-[68%] w-[42%]' : 'h-[54%] w-[34%]');
+  const presenceSide = presence && (
+    presence.side === 'start' ? 'start-0' : presence.side === 'end' ? 'end-0' : 'start-1/2 -translate-x-1/2 rtl:translate-x-1/2');
   return (
     <div className={'relative ' + (animate ? 'saqr-scene-animated' : '')}>
       <style>{sceneCss}</style>
@@ -534,21 +656,27 @@ export default function StorySceneArt({ storyId, lineIndex, animate, label, spea
             x={scene.chars.filter(k => k !== 'saqr').length === 1 ? 150 : charX[i] ?? 150} delay={i * 0.45} />
         ))}
       </svg>
-      {/* Saqr himself: the existing site mascot asset, reused as narrator.
+      {/* Saqr himself, only where the text puts him: an existing site asset
+          in the pose and motion the action calls for, interacting with the
+          scene. Absent entirely from scenes and stories that are not his.
           No new media file is added to the repository. */}
-      <span aria-hidden="true" className={'pointer-events-none absolute bottom-0 start-0 block h-[74%] w-[46%] ' + (animate ? 'saqr-mascot-wrap' : '')}>
-        <img src="/Saqr%20Reading.png" alt={mascotLabel} loading="lazy" decoding="async"
-          className={'h-full w-full object-contain object-bottom drop-shadow-[0_12px_18px_rgba(0,0,0,.3)] ' +
-            (animate ? (speaking ? 'saqr-mascot-speaking' : 'saqr-mascot-idle') : '')} />
-        {/* Pointing hand: Saqr gestures toward the scene while he narrates. */}
-        <span className={'absolute bottom-[34%] end-[2%] text-3xl sm:text-4xl drop-shadow ' + (animate ? 'saqr-point-hand' : '')}>👉</span>
-        <span key={`${storyId}-${lineIndex}`}
-          className={'absolute top-[2%] end-[10%] flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-2xl shadow-lg ring-2 ring-amber-300 ' + (animate ? 'saqr-mood-badge' : '')}>
-          {moodFor(scene)}
+      {presence && (
+        <span aria-hidden="true" data-saqr-pose={presence.pose} data-saqr-motion={presence.motion}
+          className={'pointer-events-none absolute bottom-0 block ' + presenceBox + ' ' + presenceSide}>
+          <span className={'block h-full w-full ' + (animate ? 'saqr-pose-' + presence.motion : '')}>
+          <img key={presence.pose} src={saqrPoseAssets[presence.pose]} alt={mascotLabel} loading="lazy" decoding="async"
+            className={'h-full w-full object-contain object-bottom drop-shadow-[0_12px_18px_rgba(0,0,0,.3)] ' +
+              (animate ? (speaking ? 'saqr-mascot-speaking' : 'saqr-mascot-idle') : '')} />
+          </span>
+          <span key={`${storyId}-${lineIndex}`}
+            className={'absolute top-[2%] end-[8%] flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-2xl shadow-lg ring-2 ring-amber-300 ' + (animate ? 'saqr-mood-badge' : '')}>
+            {moodFor(scene)}
+          </span>
         </span>
-      </span>
+      )}
       {speaking && (
-        <span aria-hidden="true" className="absolute bottom-[66%] start-[34%] flex items-end gap-1 rounded-full bg-white/95 px-3 py-2 shadow-lg ring-2 ring-emerald-300">
+        <span aria-hidden="true" className={'absolute flex items-end gap-1 rounded-full bg-white/95 px-3 py-2 shadow-lg ring-2 ring-emerald-300 ' +
+          (presence ? (presence.side === 'end' ? 'bottom-[70%] end-[38%]' : 'bottom-[70%] start-[38%]') : 'bottom-3 end-3')}>
           {[0, 1, 2, 3].map(i => (
             <span key={i} className={'w-2 rounded-full bg-emerald-600 ' + (animate ? 'saqr-voice-bar' : '')}
               style={{ height: 16, animationDelay: `${i * 0.14}s` }} />

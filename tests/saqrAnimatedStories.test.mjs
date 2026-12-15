@@ -17,8 +17,9 @@ const storyIds = ['saqr-library', 'little-tree', 'school-morning', 'friendly-bal
 test('every story keeps its texts and gains ten drawn scenes', () => {
   for (const id of storyIds) {
     assert.ok(stories.includes(`id: "${id}"`), `${id} story remains`);
-    const start = scenes.indexOf(`'${id}': [`);
-    const next = storyIds.map(other => scenes.indexOf(`'${other}': [`)).filter(i => i > start);
+    const scenesStart = scenes.indexOf('export const storyScenes');
+    const start = scenes.indexOf(`'${id}': [`, scenesStart);
+    const next = storyIds.map(other => scenes.indexOf(`'${other}': [`, scenesStart)).filter(i => i > start);
     const block = scenes.slice(start, next.length ? Math.min(...next) : scenes.indexOf('};', start));
     assert.equal((block.match(/\{ bg:/g) || []).length, 10, `${id} has 10 scenes`);
   }
@@ -40,7 +41,7 @@ test('scenes sync with recorded narration and respect calm settings', () => {
 });
 
 test('professional story controls, no previous/next scene buttons', () => {
-  for (const label of ['اسمع الحكاية مع صقر', 'إيقاف مؤقت', 'اسمع الجملة', 'من الأول', 'جمل القصة']) {
+  for (const label of ['اسمع الحكاية ويّا صقر', 'وقّف شوي', 'اسمع الجملة', 'من الأول', 'جمل الحكاية']) {
     assert.ok(reader.includes(label), `${label} control exists`);
   }
   assert.ok(!reader.includes('المشهد السابق') && !reader.includes('المشهد التالي'),
@@ -51,7 +52,7 @@ test('professional story controls, no previous/next scene buttons', () => {
 });
 
 test('Saqr clearly moves as narrator and calm settings stop him', () => {
-  for (const cls of ['saqr-mascot-speaking', 'saqr-mascot-idle', 'saqr-mascot-wrap', 'saqr-point-hand', 'saqr-mood-badge']) {
+  for (const cls of ['saqr-mascot-speaking', 'saqr-mascot-idle', 'saqr-mood-badge', 'saqr-pose-walk', 'saqr-pose-celebrate', 'saqr-pose-draw', 'saqr-pose-search']) {
     assert.ok(scenes.includes(cls), `${cls} motion exists`);
   }
   assert.ok(scenes.includes('translateY(-18px)'), 'speaking bounce is clearly visible');
@@ -70,9 +71,9 @@ test('word-by-word highlight syncs with the recorded narration', () => {
 
 test('questions are introduced gently, same checkpoints and answers', () => {
   assert.ok(reader.includes('questionIntro'), 'gentle intro state');
-  assert.ok(reader.includes('استنى يا بطل'), 'Saqr announces the question');
-  assert.ok(reader.includes('أنا جاهز، ورّيني السؤال'), 'student taps ready');
-  assert.ok(reader.includes('بعد الجملة دي صقر هيوقف'), 'checkpoint is pre-announced');
+  assert.ok(reader.includes('لحظة يا بطل'), 'Saqr announces the question in Emirati');
+  assert.ok(reader.includes('أنا جاهز، شوّفني السؤال'), 'student taps ready in Emirati');
+  assert.ok(reader.includes('عقب هالجملة بيوقف صقر'), 'checkpoint is pre-announced in Emirati');
   assert.ok(reader.includes('q.afterLine === 1 || q.afterLine === 5 || q.afterLine === 9'),
     'gentle checkpoints unchanged');
   const questions = read('supabase/functions/saqr-learning-narration/questions.ts');
