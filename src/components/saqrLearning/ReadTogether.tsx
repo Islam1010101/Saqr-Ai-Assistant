@@ -5,6 +5,7 @@ import LearningPictureArt, { type LearningPicture } from './LearningPictureArt';
 import StorySceneArt from './StorySceneArt';
 import { questionSupport } from './readingQuestionSupport';
 import { questionClipTimes, questionRecordingUrl, feedbackClipTimes, feedbackRecordingUrl } from './recordedQuestionClips';
+import { READING_SPEEDS, DEFAULT_READING_SPEED, applyReadingSpeed } from './readingSpeed';
 
 type ReadTogetherProps = { isAr: boolean; large: boolean; quiet: boolean; isAdmin?: boolean };
 const stories = learningStories;
@@ -188,7 +189,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
   const answeredRef = useRef(new Set<string>());
   const questionRef = useRef<HTMLElement | null>(null);
   const [fullStory, setFullStory] = useState(false);
-  const [rate, setRate] = useState(0.9);
+  const [rate, setRate] = useState<number>(DEFAULT_READING_SPEED);
   const [state, setState] = useState<'idle' | 'playing' | 'paused'>('idle');
   const [currentLine, setCurrentLine] = useState(-1);
   const [error, setError] = useState('');
@@ -414,7 +415,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     const audio = new Audio(questionRecordingUrl(storyId, language));
     quizAudioRef.current = audio;
     audio.preload = 'auto';
-    audio.playbackRate = 1;
+    applyReadingSpeed(audio, rate);
     let cursor = 0;
     const beginClip = () => {
       if (quizAudioRef.current !== audio) return;
@@ -459,7 +460,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     const audio = new Audio(feedbackRecordingUrl(language));
     feedbackAudioRef.current = audio;
     audio.preload = 'auto';
-    audio.playbackRate = 1;
+    applyReadingSpeed(audio, rate);
     const beginClip = () => {
       if (feedbackAudioRef.current !== audio) return;
       audio.currentTime = Math.min(clip[0], Math.max(0, audio.duration - 0.08));
@@ -527,7 +528,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     const audio = new Audio(recordedAudioUrl(stories[story].id, language));
     clueAudioRef.current = audio;
     audio.preload = 'auto';
-    audio.playbackRate = rate;
+    applyReadingSpeed(audio, rate);
     const clear = () => {
       if (clueAudioRef.current !== audio) return;
       stopClue();
@@ -566,7 +567,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     const audio = new Audio(recordedAudioUrl(stories[story].id, language));
     clueAudioRef.current = audio;
     audio.preload = 'auto';
-    audio.playbackRate = rate;
+    applyReadingSpeed(audio, rate);
     audio.onloadedmetadata = () => {
       if (clueAudioRef.current !== audio) return;
       audio.currentTime = Math.min(cuts[line], Math.max(0, audio.duration - 0.1));
@@ -620,7 +621,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     const id = ++sessionRef.current;
     const audio = canReuse ? audioRef.current! : new Audio(url);
     audio.preload = 'auto';
-    audio.playbackRate = rate;
+    applyReadingSpeed(audio, rate);
     audioRef.current = audio;
     const cuts = recordedCuts[stories[story].id][language];
     const begin = cuts[startAt];
@@ -648,6 +649,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
 
     const startSegment = () => {
       if (sessionRef.current !== id) return;
+      applyReadingSpeed(audio, rate);
       audio.onloadedmetadata = null;
       audio.currentTime = Math.min(Math.max(0, begin), Math.max(0, audio.duration - 0.1));
       audio.ontimeupdate = () => {
@@ -700,6 +702,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
     const audio = audioRef.current;
     if (!audio) return;
     if (state === 'paused') {
+      applyReadingSpeed(audio, rate);
       void audio.play().then(() => {
         setState('playing');
         setError('');
@@ -718,9 +721,16 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
   };
 
   const changeStory = (next: number) => { resetProgress(); setStory(next); };
+  // Speed applies live to every recording in this activity (story, sentence
+  // replay, clue, question and feedback) without stopping or moving the
+  // position: scene and word highlight follow audio.currentTime, so they
+  // stay synced, and question checkpoints are untouched.
   const changeRate = (next: number) => {
-    stop();
     setRate(next);
+    applyReadingSpeed(audioRef.current, next);
+    applyReadingSpeed(clueAudioRef.current, next);
+    applyReadingSpeed(quizAudioRef.current, next);
+    applyReadingSpeed(feedbackAudioRef.current, next);
   };
   const changeDifficulty = (next: 'gentle' | 'explorer') => {
     resetProgress();
@@ -848,17 +858,22 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
                   {isAr ? '↺ من الأول' : '↺ Start over'}
                 </button>
               )}
-              <label className="flex items-center gap-2 text-sm font-black text-slate-700 dark:text-slate-200">
-                {isAr ? 'السرعة' : 'Speed'}
-                <select aria-label={isAr ? 'سرعة التسجيل' : 'Recording speed'}
-                  className="min-h-12 rounded-xl border border-emerald-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 text-slate-900 dark:text-white focus-visible:outline-4 focus-visible:outline-sky-400"
-                  value={rate} onChange={e => changeRate(Number(e.target.value))}>
-                  <option value={0.75}>{isAr ? 'بطيئة' : 'Slow'}</option>
-                  <option value={0.9}>{isAr ? 'هادية' : 'Gentle'}</option>
-                  <option value={1}>{isAr ? 'طبيعية' : 'Normal'}</option>
-                  <option value={1.15}>{isAr ? 'أسرع' : 'Faster'}</option>
-                </select>
-              </label>
+              <div className="flex flex-wrap items-center gap-2" role="group"
+                aria-label={isAr ? 'سرعة القراية' : 'Reading speed'}>
+                <span className="text-sm font-black text-slate-700 dark:text-slate-200">
+                  {isAr ? '🐢 سرعة القراية' : '🐢 Reading speed'}
+                </span>
+                {READING_SPEEDS.map(option => (
+                  <button key={option.value} type="button" onClick={() => changeRate(option.value)}
+                    aria-pressed={rate === option.value}
+                    className={'min-h-12 rounded-xl border-2 px-4 py-2.5 text-base font-black focus-visible:outline-4 focus-visible:outline-sky-400 ' +
+                      (rate === option.value
+                        ? 'border-emerald-700 bg-emerald-700 text-white shadow-md'
+                        : 'border-emerald-300 bg-white text-emerald-900 dark:border-slate-600 dark:bg-slate-800 dark:text-emerald-100')}>
+                    {isAr ? option.ar : option.en}
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="flex flex-wrap items-center gap-1.5" role="group"
               aria-label={isAr ? 'جمل الحكاية: اضغط أي رقم عشان تشوف جملته' : 'Story sentences: tap a number to view it'}>
