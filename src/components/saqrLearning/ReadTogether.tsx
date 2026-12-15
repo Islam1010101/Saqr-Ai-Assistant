@@ -813,7 +813,7 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
         {isAr ? 'هذا ملخص لهذه المحاولة فقط؛ لا يقيس مستوى القراءة أو الاحتياجات التعليمية.' :
           'This summarizes this attempt only. It does not assess reading level or educational needs.'}
       </p>
-      <button type="button" onClick={resetProgress} className="min-h-14 rounded-2xl bg-emerald-700 text-white px-7 py-4 font-black text-lg">
+      <button type="button" onClick={resetProgress} className="min-h-14 rounded-2xl bg-emerald-700 text-white px-7 py-4 font-black text-lg focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2">
         {isAr ? 'أعيد المغامرة' : 'Play the story again'}
       </button>
     </section>}
@@ -830,17 +830,17 @@ export default function ReadTogether({ isAr, large, quiet }: ReadTogetherProps) 
           </button>
         </>}
         {state !== 'idle' && <>
-          <button type="button" onClick={togglePause} className="min-h-12 rounded-xl border-2 border-emerald-400 px-4 py-3 font-black text-emerald-900 dark:text-emerald-100">
+          <button type="button" onClick={togglePause} className="min-h-12 rounded-xl border-2 border-emerald-400 px-4 py-3 font-black text-emerald-900 dark:text-emerald-100 focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2">
             {state === 'paused' ? (isAr ? 'متابعة' : 'Resume') : (isAr ? 'إيقاف مؤقت' : 'Pause')}
           </button>
-          <button type="button" onClick={stop} className="min-h-12 rounded-xl border-2 border-rose-300 dark:border-rose-700 px-4 py-3 font-black text-rose-700 dark:text-rose-300">
+          <button type="button" onClick={stop} className="min-h-12 rounded-xl border-2 border-rose-300 dark:border-rose-700 px-4 py-3 font-black text-rose-700 dark:text-rose-300 focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2">
             {isAr ? 'إيقاف' : 'Stop'}
           </button>
         </>}
       </div>
       <label className="block text-sm font-black text-slate-700 dark:text-slate-200">
         {isAr ? 'سرعة التسجيل' : 'Recording speed'}
-        <select className="mt-1 w-full min-h-12 rounded-xl border border-emerald-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 text-slate-900 dark:text-white"
+        <select className="mt-1 w-full min-h-12 rounded-xl border border-emerald-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 text-slate-900 dark:text-white focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2"
           value={rate} onChange={e => changeRate(Number(e.target.value))}>
           <option value={0.75}>{isAr ? 'بطيئة' : 'Slow'}</option>
           <option value={0.9}>{isAr ? 'هادئة' : 'Gentle'}</option>

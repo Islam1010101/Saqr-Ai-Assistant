@@ -48,7 +48,7 @@ export default function PictureLearning({ isAr, large }: { isAr: boolean; large:
     <div className="mx-auto h-32 w-32"><LearningPictureArt kind="book" /></div>
     <h3 className="text-2xl font-black text-emerald-900 dark:text-emerald-200">{isAr ? 'أحسنت! اكتملت جولة الصور' : 'Great job! Picture round complete'}</h3>
     <p className="font-bold text-slate-600 dark:text-slate-300">{isAr ? 'يمكنك اللعب مرة أخرى أو اختيار نشاط جديد.' : 'Play again or choose another activity.'}</p>
-    <button type="button" onClick={restart} className="min-h-12 rounded-xl bg-emerald-700 text-white px-7 py-3 font-black">{isAr ? 'العب مرة أخرى' : 'Play again'}</button>
+    <button type="button" onClick={restart} className="min-h-12 rounded-xl bg-emerald-700 text-white px-7 py-3 font-black focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2">{isAr ? 'العب مرة أخرى' : 'Play again'}</button>
   </div>;
 
   return <div className="space-y-5">
@@ -59,6 +59,7 @@ export default function PictureLearning({ isAr, large }: { isAr: boolean; large:
       </span>
     </div>
     <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden" role="progressbar"
+      aria-label={isAr ? 'تقدم نشاط الصور' : 'Picture activity progress'}
       aria-valuenow={round + 1} aria-valuemin={0} aria-valuemax={rounds.length}>
       <div className="h-full rounded-full bg-emerald-600 transition-[width] duration-300" style={{ width: ((round + 1) / rounds.length * 100) + '%' }} />
     </div>
@@ -85,6 +86,7 @@ export default function PictureLearning({ isAr, large }: { isAr: boolean; large:
       {picked && <p className={'rounded-xl px-5 py-3 text-center font-black ' + (correct
         ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200'
         : 'bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200')}>
+        <span aria-hidden="true">{correct ? '✓ ' : '↻ '}</span>
         {correct ? (isAr ? 'إجابة رائعة! أحسنت.' : 'Well done! That is correct.')
           : (isAr ? 'محاولة جميلة، اختر صورة أخرى.' : 'Good try! Choose another picture.')}
       </p>}

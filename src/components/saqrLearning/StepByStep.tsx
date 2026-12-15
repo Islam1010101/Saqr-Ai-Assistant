@@ -46,25 +46,25 @@ export default function StepByStep({ isAr, large }: { isAr: boolean; large: bool
     <div className="mx-auto w-36 h-32"><LearningPictureArt kind="book" /></div>
     <h3 className="font-black text-2xl">{isAr ? 'أحسنت! أنجزت مهمتك' : 'Great work! Mission complete'}</h3>
     <p className="font-semibold text-slate-600 dark:text-slate-300">{isAr ? 'خطوات صغيرة صنعت إنجازًا كبيرًا. يمكنك تكرار المهمة في أي وقت.' : 'Little steps make one big achievement. You can try the mission again.'}</p>
-    <button type="button" onClick={restart} className="rounded-xl bg-emerald-700 text-white font-black px-6 py-3 min-h-12">{isAr ? 'ابدأ من جديد' : 'Start again'}</button>
+    <button type="button" onClick={restart} className="rounded-xl bg-emerald-700 text-white font-black px-6 py-3 min-h-12 focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2">{isAr ? 'ابدأ من جديد' : 'Start again'}</button>
   </div>;
 
   return <div className="space-y-5">
     <div className="flex flex-wrap gap-2 items-center justify-between">
       <p className="font-black text-emerald-700 dark:text-emerald-300">{isAr ? 'مهمة واحدة في كل مرة' : 'One small task at a time'}</p>
       <button type="button" onClick={() => setBreakTime(v => !v)}
-        className="rounded-xl min-h-11 border-2 border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-slate-800 px-4 py-2.5 font-black text-sky-800 dark:text-sky-200">
+        className="rounded-xl min-h-12 border-2 border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-slate-800 px-4 py-2.5 font-black text-sky-800 dark:text-sky-200">
         {breakTime ? (isAr ? 'أكمل المهمة' : 'Continue') : (isAr ? 'أحتاج استراحة' : 'Take a break')}
       </button>
     </div>
-    <div aria-label={isAr ? 'تقدم المهمة' : 'Mission progress'} className="space-y-3">
+    <div className="space-y-3">
       <div className="flex items-center justify-between text-sm font-black text-slate-700 dark:text-slate-200">
         <span>{isAr ? 'خطوة صغيرة في كل مرة' : 'One step at a time'}</span>
         <span className="rounded-full bg-amber-100 dark:bg-amber-950/40 px-4 py-2 text-amber-900 dark:text-amber-100">
           {step + 1} / {steps.length}
         </span>
       </div>
-      <div role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={step + 1}
+      <div role="progressbar" aria-label={isAr ? 'تقدم المهمة' : 'Mission progress'} aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={step + 1}
         className="h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
         <div className="h-full bg-emerald-600 rounded-full transition-[width] duration-300"
           style={{ width: ((step + 1) / steps.length * 100) + '%' }} />
@@ -74,7 +74,7 @@ export default function StepByStep({ isAr, large }: { isAr: boolean; large: bool
       <div className="mx-auto h-28 w-32"><LearningPictureArt kind="sun" /></div>
       <h3 className="text-2xl font-black">{isAr ? 'وقت استراحة قصيرة' : 'A little rest'}</h3>
       <p className="font-semibold text-slate-600 dark:text-slate-300">{isAr ? 'خذ الوقت الذي تحتاجه. لا يوجد مؤقت.' : 'Take all the time you need. There is no timer.'}</p>
-      <button type="button" onClick={() => setBreakTime(false)} className="min-h-12 rounded-xl bg-emerald-700 text-white font-black px-6 py-3">{isAr ? 'أنا مستعد' : "I'm ready"}</button>
+      <button type="button" onClick={() => setBreakTime(false)} className="min-h-12 rounded-xl bg-emerald-700 text-white font-black px-6 py-3 focus-visible:outline-4 focus-visible:outline-sky-400 focus-visible:outline-offset-2">{isAr ? 'أنا مستعد' : "I'm ready"}</button>
     </section> : <>
       <section className="rounded-2xl border-2 border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-900 px-5 py-6 sm:p-8 space-y-4">
         <p className="text-xs font-black text-emerald-700 dark:text-emerald-300">{isAr ? 'خطوتك الآن' : 'Your step now'}</p>
@@ -91,8 +91,8 @@ export default function StepByStep({ isAr, large }: { isAr: boolean; large: bool
         </button>)}
       </div>
       <p aria-live="polite" className={'min-h-10 font-bold text-center ' + (correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300')}>
-        {choice ? correct ? (isAr ? 'ممتاز! جاهز للخطوة التالية؟' : 'Excellent! Ready for the next step?') :
-          (isAr ? 'محاولة جيدة. اختر مرة ثانية.' : 'Good try. Choose again.') : ''}
+        {choice ? <><span aria-hidden="true">{correct ? '✓ ' : '↻ '}</span>{correct ? (isAr ? 'ممتاز! جاهز للخطوة التالية؟' : 'Excellent! Ready for the next step?') :
+          (isAr ? 'محاولة جيدة. اختر مرة ثانية.' : 'Good try. Choose again.')}</> : ''}
       </p>
       {correct && <button type="button" onClick={next} className="w-full sm:w-auto rounded-xl min-h-12 bg-emerald-700 px-8 py-3 text-white font-black focus-visible:outline-4 focus-visible:outline-sky-400">
         {step === steps.length - 1 ? (isAr ? 'إكمال المهمة' : 'Complete mission') : (isAr ? 'الخطوة التالية' : 'Next step')}
